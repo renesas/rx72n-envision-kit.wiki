@@ -5,7 +5,7 @@ Currently, following contents are for Japanese only.
 
 ----
 
-# はじめに
+# はじめに (いっぱい書き過ぎた。あとで厳選する）
 
 * RX72N Envision Kit 初期ファームウェアの動作を確認することでRX72Nの性能面、機能面を確認することができます
 * ルネサスの統合開発環境 e2 studio や CS+ を使用してユーザがRX72Nのソフトウェアをカスタムすることができます
