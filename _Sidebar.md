@@ -1,12 +1,13 @@
-# Home / ホーム
+# Home
 1. [[Home]] / [[ホーム]] 
-# Confirmation about initial firmware / 初期ファームウェアの動作確認
+# Confirmation about initial firmware
 1. [[Confirmation about initial firmware]] / [[初期ファームウェアの動作確認]]
-# Revert to initial firmware / 初期ファームウェアに戻す方法
+# Revert to initial firmware
 1. [[Revert to initial firmware]] / [[初期ファームウェアに戻す方法]]
-# Development Environment / 開発環境
+# Development Environment
 1. [[Preparing Development Environment]] / [[開発環境を揃える]]
 1. [[How to use]] / [[開発環境を使う]]
 1. [[For CS+ info]] / [[CS+を使う]]
-# 設計メモ (Design detail info -> Japanese only)
+# 設計メモ
 1. [[設計メモ]]
+    *  Design detail info -> Japanese only
