@@ -6,7 +6,7 @@ Welcome to the rx72n-envision-kit wiki!
 
 ----
 
-# はじめに
+# Outline (以下英訳中)
 * RX72N Envision Kit 初期ファームウェアの動作を確認することでRX72Nの性能面、機能面を確認することができます
 * 性能面
     * SDHI(SD Host Interface)を用いたSDカードに対するR/W性能
