@@ -2,6 +2,6 @@
 1. [[Home]]
 ## Quick Start Guide
 1. [[Quick Start Guide]]
-## 設計メモ
-1. [[設計メモ]] 
+## Design memo
 * (Japanese only)
+1. [[設計メモ]] 
