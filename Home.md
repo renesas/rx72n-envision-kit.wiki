@@ -1,6 +1,5 @@
 Welcome to the rx72n-envision-kit wiki!
-* Now we are trying translating this documents to English.
-* Currently, following contents are for English only.
+* Following contents are for English only.
     * Japanese page is here: [[日本語ページ]]
 
 
