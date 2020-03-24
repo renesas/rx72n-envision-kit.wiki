@@ -13,7 +13,23 @@
 1. [[Macronix serial flash]]
 1. [[Segger emWin]]
 1. [[Benchmark]]
- 
-## Design memo
-* (Japanese only)
+
+
+***
+## ホーム
+1. [[ホーム]]
+## クイックスタートガイド
+1. [[クイックスタートガイド]]
+1. [[SDカードを用いたファームアップデート方法]]
+1. [[ファームウェアをカスタムする方法]]
+## 追加情報
+1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
+1. [[AWSとFreeRTOSを用いたデモ]]
+1. [[D2オーディオ]]
+1. [[ESP32活用]]
+1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
+1. [[Macronixシリアルフラッシュ活用]]
+1. [[Segger emWin活用]]
+1. [[ベンチマーク]]
+## 設計メモ
 1. [[設計メモ]] 
