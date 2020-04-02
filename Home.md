@@ -24,7 +24,7 @@ Welcome to the rx72n-envision-kit wiki!
     * https://github.com/renesas/amazon-freertos
 
 # Quick Start Guide
-1. [[Quick Start Guide]]
+1. [[Confirm factory image behavior]]
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
 1. [[Custom firmware]]
