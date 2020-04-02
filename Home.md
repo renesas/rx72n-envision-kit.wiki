@@ -23,13 +23,16 @@ Welcome to the rx72n-envision-kit wiki!
 * ルネサスのFreeRTOSに関する情報は以下も合わせて参照ください。
     * https://github.com/renesas/amazon-freertos
 
-# クイックスタートガイド
-1. [[初期ファームウェアの動作確認]]
-1. [[初期ファームウェアに戻す方法]]
-1. ソースコードをカスタムする方法
-    * [[開発環境を揃える]]
-    * [[開発環境を使う]]
-    * [[CS+を使う]]
-
-# 設計メモ
-1. [[設計メモ]]
+# Quick Start Guide
+1. [[Quick Start Guide]]
+1. [[Update firmware from SD card]]
+1. [[Custom firmware]]
+# Additional
+1. [[OTA via AWS with FreeRTOS]]
+1. [[AWS with FreeRTOS demos]]
+1. [[D2 audio]]
+1. [[ESP32]]
+1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
+1. [[Macronix serial flash]]
+1. [[Segger emWin]]
+1. [[Benchmark]]
