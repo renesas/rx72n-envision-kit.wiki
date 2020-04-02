@@ -26,6 +26,7 @@ Welcome to the rx72n-envision-kit wiki!
 # Quick Start Guide
 1. [[Quick Start Guide]]
 1. [[Update firmware from SD card]]
+1. [[Revert to factory image]]
 1. [[Custom firmware]]
 # Additional
 1. [[OTA via AWS with FreeRTOS]]
