@@ -1,7 +1,7 @@
 ## Home
 1. [[Home]]
 ## Quick Start Guide
-1. [[Quick Start Guide]]
+1. [[Confirm factory image behavior]]
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
 1. [[Custom firmware]]
