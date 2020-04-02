@@ -27,7 +27,8 @@
 ## 追加情報
 1. [[AWSとFreeRTOSを用いたデモ]]
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
-1. [[D2オーディオ]]
+1. [[D2オーディオ活用]]
+1. [[MEMSマイク活用]]
 1. [[ESP32活用]]
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
 1. [[Macronixシリアルフラッシュ活用]]
