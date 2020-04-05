@@ -8,6 +8,7 @@
 1. [[AWS with FreeRTOS demos]]
 1. [[OTA via AWS with FreeRTOS]]
 1. [[D2 audio]]
+1. [[MEMS mic]]
 1. [[ESP32]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
 1. [[Macronix serial flash]]
