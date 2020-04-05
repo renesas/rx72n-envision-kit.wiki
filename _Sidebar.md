@@ -5,6 +5,7 @@
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
 1. [[Custom firmware]]
+1. [[Generate new project]]
 ## Additional
 1. [[OTA via AWS with FreeRTOS]]
 1. [[AWS with FreeRTOS demos]]
