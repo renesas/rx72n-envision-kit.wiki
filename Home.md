@@ -1,6 +1,6 @@
 Welcome to the rx72n-envision-kit wiki!
 * Following contents include English only.
-    * Japanese page is here: [[ホーム]]
+    * 日本語ページはこちら: [[ホーム]]
 
 
 ----
