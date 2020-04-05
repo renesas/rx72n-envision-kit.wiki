@@ -38,3 +38,23 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[Segger emWin]]
 1. [[Benchmark]]
 1. [[Command list]]
+
+# Table of firmware for update
+* How to write firmware = [[Update firmware from SD card]]
+
+| Firmware version | Download | Changes |
+| ------------- | ------------- | ------------- |
+| v1.0.1 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v101/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Added CPU usage info<br>(2)Added updating time info from Internet |
+
+* Please save as file with right click
+* Erase the sports games bank when updating, and will install only newer firmware
+* Please refer to [[Revert to factory image]] if you would like to revert to factory image
+
+# Initial firmware
+# How to write firmware = [[Revert to factory image]]
+
+| Firmware version | Download |
+| ------------- | ------------- |
+| v0.9.3 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/factory_image/v100_20200214/userprog.mot" download="userprog.mot" >userprog.mot</a> |
+
+* Please save as file with right click
