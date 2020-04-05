@@ -51,7 +51,7 @@ Welcome to the rx72n-envision-kit wiki!
 * Please refer to [[Revert to factory image]] if you would like to revert to factory image
 
 # Initial firmware
-# How to write firmware = [[Revert to factory image]]
+* How to write firmware = [[Revert to factory image]]
 
 | Firmware version | Download |
 | ------------- | ------------- |
