@@ -4,8 +4,6 @@
 1. [[Confirm factory image behavior]]
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
-1. [[Custom firmware]]
-1. [[Generate new project]]
 ## Additional
 1. [[OTA via AWS with FreeRTOS]]
 1. [[AWS with FreeRTOS demos]]
@@ -15,7 +13,9 @@
 1. [[Macronix serial flash]]
 1. [[Segger emWin]]
 1. [[Benchmark]]
-
+# For developer
+1. [[Custom firmware]]
+1. [[Generate new project]]
 
 ***
 ## ホーム
@@ -24,8 +24,6 @@
 1. [[初期ファームウェア動作確認方法]]
 1. [[SDカードを用いたファームアップデート方法]]
 1. [[初期ファームウェアに戻す方法]]
-1. [[ファームウェアをカスタムする方法]]
-1. [[新規プロジェクト作成方法]]
 ## 追加情報
 1. [[AWSとFreeRTOSを用いたデモ]]
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
@@ -36,5 +34,7 @@
 1. [[Macronixシリアルフラッシュ活用]]
 1. [[Segger emWin活用]]
 1. [[ベンチマーク]]
-## 設計メモ
+## 開発者向け
+1. [[ファームウェアをカスタムする方法]]
+1. [[新規プロジェクト作成方法]]
 1. [[設計メモ]] 
