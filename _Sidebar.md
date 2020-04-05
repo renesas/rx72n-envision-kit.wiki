@@ -5,6 +5,7 @@
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
 1. [[Custom firmware]]
+1. [[Generate new project]]
 ## Additional
 1. [[OTA via AWS with FreeRTOS]]
 1. [[AWS with FreeRTOS demos]]
@@ -24,6 +25,7 @@
 1. [[SDカードを用いたファームアップデート方法]]
 1. [[初期ファームウェアに戻す方法]]
 1. [[ファームウェアをカスタムする方法]]
+1. [[新規プロジェクト作成方法]]
 ## 追加情報
 1. [[AWSとFreeRTOSを用いたデモ]]
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
