@@ -1,19 +1,20 @@
 ## Home
 1. [[Home]]
-## Quick Start Guide
+# Quick Start Guide
 1. [[Confirm factory image behavior]]
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
-## Additional
-1. [[OTA via AWS with FreeRTOS]]
+# Additional
 1. [[AWS with FreeRTOS demos]]
+1. [[OTA via AWS with FreeRTOS]]
 1. [[D2 audio]]
 1. [[ESP32]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
 1. [[Macronix serial flash]]
 1. [[Segger emWin]]
 1. [[Benchmark]]
-# For developer
+1. [[Command list]]
+# For Developer
 1. [[Custom firmware]]
 1. [[Generate new project]]
 
@@ -34,6 +35,7 @@
 1. [[Macronixシリアルフラッシュ活用]]
 1. [[Segger emWin活用]]
 1. [[ベンチマーク]]
+1. [[コマンドリスト]]
 ## 開発者向け
 1. [[ファームウェアをカスタムする方法]]
 1. [[新規プロジェクト作成方法]]
