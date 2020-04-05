@@ -107,5 +107,3 @@
     * Push [bankswap] button on RX72N Envision Kit
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/016_board_bankswap.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/016_board_bankswap.jpg" width="480px" target="_blank"></a>
 
-# AWS with FreeRTOS demos
-[[AWS with FreeRTOS demos]]
