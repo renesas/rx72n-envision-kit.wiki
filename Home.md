@@ -40,6 +40,7 @@ Welcome to the rx72n-envision-kit wiki!
 # For Developer
 1. [[Custom firmware]]
 1. [[Generate new project]]
+1. [[How to use Tracealyzer]]
 
 # Table of firmware for update
 * How to write firmware = [[Update firmware from SD card]]
