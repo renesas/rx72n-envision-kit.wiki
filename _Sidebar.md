@@ -16,6 +16,7 @@
 1. [[Benchmark]]
 1. [[Command list]]
 # For Developer
+1. [[How to debug]]
 1. [[Custom firmware]]
 1. [[Generate new project]]
 1. [[How to use Tracealyzer]]
@@ -39,6 +40,7 @@
 1. [[ベンチマーク]]
 1. [[コマンドリスト]]
 ## 開発者向け
+1. [[デバッグ方法]]
 1. [[ファームウェアをカスタムする方法]]
 1. [[新規プロジェクト作成方法]]
 1. [[Tracealyzer使用方法]]
