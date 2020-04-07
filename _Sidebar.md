@@ -18,6 +18,7 @@
 # For Developer
 1. [[Custom firmware]]
 1. [[Generate new project]]
+1. [[How to use Tracealyzer]]
 
 ***
 ## ホーム
@@ -40,4 +41,5 @@
 ## 開発者向け
 1. [[ファームウェアをカスタムする方法]]
 1. [[新規プロジェクト作成方法]]
+1. [[Tracealyzer使用方法]]
 1. [[設計メモ]] 
