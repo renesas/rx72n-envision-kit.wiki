@@ -15,7 +15,8 @@
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" width="480px" target="_blank"></a>
     * QSPIとは、上記回路のSIO0-SIO3のようにデータ信号線が4本、データ同期クロック信号線が1本、チップセレクト信号線が1本の計6本のインタフェースである
-    * 通常SPIはデータ信号線が1本であるため、1クロックあたりの転送効率が4倍になっているため、高速である
+    * 通常SPIはデータ信号線が1本であり、それに対しQSPIではデータ信号線が4本である
+    * 従ってQSPIはSPIに対し1クロックあたりの転送効率が4倍になっているため高速である
 
 # スマートコンフィグレータによるQSPI用ドライバソフトウェアの設定
 ## コンポーネント追加
