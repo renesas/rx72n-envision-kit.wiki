@@ -20,9 +20,20 @@
 # スマートコンフィグレータによるQSPI用ドライバソフトウェアの設定
 ## コンポーネント追加
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" width="480px" target="_blank"></a>
+    * 上記のように3個のコンポーネントを追加する
+        * r_qspi_smstr_rx (上記スクリーンショットで説明)
+        * r_flash_spi
+        * r_memdrv_rx
 
 ## コンポーネント設定
+### r_qspi_smstr_rx
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" width="480px" target="_blank"></a>
+
+### r_flash_spi
+* <工事中>
+
+### r_memdrv_rx
+* <工事中>
 
 ## 端子設定
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/030_e2_studio_sc7.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/030_e2_studio_sc7.png" width="480px" target="_blank"></a>
@@ -30,3 +41,7 @@
     * RX72N Envision KitではQSPIシリアルフラッシュはPD2, PD3, PD5, PD6, PD7の5本で制御を行う
     * PD4は#CS(チップセレクト)に繋いであるが、この回路では1個のシリアルフラッシュのみ接続されチップセレクトしないため使用していない
     * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
+
+## main()関数のコーディング
+* 以下のように rx72n_envision_kit.c にコード追加を行う
+* <工事中>
