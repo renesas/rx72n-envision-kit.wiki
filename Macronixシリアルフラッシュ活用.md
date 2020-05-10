@@ -1,1 +1,31 @@
--工事中-
+# 準備する物
+* 必須
+    * RX72N Envision Kit × 1台
+    * USBケーブル(USB Micro-B --- USB Type A) × 2 本
+    * Windows PC × 1 台
+* Windows PC にインストールするツール
+    * [e2 studio 2020-04](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+        * 初回起動時に時間がかかることがある
+
+# 前提条件
+* [[デバッグ方法]] を完了すること
+* [[新規プロジェクト作成方法]] を完了すること
+　　　　* 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにMacronixシリアルフラッシュアクセス方法のコードを追加する形で実装する
+
+# 回路確認
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" width="480px" target="_blank"></a>
+    * QSPI(Quad Serial Peripheral Interface) とは、上記回路のSIO0-SIO3のようにデータ信号線が4本、データ同期クロック信号線が1本、チップセレクト信号線が1本の計6本のインタフェースである
+    * 通常SPIはデータ信号線が1本であるため、1クロックあたりの転送効率が4倍になっているため、高速である
+
+# スマートコンフィグレータによるQSPI用ドライバソフトウェアのコンポーネント追加
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" width="480px" target="_blank"></a>
+
+# スマートコンフィグレータによるQSPI用ドライバソフトウェアのコンポーネント設定
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" width="480px" target="_blank"></a>
+
+# スマートコンフィグレータによるQSPI用ドライバソフトウェアの端子設定
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/030_e2_studio_sc7.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/030_e2_studio_sc7.png" width="480px" target="_blank"></a>
+    * RX72N マイコンは、1個の端子に複数機能が割り当たっているため、どの機能を使用するかの設定をソフトウェアにより施す必要がある
+    * RX72N Envision KitではQSPIシリアルフラッシュはPD2, PD3, PD5, PD6, PD7の5本で制御を行う
+    * PD4は#CS(チップセレクト)に繋いであるが、この回路では1個のシリアルフラッシュのみ接続されチップセレクトしないため使用していない
+    * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
