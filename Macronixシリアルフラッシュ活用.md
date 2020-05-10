@@ -12,9 +12,6 @@
 * [[新規プロジェクト作成方法]] を完了すること
     * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにMacronixシリアルフラッシュアクセス方法のコードを追加する形で実装する
 
-# 目標
-* RX72NのQSPI(Quad Serial Peripheral Interface) に接続されたMacronix社製シリアルフラッシュチップへのR/W方法をRX72N Envision Kitにて実機確認すること
-
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" width="480px" target="_blank"></a>
     * QSPIとは、上記回路のSIO0-SIO3のようにデータ信号線が4本、データ同期クロック信号線が1本、チップセレクト信号線が1本の計6本のインタフェースである
