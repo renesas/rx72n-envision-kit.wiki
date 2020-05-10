@@ -45,3 +45,5 @@
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * <工事中>
+    * 以下コードをもってこればよいはず
+        * ${base_folder}/rx72n-envision-kit/vendors/renesas/boards/rx72n-envision-kit/aws_demos/application_code/renesas_code/serial_flash_task.c
