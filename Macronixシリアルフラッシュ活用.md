@@ -10,7 +10,7 @@
 # 前提条件
 * [[デバッグ方法]] を完了すること
 * [[新規プロジェクト作成方法]] を完了すること
-　　　　* 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにMacronixシリアルフラッシュアクセス方法のコードを追加する形で実装する
+    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにMacronixシリアルフラッシュアクセス方法のコードを追加する形で実装する
 
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" width="480px" target="_blank"></a>
