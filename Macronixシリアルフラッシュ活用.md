@@ -44,7 +44,7 @@
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/030_e2_studio_sc7.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/030_e2_studio_sc7.png" width="480px" target="_blank"></a>
     * RX72N マイコンは、1個の端子に複数機能が割り当たっているため、どの機能を使用するかの設定をソフトウェアにより施す必要がある
     * RX72N Envision KitではQSPIシリアルフラッシュはPD2, PD3, PD5, PD6, PD7の5本で制御を行う
-    * PD4は#CS(チップセレクト)に繋いであるが、この回路では1個のシリアルフラッシュのみ接続されチップセレクトしないため使用していない
+    * PD4は#CS(チップセレクト)に繋いであり、この端子のみQSPI機能ではなく汎用ポート機能を用いて制御するため、r_flash_spi側のFITモジュールにより個別に設定を行う（要改善）
     * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
 
 ### r_flash_spi (ソースコードの微調整)
