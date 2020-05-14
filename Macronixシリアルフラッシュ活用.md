@@ -37,7 +37,7 @@
 
 ### r_memdrv_rx
 * メモリドライバをQSPIに接続する
-* QSPIの転送クロックを30Mbpsに変更
+* QSPIの転送クロック周波数を30MHzに変更
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" width="480px" target="_blank"></a>
 
 ### r_sys_time_rx
