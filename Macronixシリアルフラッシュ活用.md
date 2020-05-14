@@ -29,12 +29,15 @@
 
 ## コンポーネント設定
 ### r_qspi_smstr_rx
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" width="480px" target="_blank"></a>
+* QSPI関連の端子を使用する設定にする
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" width="480px" target="_blank"></a>
 
 ### r_flash_spi
 * 無し（あとでソースコードの微調整が必要）
 
 ### r_memdrv_rx
+* メモリドライバをQSPIに接続する
+* QSPIの転送クロックを30Mbpsに変更
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" width="480px" target="_blank"></a>
 
 ### r_sys_time_rx
