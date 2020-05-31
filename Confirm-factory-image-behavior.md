@@ -9,7 +9,7 @@
     * [USB-Serial Convert PMOD Module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) x 1
     * Windows PC x 1
 
-# SPORTS GAMES demo(BANK A)
+# SPORTS GAMES demo
 * Connect ECN1(USB Micro-B) to power source USB port(PC, etc)
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/001_board_power_on.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/001_board_power_on.jpg" width="480px" target="_blank"></a>
 
@@ -36,13 +36,10 @@
         * Dual mode can select start bank, bank0 or bank1.
             * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/004_rx72n_dual_mode.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/004_rx72n_dual_mode.png" width="480px" target="_blank"></a>
     * SPORTS GAMES demos on Bank0, Benchmark demos on Bank1 in RX72N Envision Kit case
-    * This is "start bank selecting" so actual physical address is not swapped
-    * We called bank A for SPORTS GAMES area, and bank b for Benchmark area
-* How to swap the bank on SPORT GAMES
     * Push SW2 3 times during 3 seconds on RX72N Envision Kit 
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/005_board_SW2.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/005_board_SW2.jpg" width="480px" target="_blank"></a>
 
-# Benchmark demo (BANK B)
+# Benchmark demo
 * Title
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/006_board_power_on2.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/006_board_power_on2.jpg" width="480px" target="_blank"></a>
         * Go to next screen by touching
