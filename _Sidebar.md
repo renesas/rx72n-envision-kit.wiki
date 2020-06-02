@@ -10,6 +10,7 @@
 1. [[D2 audio]]
 1. [[MEMS mic]]
 1. [[ESP32]]
+1. [[How to download Trusted Secure IP(TSIP) driver and confirm basic behavior]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
 1. [[Macronix serial flash]]
 1. [[Segger emWin]]
