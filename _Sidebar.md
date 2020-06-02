@@ -34,6 +34,7 @@
 1. [[D2オーディオ活用]]
 1. [[MEMSマイク活用]]
 1. [[ESP32活用]]
+1. [[Trusted Secure IP(TSIP)ドライバの入手および基本動作確認]]
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
 1. [[Macronixシリアルフラッシュ活用]]
 1. [[Segger emWin活用]]
