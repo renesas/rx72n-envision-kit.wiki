@@ -15,6 +15,7 @@ Welcome to the rx72n-envision-kit wiki!
     * Function for display using emWin from Segger
 * You can add following demo by using firmware update feature
     * Now developing following update firmware
+        * Confirming Crypto performance of Trusted Secure IP (that can handle advanced key management mechanism) inside of RX72N chip
         * OTA Firmware update performance via Amazon Web Services includes update firmware 
         * Audio solution using D2 Audio chip(Renesas) MEMS mic
         * Wireless LAN solution using ESP32(Espressif)
