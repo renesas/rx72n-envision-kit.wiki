@@ -60,7 +60,7 @@
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードでは、「0x12345678, 0x9abcdef0」のパタンの繰り返しをシリアルフラッシュに書込み/読み出しを1MB分繰り返す
-* シリアルフラッシュは上書きができないため、書き込み済みの場合は消去を行うこと。main()ではSERIAL_FLASH_STATE_ERASEで消去を実行。
+* シリアルフラッシュは上書きができないため、消去してから書き込みを行う必要がある。main()ではSERIAL_FLASH_STATE_ERASEで消去を実行。
 ```
 #include "r_smc_entry.h"
 #include "platform.h"
