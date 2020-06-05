@@ -17,7 +17,7 @@
 |v1.0.2|reset||execute software reset|
 |v1.0.2|dataflash|info|read dataflash generic info(physical size, allocated size, free size, etc)|
 |v1.0.2|dataflash|read|read all settings data from dataflash|
-|v1.0.2|dataflash|write aws clientprivatekey|write client private key to connect to AWS|
-|v1.0.2|dataflash|write aws clientcertificate|write client certificate to connect to AWS|
+|v1.0.2|dataflash|write aws clientprivatekey <client private key data>|write <client private key data> to connect to AWS|
+|v1.0.2|dataflash|write aws clientcertificate <client certificate data>|write <client certificate data> to connect to AWS|
 
 * v1.0.2 is under developing
