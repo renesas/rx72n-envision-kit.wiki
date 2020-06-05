@@ -13,11 +13,11 @@
 |v0.9.3|version||read version|
 |v0.9.3|freertos|cpuload read|read CPU usage info from FreeRTOS|
 |v0.9.3|freertos|cpuload reset|reset CPU usage info from FreeRTOS|
-|v1.0.1|timezone|\<timezone\>|set timezone. format <timezone> information is in [link](https://github.com/renesas/rx72n-envision-kit/blob/88695141fc1586bd49b38700bbd6837631175939/vendors/renesas/boards/rx72n-envision-kit/aws_demos/src/smc_gen/r_sys_time_rx/r_sys_time_rx_if.h#L46) For example, inputting UTC+09:00 means Japan Standard Time.|
+|v1.0.1|timezone|\<timezone\>|set timezone. format \<timezone\> information is in [link](https://github.com/renesas/rx72n-envision-kit/blob/88695141fc1586bd49b38700bbd6837631175939/vendors/renesas/boards/rx72n-envision-kit/aws_demos/src/smc_gen/r_sys_time_rx/r_sys_time_rx_if.h#L46) For example, inputting UTC+09:00 means Japan Standard Time.|
 |v1.0.2|reset||execute software reset|
 |v1.0.2|dataflash|info|read dataflash generic info(physical size, allocated size, free size, etc)|
 |v1.0.2|dataflash|read|read all settings data from dataflash|
-|v1.0.2|dataflash|write aws clientprivatekey <client private key data>|write <client private key data> to connect to AWS|
-|v1.0.2|dataflash|write aws clientcertificate <client certificate data>|write <client certificate data> to connect to AWS|
+|v1.0.2|dataflash|write aws clientprivatekey \<client private key data\>|write \<client private key data\> to connect to AWS|
+|v1.0.2|dataflash|write aws clientcertificate \<client certificate data\>|write \<client certificate data\> to connect to AWS|
 
 * v1.0.2 is under developing
