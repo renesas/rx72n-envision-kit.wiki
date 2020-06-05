@@ -71,6 +71,7 @@
     * Command response behavior
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/011_pc_teraterm2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/011_pc_teraterm2.png" width="480px" target="_blank"></a>
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/012_board_serial_terminal3.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/012_board_serial_terminal3.jpg" width="480px" target="_blank"></a>
+            * Same Teraterm text will be displayed on RX72N Envision Kit
             * Push [next] button
 * Amazon FreeRTOS demo
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/013_board_network.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/013_board_network.jpg" width="480px" target="_blank"></a>
