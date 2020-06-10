@@ -39,11 +39,15 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[Segger emWin]]
 1. [[Benchmark]]
 1. [[Command list]]
-# For Developer
+# For Developer(for initial firmware base)
 1. [[How to debug]]
 1. [[Custom firmware]]
-1. [[Generate new project]]
 1. [[How to use Tracealyzer]]
+# For Developer(for new project base)
+1. [[Generate new project]]
+1. [[+SCI]]
+1. [[+Ether+TCP/IP]]
+1. [[+SDHI+SD Card Driver+Filesystem]]
 
 # Table of firmware for update
 * How to write firmware = [[Update firmware from SD card]]
