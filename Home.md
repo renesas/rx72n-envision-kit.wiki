@@ -44,7 +44,7 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[How to debug]]
 1. [[Custom firmware]]
 1. [[How to use Tracealyzer]]
-### for new project base
+### new project base
 1. [[Generate new project]]
 1. [[+SCI_]]
 1. [[+Ether+TCP/IP_]]
