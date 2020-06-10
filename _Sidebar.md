@@ -16,11 +16,13 @@
 1. [[Segger emWin]]
 1. [[Benchmark]]
 1. [[Command list]]
-# For Developer(for initial firmware base)
+# For Developer1
+## for initial firmware base
 1. [[How to debug]]
 1. [[Custom firmware]]
 1. [[How to use Tracealyzer]]
-# For Developer(for new project base)
+# For Developer2
+## for new project base
 1. [[Generate new project]]
 1. [[+SCI_]]
 1. [[+Ether+TCP/IP_]]
