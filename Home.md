@@ -45,9 +45,9 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[How to use Tracealyzer]]
 # For Developer(for new project base)
 1. [[Generate new project]]
-1. [[+SCI]]
-1. [[+Ether+TCP/IP]]
-1. [[+SDHI+SD Card Driver+Filesystem]]
+1. [[+SCI_]]
+1. [[+Ether+TCP/IP_]]
+1. [[+SDHI+SD Card Driver+Filesystem_]]
 
 # Table of firmware for update
 * How to write firmware = [[Update firmware from SD card]]
