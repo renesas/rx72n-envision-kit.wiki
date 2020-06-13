@@ -64,6 +64,8 @@
     * my_sw_charput_function()の実装はユーザが自由に作りこみができる
     * RX72N Envision Kitではmy_sw_charput_function()をSCIチャネル2のUARTモードの送信関数で実装することで、printf()の出力をCN8に接続し、PCとUART通信が可能となる
     * このときのprintf()のデータ出力経路をまとめると「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→my_sw_charput_function()→R_SCI_Send(channel2, ...)->SCI2(TXD2) -> P13 -> CN8 -> USBケーブル -> PC(COMポート) -> PC(Tera Term等)」となる
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/039_printf.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/039_printf.png" width="480px" target="_blank"></a>
+
 
 ## 端子設定
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" width="480px" target="_blank"></a>
