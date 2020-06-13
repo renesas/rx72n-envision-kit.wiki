@@ -164,6 +164,8 @@ char my_sw_charget_function(void)
 * このコードでは、SCI2からの入力をSCI2の割り込みで1バイトずつ受信し、改行コードが受信されたらグローバル変数のフラグをONにセットしmain()側で検出させることとする
 * my_sw_charget_function()の実装は「何もしない」となっている
 * my_sw_charget_function()を実装しscanf()等を使用可能としても良いが、scanf()はユーザからの入力を常に待つ状態となりリアルタイムOSを使わない場合他のソフトウェアが一切動かせないため、ここでは未実装とした
+* ここでは、"hello"とコマンドを打ち込むと"Hello World."がレスポンスとして返る実装とした
+* コマンドを追加する場合、get_command_code()関数を拡張し、main()内のswitch-caseを拡張すればよい
 
 ```
 #include <stdio.h>
