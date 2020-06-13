@@ -17,7 +17,9 @@
 |v1.0.2|reset||execute software reset|
 |v1.0.2|dataflash|info|read dataflash generic info(physical size, allocated size, free size, etc)|
 |v1.0.2|dataflash|read|read all settings data from dataflash|
-|v1.0.2|dataflash|write aws clientprivatekey|write client private key(PEM format) data to connect to AWS. You can  cancel input mode to use "exit" or "quit".|
-|v1.0.2|dataflash|write aws clientcertificate|write client certificate data(PEM format) to connect to AWS. You can  cancel input mode to use "exit" or "quit".|
+|v1.0.2|dataflash|write aws clientprivatekey|write client private key(PEM format) data to connect to AWS. Terminal will wait your input after this command. You can cancel input mode to use "exit" or "quit".|
+|v1.0.2|dataflash|write aws clientcertificate|write client certificate data(PEM format) to connect to AWS. Terminal will wait your input after this command. You can cancel input mode to use "exit" or "quit".|
+|v1.0.2|dataflash|write aws codesignercertificate|write firmware integrity check public key certificate data(PEM format) when executing Amazon FreeRTOS OTA. Terminal will wait your input after this command. You can cancel input mode to use "exit" or "quit".|
+|v1.0.2|dataflash|write aws mqttbrokerendpoint <mqtt_broker_end_point>|write MQTT Broker Endpoint to connect to AWS.|
+|v1.0.2|dataflash|write aws iothingname <iot_thing_name>|write IoT Thing name to connect to AWS.|
 
-* v1.0.2 is under developing
