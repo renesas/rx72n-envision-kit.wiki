@@ -1,12 +1,17 @@
 # 準備する物
 * 必須
     * RX72N Envision Kit × 1台
-    * USBケーブル(USB Micro-B --- USB Type A) × 2 本
+    * USBケーブル(USB Micro-B --- USB Type A) × 3 本 
+    * LANケーブル(インターネット接続可能なネットワークに接続されていること) × 1 本
+    * [USB-シリアル変換 PMODモジュール](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) × 1 台
     * Windows PC × 1 台
         * Windows PC にインストールするツール
             * [e2 studio 2020-04](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
                 * 初回起動時に時間がかかることがある
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01以降
+            * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105で動作確認済み
+                * [シリアル接続における高速なファイル転送](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) を OFF にする
+                    * Tera Term -> 設定 -> 設定の読み込み -> TERATERM.INI を テキストエディタで開く -> 設定を変更 -> 保存 -> Tera Term再起動
 
 # 前提条件
 * Amazon FreeRTOSチュートリアル [デバイスをAWS IoTに登録する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B) を完了すること
