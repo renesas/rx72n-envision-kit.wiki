@@ -10,8 +10,8 @@
     * Windows PC x 1
         * Install items to Windows PC
             * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105 is confirmed
-                * [シリアル接続における高速なファイル転送](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) を OFF にする
-                    * Tera Term -> 設定 -> 設定の読み込み -> TERATERM.INI を テキストエディタで開く -> 設定を変更 -> 保存 -> Tera Term再起動
+                * [High Speed File Transfer on Serial Connection](https://ttssh2.osdn.jp/manual/4/en/setup/teraterm-trans.html#FileSendHighSpeedMode) を OFF にする
+                    * Tera Term -> Settings -> Import Settings -> Open TERATERM.INI by text editor -> change settings -> save -> Restart Tera Term
 
 # SPORTS GAMES demo
 * Connect ECN1(USB Micro-B) to power source USB port(PC, etc)
