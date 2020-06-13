@@ -20,7 +20,7 @@
     * SCI(Serial Communication Interface)とは、上記回路のP13/TXD2、P12/RXD2のようにデータ信号線の送信側TXDx、受信側RXDx(xはチャネル番号)の2本のUARTインタフェースを持つ
     * TXDx、RXDx にCTS/RTS信号を追加してフロー制御機構を併せ持ったUARTインタフェースとして使用することも可能
     * また、I2CやSPIなどのUART以外のモードとしても使用可能
-    * **RX72N Envision Kit では、 SCIのチャネル2をUSB-シリアル変換チップを介しCN8に接続されており、RX72NとPCとはCN8コネクタを通じてUART通信することが可能**
+    * RX72N Envision Kit では、**SCIのチャネル2**をUSB-シリアル変換チップを介しCN8に接続されており、RX72NとPCとはCN8コネクタを通じてUART通信することが可能
     * 上記回路においてCN8はSW3の選択によりESP32(WiFiモジュール)と接続することも可能
         * これはESP32のファームウェアを更新したり、接続先のSSL証明書を書き込むための仕掛けである
         * 通常システム動作時はこの機能は使わず、RX72NとCN8を接続するようSW3を設定しておく
