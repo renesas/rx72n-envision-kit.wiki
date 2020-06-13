@@ -56,6 +56,7 @@ Welcome to the rx72n-envision-kit wiki!
 
 | Firmware version | Download | Changes |
 | ------------- | ------------- | ------------- |
+| v1.0.2 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v102/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Added Amazon FreeRTOS OTA related demo<br>(2)Remove serial terminal display, and system log display |
 | v1.0.1 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v101/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Added CPU usage info<br>(2)Added updating time info from Internet |
 
 * Please save as file with right click
