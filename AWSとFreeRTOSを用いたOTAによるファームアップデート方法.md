@@ -25,4 +25,4 @@
 
 # [FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) の各前提条件
 * [更新を保存する Amazon S3 バケットを作成する](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/dg-ota-bucket.html)
-    * この項目は特に注意事項無し。書いてある通りに設定すればよい。
+    * 「[Next (次へ)] を選択して、デフォルトのアクセス許可を受け入れます。」については特に設定項目なし * 要確認 *
