@@ -51,6 +51,20 @@
 ### r_byteq
 * 無し
 
+### r_bsp
+* UARTの送受信をより一般的なC言語のソフトウェアインタフェース(printf(), scanf()等)で用いるため、r_bspで標準ライブラリの入出力先を変更する
+    * PC上のソフトウェアでprintf()を実行すると「printf()→C言語標準ライブラリ→PC画面上に文字列が表示される」となる
+    * RXマイコン上のソフトウェアでprintf()を実行すると「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→E1/E2エミュレータのデバッグポート出力」となっている
+        * この結果、e2 studio のRenesas Debug Virtual Consolウィンドウにprintf()データが到達する
+    * デフォルトでは上記のようにE1/E2デバッガのインタフェース経由で入出力される設定になっている
+    * デバッガを接続しているときはデフォルトでもよいが、実機をスタンドアロン(デバッガ非接続)で動作させるときにも実機とPCを繋いで実機を操作したい場面は多い
+    * r_bsp で以下設定を行う
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/038_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/038_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * 上記設定を施すとprintf()のデータ伝達経路が「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→my_sw_charput_function()」に切り替わる
+    * my_sw_charput_function()の実装はユーザが自由に作りこみができる
+    * RX72N Envision Kitではmy_sw_charput_function()をSCIチャネル2のUARTモードの送信関数で実装することで、printf()の出力をCN8に接続し、PCとUART通信が可能となる
+    * このときのprintf()のデータ出力経路をまとめると「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→my_sw_charput_function()→R_SCI_Send(channel2, ...)->SCI2(TXD2) -> P13 -> CN8 -> USBケーブル -> PC(COMポート) -> PC(Tera Term等)」となる
+
 ## 端子設定
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" width="480px" target="_blank"></a>
     * RX72N マイコンは、1個の端子に複数機能が割り当たっているため、どの機能を使用するかの設定をソフトウェアにより施す必要がある
