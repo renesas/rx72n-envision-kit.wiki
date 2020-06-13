@@ -20,3 +20,8 @@
     * 自分のRX72N Envision Kit用の「モノの名前」の文字列が入手出来ていること
         * 例: rx72n_envision_kit
     * 自分のRX72N Envision Kit用の「モノ」がAWSにアクセスするための証明書/パブリックキー/プライベートキーのファイルが入手出来ていること
+* [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) の各前提条件を完了すること
+    * ここでは各項目における実際の操作について注意事項を中心に紹介する
+
+# [Amazon FreeRTOS 無線による更新](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) の各前提条件
+* [更新を保存する Amazon S3 バケットを作成する](https://docs.aws.amazon.com/freertos/latest/userguide/dg-ota-bucket.html)
