@@ -73,7 +73,7 @@
     * RX72N Envision KitではSCIはP13(<-TXD2), P12(<-RXD2)の2本でUART制御を行う
     * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
 
-## main()関数のコーディング
+## main()関数のコーディング(送信側)
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードでは、printf()の出力をSCIチャネル2に出力する
 * my_sw_charput_function()の実装は「送信バッファが空であることを確認→送信実行→送信完了を待たずに終了」となっている
@@ -102,8 +102,8 @@ static sci_hdl_t sci_handle;
 
 void main(void)
 {
-	uint32_t cmt_channel;
-	R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
+    uint32_t cmt_channel;
+    R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
     sci_cfg_t   my_sci_config;
 
     /* Set up the configuration data structure for asynchronous (UART) operation. */
@@ -158,3 +158,9 @@ char my_sw_charget_function(void)
 	return 0;
 }
 ```
+
+## main()関数のコーディング(受信側)
+* 以下のように rx72n_envision_kit.c にコード追加を行う
+* このコードでは、SCI2からの入力をSCI2の割り込みで1バイトずつ受信し、改行コードが受信されたらグローバル変数のフラグをONにセットしmain()側で検出させることとする
+* my_sw_charget_function()の実装は「何もしない」となっている
+* my_sw_charget_function()を実装しscanf()等を使用可能としても良いが、scanf()はユーザからの入力を常に待つ状態となりリアルタイムOSを使わない場合他のソフトウェアが一切動かせないため、ここでは未実装とした
