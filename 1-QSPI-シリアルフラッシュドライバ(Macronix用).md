@@ -9,7 +9,6 @@
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02以降
 
 # 前提条件
-* [[デバッグ方法]] を完了すること
 * [[新規プロジェクト作成方法]] を完了すること
     * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにMacronixシリアルフラッシュアクセス方法のコードを追加する形で実装する
 
