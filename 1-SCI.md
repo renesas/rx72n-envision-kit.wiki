@@ -20,7 +20,7 @@
     * SCI(Serial Communication Interface)とは、上記回路のP13/TXD2、P12/RXD2のようにデータ信号線の送信側TXDx、受信側RXDx(xはチャネル番号)の2本のUARTインタフェースを持つ
     * TXDx、RXDx にCTS/RTS信号を追加してフロー制御機構を併せ持ったUARTインタフェースとして使用することも可能
     * また、I2CやSPIなどのUART以外のモードとしても使用可能
-    * RX72N Envision Kit では、 SCIのチャネル2をUSB-シリアル変換チップを介しCN8に接続されており、RX72NとPCとはCN8コネクタを通じてUART通信することが可能
+    * RX72N Envision Kit では、**SCIのチャネル2**をUSB-シリアル変換チップを介しCN8に接続されており、RX72NとPCとはCN8コネクタを通じてUART通信することが可能
     * 上記回路においてCN8はSW3の選択によりESP32(WiFiモジュール)と接続することも可能
         * これはESP32のファームウェアを更新したり、接続先のSSL証明書を書き込むための仕掛けである
         * 通常システム動作時はこの機能は使わず、RX72NとCN8を接続するようSW3を設定しておく
@@ -31,29 +31,24 @@
             * つまり、ESP32のファームウェアを更新したりSSL証明書を書き込むとき以外はSW3-2をOFFにすること
         * ESP32の応用については[[ESP32活用]]のページを参照のこと
 
-# スマートコンフィグレータによるSCI用ドライバソフトウェアの設定 <以下工事中>
+# スマートコンフィグレータによるSCI用ドライバソフトウェアの設定
 ## コンポーネント追加
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" width="480px" target="_blank"></a>
     * 上記のように4個のコンポーネントを追加する
-        * r_qspi_smstr_rx (上記スクリーンショットで説明)
-        * r_flash_spi
-        * r_memdrv_rx
-        * r_sys_time_rx
+        * r_sci_rx (上記スクリーンショットで説明)
+        * r_byteq
+* r_sci_rx が表示されない場合、「ソフトウェアコンポーネントの選択」ウィンドウにおいて「基本設定」を選択し「すべてのFITモジュールを表示」にチェックを入れる
 
 ## コンポーネント設定
-### r_qspi_smstr_rx
-* QSPI関連の端子を使用する設定にする
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" width="480px" target="_blank"></a>
+### r_sci_rx
+* SCI関連設定を施す (UART使用、SCIチャネル2使用)
+    * Use ASYNC mode を Include (クロック非同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-### r_flash_spi
-* 無し（あとでソースコードの微調整が必要）
+* SCI関連の端子を使用する設定にする (SCI2のTXD2をP13、RXD2をP12に接続)
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-### r_memdrv_rx
-* メモリドライバをQSPIに接続する
-* QSPIの転送クロック周波数を30MHzに変更
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" width="480px" target="_blank"></a>
-
-### r_sys_time_rx
+### r_byte1
 * 無し
 
 ## 端子設定
