@@ -45,10 +45,10 @@
     * Use ASYNC mode を Include (クロック非同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-* SCI関連の端子を使用する設定にする (SCI2のTXD2をP13、RXD2をP12に接続)
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
+* SCI関連の端子を使用する設定にする (SCI2のTXD2、RXD2使用)
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/036_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/036_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-### r_byte1
+### r_byteq
 * 無し
 
 ## 端子設定
