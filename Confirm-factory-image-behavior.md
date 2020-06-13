@@ -10,7 +10,7 @@
     * Windows PC x 1
         * Install items to Windows PC
             * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105 is confirmed
-                * [High Speed File Transfer on Serial Connection](https://ttssh2.osdn.jp/manual/4/en/setup/teraterm-trans.html#FileSendHighSpeedMode) を OFF にする
+                * [High Speed File Transfer on Serial Connection](https://ttssh2.osdn.jp/manual/4/en/setup/teraterm-trans.html#FileSendHighSpeedMode) -> Turn off this function
                     * Tera Term -> Settings -> Import Settings -> Open TERATERM.INI by text editor -> change settings -> save -> Restart Tera Term
 
 # SPORTS GAMES demo
