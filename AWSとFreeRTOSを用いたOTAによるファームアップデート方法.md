@@ -27,4 +27,5 @@
 * [更新を保存する Amazon S3 バケットを作成する](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/dg-ota-bucket.html)
     * 5.「[Next (次へ)] を選択して、デフォルトのアクセス許可を受け入れます。」については特に設定項目なし
 * [OTA 更新サービスロールを作成する](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-service-role.html)
-    * 「[Next: Tags (次の手順: タグ)] を選択します。」の前に「[Next: Access Control (次の手順: アクセス制限)] 」が必要なようだがここでは何も設定しなくてよい
+    * 7.「[Next: Tags (次の手順: タグ)] を選択します。」の前に「[Next: Access Control (次の手順: アクセス制限)] 」が必要なようだがここでは何も設定しなくてよい
+* 
