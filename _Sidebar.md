@@ -23,9 +23,9 @@
 1. [[How to use Tracealyzer]]
 ### new project base
 1. [[Generate new project]]
-1. [[+SCI_]]
-1. [[+Ether+TCP/IP_]]
-1. [[+SDHI+SD Card Driver+Filesystem_]]
+1. [[1+SCI_]]
+1. [[1+Ether+TCP/IP_]]
+1. [[1+SDHI+SD Card Driver+Filesystem_]]
 
 ***
 ## ホーム
@@ -54,7 +54,7 @@
 1. [[設計メモ]] 
 ### 新規プロジェクトベース
 1. [[新規プロジェクト作成方法]]
-1. [[+SCI]]
-1. [[+Ether+TCP/IP]]
-1. [[+SDHI+SDカードドライバ+ファイルシステム]]
-1. [[+QSPI+シリアルフラッシュドライバ(Macronix用)]]
+1. [[1+SCI]]
+1. [[1+Ether+TCP/IP]]
+1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
+1. [[1+QSPI+シリアルフラッシュドライバ(Macronix用)]]
