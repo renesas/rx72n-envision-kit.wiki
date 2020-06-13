@@ -42,7 +42,7 @@
 ## コンポーネント設定
 ### r_sci_rx
 * SCI関連設定を施す (UART使用、SCIチャネル2使用)
-    * Use ASYNC mode を Include (クロック非同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
+    * Use ASYNC mode を Include (調歩同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
 * SCI関連の端子を使用する設定にする (SCI2のTXD2、RXD2使用)
