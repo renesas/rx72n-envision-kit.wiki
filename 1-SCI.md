@@ -31,29 +31,24 @@
             * つまり、ESP32のファームウェアを更新したりSSL証明書を書き込むとき以外はSW3-2をOFFにすること
         * ESP32の応用については[[ESP32活用]]のページを参照のこと
 
-# スマートコンフィグレータによるSCI用ドライバソフトウェアの設定 <以下工事中>
+# スマートコンフィグレータによるSCI用ドライバソフトウェアの設定
 ## コンポーネント追加
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/028_e2_studio_sc5.png" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" width="480px" target="_blank"></a>
     * 上記のように4個のコンポーネントを追加する
-        * r_qspi_smstr_rx (上記スクリーンショットで説明)
-        * r_flash_spi
-        * r_memdrv_rx
-        * r_sys_time_rx
+        * r_sci_rx (上記スクリーンショットで説明)
+        * r_byteq
+* r_sci_rx が表示されない場合、「ソフトウェアコンポーネントの選択」ウィンドウにおいて「基本設定」を選択し「すべてのFITモジュールを表示」にチェックを入れる
 
 ## コンポーネント設定
-### r_qspi_smstr_rx
-* QSPI関連の端子を使用する設定にする
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/029_e2_studio_sc6.png" width="480px" target="_blank"></a>
+### r_sci_rx
+* SCI関連設定を施す
+    * Use ASYNC mode を Include (クロック非同期式モードを選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-### r_flash_spi
-* 無し（あとでソースコードの微調整が必要）
+* SCI関連の端子を使用する設定にする
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-### r_memdrv_rx
-* メモリドライバをQSPIに接続する
-* QSPIの転送クロック周波数を30MHzに変更
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/032_e2_studio_sc9.png" width="480px" target="_blank"></a>
-
-### r_sys_time_rx
+### r_byte1
 * 無し
 
 ## 端子設定
