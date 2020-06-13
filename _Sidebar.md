@@ -5,7 +5,6 @@
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
 # Additional
-1. [[AWS with FreeRTOS demos]]
 1. [[OTA via AWS with FreeRTOS]]
 1. [[D2 audio]]
 1. [[MEMS mic]]
@@ -35,7 +34,6 @@
 1. [[SDカードを用いたファームアップデート方法]]
 1. [[初期ファームウェアに戻す方法]]
 # 追加情報
-1. [[AWSとFreeRTOSを用いたデモ]]
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
 1. [[D2オーディオ活用]]
 1. [[MEMSマイク活用]]
