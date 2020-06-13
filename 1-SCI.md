@@ -203,8 +203,8 @@ static volatile uint32_t sci_command_received_flag;
 
 void main(void)
 {
-	uint32_t cmt_channel;
-	R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
+    uint32_t cmt_channel;
+    R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
     sci_cfg_t   my_sci_config;
 
     /* Set up the configuration data structure for asynchronous (UART) operation. */
@@ -220,39 +220,39 @@ void main(void)
     R_SCI_Open(SCI_CH2, SCI_MODE_ASYNC, &my_sci_config, sci_callback, &sci_handle);
     R_SCI_PinSet_SCI2();
 
-	printf("%s", PROMPT);
-	while(1)
-	{
-		while(sci_command_received_flag)
-		{
-			if ( 0 != sscanf((char*)sci_buffer, "%256s %256s %256s %256s %256s", command, arg1, arg2, arg3, arg4))
-			{
-				switch(get_command_code(command))
-				{
-				    case COMMAND_HELLO:
-				        printf("Hello World.\n");
-				    	break;
-				    default:
-				        printf("Command not found.\n");
-				    	break;
-				}
-			}
-			sci_command_received_flag = 0;
-			printf("%s", PROMPT);
-		}
-	}
+    printf("%s", PROMPT);
+    while(1)
+    {
+        while(sci_command_received_flag)
+        {
+            if ( 0 != sscanf((char*)sci_buffer, "%256s %256s %256s %256s %256s", command, arg1, arg2, arg3, arg4))
+            {
+                switch(get_command_code(command))
+                {
+                    case COMMAND_HELLO:
+                        printf("Hello World.\n");
+                        break;
+                    default:
+                        printf("Command not found.\n");
+                        break;
+                }
+            }
+            sci_command_received_flag = 0;
+            printf("%s", PROMPT);
+        }
+    }
 }
 
 void cmt_callback(void *arg)
 {
-	if(PORT4.PIDR.BIT.B0 == 1)
-	{
-		PORT4.PODR.BIT.B0 = 0;
-	}
-	else
-	{
-		PORT4.PODR.BIT.B0 = 1;
-	}
+    if(PORT4.PIDR.BIT.B0 == 1)
+    {
+        PORT4.PODR.BIT.B0 = 0;
+    }
+    else
+    {
+        PORT4.PODR.BIT.B0 = 1;
+    }
 }
 
 void sci_callback(void *arg)
@@ -263,22 +263,22 @@ void sci_callback(void *arg)
 
     if (SCI_EVT_RX_CHAR == p_args->event)
     {
-    	R_SCI_Receive(p_args->hdl, &sci_buffer[sci_current_received_size], 1);
-    	R_SCI_Send(sci_handle, (uint8_t*)&sci_buffer[sci_current_received_size], 1);
-    	if(((char)sci_buffer[sci_current_received_size - 1] == '\r') && ((char)sci_buffer[sci_current_received_size] == '\n'))
-    	{
-    		sci_buffer[sci_current_received_size + 1] = 0;
-    		sci_command_received_flag = 1;
-    		sci_current_received_size = 0;
-    	}
-    	else if(sci_current_received_size == (sizeof(sci_buffer) - 1)) /* -1 means string terminator after "\n" */
-    	{
-    		sci_current_received_size = 0;
-    	}
-    	else
-    	{
-        	sci_current_received_size++;
-    	}
+        R_SCI_Receive(p_args->hdl, &sci_buffer[sci_current_received_size], 1);
+        R_SCI_Send(sci_handle, (uint8_t*)&sci_buffer[sci_current_received_size], 1);
+        if(((char)sci_buffer[sci_current_received_size - 1] == '\r') && ((char)sci_buffer[sci_current_received_size] == '\n'))
+        {
+            sci_buffer[sci_current_received_size + 1] = 0;
+            sci_command_received_flag = 1;
+            sci_current_received_size = 0;
+        }
+        else if(sci_current_received_size == (sizeof(sci_buffer) - 1)) /* -1 means string terminator after "\n" */
+        {
+            sci_current_received_size = 0;
+        }
+        else
+        {
+            sci_current_received_size++;
+        }
     }
 }
 
@@ -296,7 +296,7 @@ void my_sw_charput_function(char *data)
 
 char my_sw_charget_function(void)
 {
-	return 0;
+    return 0;
 }
 
 static int32_t get_command_code(uint8_t *command)
@@ -305,7 +305,7 @@ static int32_t get_command_code(uint8_t *command)
 
     if(!strcmp((char*)command, "hello"))
     {
-    	return_code = COMMAND_HELLO;
+        return_code = COMMAND_HELLO;
     }
     else
     {
