@@ -131,7 +131,7 @@ gQIhAO75WVGyGt58QCGNx3wMcbaDgJ4Xpqj0SWTWdxdz0jh1
 -----END CERTIFICATE-----
 stored data into dataflash correctly.
 ```
-## MQTTブローカーエンドポイントの入力
+## IoTエンドポイントの入力
 * dataflash write aws mqttbrokerendpoint <mqtt_broker_endpoint> と入力し、エンターキー
 * <mqtt_broker_endpoint> は以下で確認可能
     * [AWS IoTのエンドポイントを確認する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B)
