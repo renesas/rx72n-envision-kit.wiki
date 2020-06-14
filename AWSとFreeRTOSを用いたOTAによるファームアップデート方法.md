@@ -65,4 +65,6 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
             * [AWS Certificate Manager](https://ap-northeast-1.console.aws.amazon.com/acm/home?region=ap-northeast-1) を開く
 * [Code Signing for AWS IoT へのアクセスの許可](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/code-sign-policy.html)
     * 特筆事項無し
-* 
+* [OTA ライブラリで FreeRTOS をダウンロードする](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-download-freertos.html)
+    * 以降はAWS認証済みの環境での話であり、RX72N Envision KitはAWS認証未取得のため、以下手順で進む
+
