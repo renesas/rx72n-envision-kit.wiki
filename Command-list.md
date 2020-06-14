@@ -22,4 +22,5 @@
 |v1.0.2|dataflash|write aws codesignercertificate|write firmware integrity check public key certificate data(PEM format) when executing Amazon FreeRTOS OTA. Terminal will wait your input after this command. You can cancel input mode to use "exit" or "quit".|
 |v1.0.2|dataflash|write aws mqttbrokerendpoint <mqtt_broker_end_point>|write MQTT Broker Endpoint to connect to AWS.|
 |v1.0.2|dataflash|write aws iothingname <iot_thing_name>|write IoT Thing name to connect to AWS.|
+|v1.0.3|dataflash|erase|erase all data stored into dataflash|
 
