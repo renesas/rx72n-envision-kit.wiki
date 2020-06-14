@@ -23,10 +23,29 @@
 * [FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) の各前提条件を完了すること
     * ここでは各項目における実際の操作について2020/06/14時点の注意事項を中心に紹介する
 
+# キーワード
+* AWSの設定では以下キーワードが出てくる
+* キーワードに対し入力が求められる名前や、予めアカウント毎に決まっている値がある
+* テキストエディタにキーワードを張り付けておき、手順を進める毎にその名前や値を列挙しておくとよい
+* 特にアクセスポリシー用のコードには、これらキーワードを代名詞とした状態で解説されており、ポリシー適用前に自力でコード書き換えが必要である
+* 本稿ではキーワードに対し以下のように名前や値を定義する
+```
+AWSアカウントID: 211xxxxxxxxx (x=伏字)
+S3バケット: rx72n-envision-kit
+OTAサービスロール: rx72n-envision-kit-ota
+OTAサービスロースIAMアクセスポリシー: rx72n-envision-kit-ota-iam
+OTAサービスロースS3バケットアクセスポリシー: rx72n-envision-kit-ota-s3
+```
+
 # [FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) の各前提条件
 * [更新を保存する Amazon S3 バケットを作成する](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/dg-ota-bucket.html)
     * 5.「[Next (次へ)] を選択して、デフォルトのアクセス許可を受け入れます。」については特に設定項目なし
 * [OTA 更新サービスロールを作成する](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-service-role.html)
     * 7.「[Next: Tags (次の手順: タグ)] を選択します。」の前に「[Next: Access Control (次の手順: アクセス制限)] 」が必要なようだがここでは何も設定しなくてよい
 * [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html)
-    * a
+    * 予めIAMユーザを登録しておく必要がある
+        * [IAMコンソール](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) にて「ユーザ」を選択し「ユーザを追加」ボタンを押す
+        * アクセスの種類で「プログラムによるアクセス」を選んでおく
+        * 他はデフォルトでOK
+        * あとは [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) に従って進めていく
+    * 
