@@ -69,7 +69,7 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
     * 以降はAWS認証済みの環境での話であり、RX72N Envision KitはAWS認証未取得のため、以下手順で進む
 
 # OTAによるファームアップデート手順
-* [実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E6%89%8B%E9%A0%86%E3%81%BE%E3%81%A8%E3%82%81) の「手順まとめ」の8以降を参照
+* ルネサスの Amazon FreeRTOS wikiのOTA解説ページの[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) の「手順まとめ」の8以降を参照
     * 注意事項
         * RX65N RSK は RX72N Envision Kit、RX65NはRX72Nに読み替える
         * user_application は aws_demos に読み替える
