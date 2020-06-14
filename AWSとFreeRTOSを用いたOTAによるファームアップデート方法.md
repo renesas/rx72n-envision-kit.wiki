@@ -69,7 +69,102 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
     * 以降はAWS認証済みの環境での話であり、RX72N Envision KitはAWS認証未取得のため、以下手順で進む
 
 # OTAによるファームアップデート手順
-* ルネサスの Amazon FreeRTOS wikiのOTA解説ページの[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) の「手順まとめ」の8以降を参照
+* ルネサスの Amazon FreeRTOS wikiのOTA解説ページの[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) の「手順まとめ」を参照
     * 注意事項
         * RX65N RSK は RX72N Envision Kit、RX65NはRX72Nに読み替える
         * user_application は aws_demos に読み替える
+        * 手順5のブートローダ用公開鍵はRX72N Envision Kitではすでにソースコードに埋め込み済み
+        * 手順3の各種パラメータおよび、手順6のアプリケーション用公開鍵はRX72N Envision KitではUART経由で入力必要
+
+# 手順3の各種パラメータおよび、手順6のアプリケーション用公開鍵入力方法
+* ルネサスの Amazon FreeRTOS wikiのOTA解説ページの[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) の「手順まとめ」の手順19まで進める（手順3と手順6のソースコード書き換えは無視）
+* Tera Term で CN8と通信できることを確認 (デフォルト状態だとブートローダのログの後に「RX72N Envision Kit」とプロンプトが出て入力状態となる)
+## クライアント秘密鍵の入力
+* dataflash write aws clientprivatekeyと入力し、エンターキー
+* 入力待ちとなる
+* クライアント秘密鍵を入力: AWS IoT Core が生成したクライアント秘密鍵（3axxxxxxxx-private.pem.key）をテキストエディタで開きTera Termにコピー&ペースト
+* stored data into dataflash correctly. と表示されればOK
+```
+$ RX72N Envision Kit
+$ dataflash write aws clientprivatekey
+-----BEGIN RSA PRIVATE KEY-----
+MIIEogIBAAKCAQEAzhY82YODydQYFH/yFZONXFYMNJ86US+Ph+snfsinjFFU3kOp
+ :
+ : (省略)
+ :
+5M9Nxhh8FDzNJibzbLSZQHJNgEu9nufrOkLLxv/84heYH/W/Ako=
+-----END RSA PRIVATE KEY-----
+stored data into dataflash correctly.
+```
+## クライアント証明書の入力
+* dataflash write aws clientcertificateと入力し、エンターキー
+* 入力待ちとなる
+* クライアント証明書を入力: AWS IoT Core が生成したクライアント証明書（3axxxxxxxx-certificate.pem.crt）をテキストエディタで開きTera Termにコピー&ペースト
+* stored data into dataflash correctly. と表示されればOK
+```
+RX72N Envision Kit
+$ dataflash write aws clientcertificate
+-----BEGIN CERTIFICATE-----
+MIIDWTCCAkGgAwIBAgIUWNAUkpzF4GO909IxarCG1nLaXO8wDQYJKoZIhvcNAQEL
+ :
+ : (省略)
+ :
+UB2bnt0RxcqXtoihQ2KgWWWW699CWKt4EyPoCgxuQ04P4pzlmF60BbESpUfm
+-----END CERTIFICATE-----
+stored data into dataflash correctly.
+```
+## コード検証用公開鍵の証明書の入力
+* dataflash write aws codesignercertificateと入力し、エンターキー
+* 入力待ちとなる
+* コード検証用公開鍵の証明書を入力: RX72N Envision Kitのサンプル鍵束にある（secp256r1.crt）をテキストエディタで開きTera Termにコピー&ペースト
+* stored data into dataflash correctly. と表示されればOK
+```
+$ dataflash write aws codesignercertificate
+-----BEGIN CERTIFICATE-----
+MIICYDCCAgYCCQDqyS1m4rjviTAKBggqhkjOPQQDAjCBtzELMAkGA1UEBhMCSlAx
+ :
+ : (省略)
+ :
+gQIhAO75WVGyGt58QCGNx3wMcbaDgJ4Xpqj0SWTWdxdz0jh1
+-----END CERTIFICATE-----
+stored data into dataflash correctly.
+```
+## MQTTブローカーエンドポイントの入力
+* dataflash write aws mqttbrokerendpoint <mqtt_broker_endpoint> と入力し、エンターキー
+* <mqtt_broker_endpoint> は以下で確認可能
+    * [AWS IoTのエンドポイントを確認する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B)
+* stored data into dataflash correctly. と表示されればOK
+```
+$ dataflash write aws mqttbrokerendpoint a25xxxxxxxxxxxx-ats.iot.ap-northeast-1.amazonaws.com
+stored data into dataflash correctly.
+```
+## 「モノ」の名前の入力
+* dataflash write aws iotthingname <iot_thing_name> と入力し、エンターキー
+* <iot_thing_name> は以下で作成した「モノ」の名前
+    * [デバイス(モノ)をAWS IoTに登録する](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
+* stored data into dataflash correctly. と表示されればOK
+```
+$ dataflash write aws iotthingname rx72n_envision_kit
+stored data into dataflash correctly.
+```
+## 正しく各パラメータが書き込めているか確認する
+* dataflash read コマンドで書き込み済みのパラメータを全表示する
+```
+$ dataflash read
+label = timezone
+data = UTC
+data_length(includes string terminator 1byte zero) = 4
+
+label = client_private_key
+data = -----BEGIN RSA PRIVATE KEY-----
+MIIEogIBAAKCAQEAzhY82YODydQYFH/yFZONXFYMNJ86US+Ph+snfsinjFFU3kOp
+QlfU4WyV+Hz15qsHbxEIv/BS4NvgKZdFpfysLdoWJDPKgOqjbJ8Z//5DZP9SRzVi
+CQhKO8bAP2XonB8Vx0JfpzHHwKfPspI/1xbCb1ritjboTn4vmZ1jdQE+h8MFhKJQ
+ :(以下略)
+```
+
+## データフラッシュに保持したパラメータが異常になった場合は以下コマンドで全削除可能
+```
+$ dataflash erase
+completed erasing all flash.
+```
