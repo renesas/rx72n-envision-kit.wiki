@@ -38,6 +38,7 @@ OTAサービスロール: rx72n-envision-kit-ota
 OTAサービスロースIAMアクセスポリシー: rx72n-envision-kit-ota-iam
 OTAサービスロースS3バケットアクセスポリシー: rx72n-envision-kit-ota-s3
 OTAユーザーポリシー: rx72n-envision-kit-ota-user-policy
+AWS Certification Manager上の証明書タグ：rx72n-envision-kit-certificate
 ```
 
 # AWSアカウントIDの調べ方
@@ -59,4 +60,17 @@ OTAユーザーポリシー: rx72n-envision-kit-ota-user-policy
     * ルネサスはRX65NにてOTA込みの認証を取得中であり、まだAWS公式に紹介記事やAWS上の設定項目に現れない
     * [カスタムハードウェアのコード署名証明書の作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert-other.html) の項目に従って署名証明書の作成とAWS Certificate Managerへの登録を実施する
         * [署名証明書の作成](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
-        * [AWS Certificate Managerへの登録](https://docs.aws.amazon.com/ja_jp/acm/latest/userguide/import-certificate.html)
+            * RX72N Envision Kit用に作成済のサンプルを用意した: [link](https://github.com/renesas/rx72n-envision-kit/tree/master/sample_keys)
+        * [カスタムハードウェアのコード署名証明書の作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert-other.html) では AWS Certificate Manager へ証明書の登録方法としてコマンドラインが紹介されているが、コマンドラインが苦手な人向けにAWS Certificate Managerの画面上から登録する方法を紹介する
+            * [AWS Certificate Manager](https://ap-northeast-1.console.aws.amazon.com/acm/home?region=ap-northeast-1) を開く
+            * (何も証明書が登録されていない場合)証明書のプロビジョニング→今すぐ始める を選択
+            * 証明書のインポート を選択
+            * ステップ 1: 証明書のインポート
+                * 証明書本文にRX72N Envision Kit鍵サンプル「secp256r1.crt」の内容をコピー&ペースト
+                * 証明書のプライベートキーにRX72N Envision Kit鍵サンプル「secp256r1.privatekey」の内容をコピー&ペースト
+                * 証明書チェーンにRX72N Envision Kit鍵サンプル「ca.crt」の内容をコピー&ペースト
+            * ステップ 2: タグを追加
+                * タグに rx72n-envision-kit-certificate　を入力
+            * ステップ 2: レビューとインポート
+                * インポートを選択
+   
