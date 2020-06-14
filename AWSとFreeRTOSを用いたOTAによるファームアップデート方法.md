@@ -75,6 +75,8 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
         * user_application は aws_demos に読み替える
         * 手順5のブートローダ用公開鍵はRX72N Envision Kitではすでにソースコードに埋め込み済み
         * 手順3の各種パラメータおよび、手順6のアプリケーション用公開鍵はRX72N Envision KitではUART経由で入力必要
+        * UART経由で入力した各種パラメータはデータフラッシュに保持され、RX72N Envision Kitの電源がOFFになっても消えることはない
+        * また、ファームウェアアップデートしても前の状態が維持されるため、コンパイルする毎に調整する必要がない
 
 # 手順3の各種パラメータおよび、手順6のアプリケーション用公開鍵入力方法
 * ルネサスの Amazon FreeRTOS wikiのOTA解説ページの[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) の「手順まとめ」の手順19まで進める（手順3と手順6のソースコード書き換えは無視）
