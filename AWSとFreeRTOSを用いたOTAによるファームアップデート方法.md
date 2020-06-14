@@ -64,3 +64,5 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
         * [カスタムハードウェアのコード署名証明書の作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert-other.html) では AWS Certificate Manager へ証明書の登録方法としてコマンドラインが紹介されているが、AWS IoT Coreの画面上からもインポート可能なため、ここでは何もしなくてよい
             * [AWS Certificate Manager](https://ap-northeast-1.console.aws.amazon.com/acm/home?region=ap-northeast-1) を開く
 * [Code Signing for AWS IoT へのアクセスの許可](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/code-sign-policy.html)
+    * 特筆事項無し
+* 
