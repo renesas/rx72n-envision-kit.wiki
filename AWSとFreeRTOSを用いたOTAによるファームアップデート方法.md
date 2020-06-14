@@ -38,7 +38,6 @@ OTAサービスロール: rx72n-envision-kit-ota
 OTAサービスロースIAMアクセスポリシー: rx72n-envision-kit-ota-iam
 OTAサービスロースS3バケットアクセスポリシー: rx72n-envision-kit-ota-s3
 OTAユーザーポリシー: rx72n-envision-kit-ota-user-policy
-AWS Certification Manager上の証明書タグ：rx72n-envision-kit-certificate
 IAMユーザコード署名オペレーションアクセスポリシー：rx72n-envision-kit-iam-code-signer
 ```
 
