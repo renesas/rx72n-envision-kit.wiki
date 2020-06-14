@@ -170,3 +170,17 @@ CQhKO8bAP2XonB8Vx0JfpzHHwKfPspI/1xbCb1ritjboTn4vmZ1jdQE+h8MFhKJQ
 $ dataflash erase
 completed erasing all flash.
 ```
+
+# 注意事項
+* データフラッシュに保持されている「クライアント証明書」「クライアント秘密鍵」は、ユーザ認証における「ID」「パスワード」に相当する
+* 本システムにおいては「クライアント証明書」「クライアント秘密鍵」が平文のままデータフラッシュに配置されており、dataflash readコマンドで容易く外部から読み出せてしまう
+* デモセット等に組み込んで展示会などに配置する場合、dataflash readコマンドは機能削除した方がよい
+* また量産製品に搭載する場合、メモリプロテクトをかけてないと、ROMライタからデータフラッシュを直接読み出すことも可能
+* メモリプロテクトがかかっていても専用機材を用いて物理的にメモリ内容を読み出すアタッカも存在するかもしれない
+* 従って、特に「クライアント秘密鍵」においてはRXファミリ内蔵のTrusted Secure IPを用いて暗号化した状態でデータフラッシュに保存することが望ましい
+    * Amazon FreeRTOSとTrusted Secure IPの連携については鋭意開発中
+        * 参考
+            * [RX65N内蔵セキュリティIP Trusted Secure IP](https://github.com/renesas/amazon-freertos/wiki/RX65N%E5%86%85%E8%94%B5%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3IP-Trusted-Secure-IP)
+            * [モノの証明書に紐づく秘密鍵等の重要データをTrusted Secure IPで秘匿する方法](https://github.com/renesas/amazon-freertos/wiki/%E3%83%A2%E3%83%8E%E3%81%AE%E8%A8%BC%E6%98%8E%E6%9B%B8%E3%81%AB%E7%B4%90%E3%81%A5%E3%81%8F%E7%A7%98%E5%AF%86%E9%8D%B5%E7%AD%89%E3%81%AE%E9%87%8D%E8%A6%81%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92Trusted-Secure-IP%E3%81%A7%E7%A7%98%E5%8C%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+            * [SSL TLS通信のマスターシークレットをTrusted Secure IPで秘匿する方法](https://github.com/renesas/amazon-freertos/wiki/SSL-TLS%E9%80%9A%E4%BF%A1%E3%81%AE%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%BC%E3%82%AF%E3%83%AC%E3%83%83%E3%83%88%E3%82%92Trusted-Secure-IP%E3%81%A7%E7%A7%98%E5%8C%BF%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+
