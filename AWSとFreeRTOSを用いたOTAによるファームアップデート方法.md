@@ -77,6 +77,11 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
         * 手順3の各種パラメータおよび、手順6のアプリケーション用公開鍵はRX72N Envision KitではUART経由で入力必要
         * UART経由で入力した各種パラメータはデータフラッシュに保持され、RX72N Envision Kitの電源がOFFになっても消えることはない
         * また、ファームウェアアップデートしても前の状態が維持されるため、コンパイルする毎に調整する必要がない
+* 各種パラメータ入力はCN8のUSBコネクタから実施可能
+* 動作確認時はOTAの進行状況(Amazon FreeRTOSのログ)はCN6(PMOD)のUSBコネクタから出力される
+    *  [USB-シリアル変換 PMODモジュール](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) を接続し、Tera Termでモニタするとよい
+        * CN6やCN8の接続方法やTera Term設定は以下参照
+            * [ベンチマークデモ起動](https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95)
 
 # 手順3の各種パラメータおよび、手順6のアプリケーション用公開鍵入力方法
 * ルネサスの Amazon FreeRTOS wikiのOTA解説ページの[実機動作確認方法](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) の「手順まとめ」の手順19まで進める（手順3と手順6のソースコード書き換えは無視）
