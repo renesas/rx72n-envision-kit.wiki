@@ -31,11 +31,15 @@
 * 本稿ではキーワードに対し以下のように名前や値を定義する
 ```
 AWSアカウントID: 211xxxxxxxxx (x=伏字)
+IAMユーザ: rx72n-envision-kit
 S3バケット: rx72n-envision-kit
 OTAサービスロール: rx72n-envision-kit-ota
 OTAサービスロースIAMアクセスポリシー: rx72n-envision-kit-ota-iam
 OTAサービスロースS3バケットアクセスポリシー: rx72n-envision-kit-ota-s3
 ```
+
+# AWSアカウントIDの調べ方
+* [IAMコンソール](https://console.aws.amazon.com/iam/home) にて画面左下に表示されている数列がAWSアカウントID
 
 # [FreeRTOS 無線による更新](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) の各前提条件
 * [更新を保存する Amazon S3 バケットを作成する](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/dg-ota-bucket.html)
@@ -45,6 +49,7 @@ OTAサービスロースS3バケットアクセスポリシー: rx72n-envision-k
 * [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html)
     * 予めIAMユーザを登録しておく必要がある
         * [IAMコンソール](https://console.aws.amazon.com/iam/home) にて「ユーザ」を選択し「ユーザを追加」ボタンを押す
+        * IAMユーザ名は rx72n-envision-kit とする
         * アクセスの種類で「プログラムによるアクセス」を選んでおく
         * 他はデフォルトでOK
         * あとは [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) に従って進めていく
