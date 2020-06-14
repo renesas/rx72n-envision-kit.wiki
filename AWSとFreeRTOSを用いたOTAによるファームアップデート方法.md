@@ -55,4 +55,8 @@ OTAユーザーポリシー: rx72n-envision-kit-ota-user-policy
         * アクセスの種類で「プログラムによるアクセス」を選んでおく
         * 他はデフォルトでOK
         * あとは [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) に従って進めていく
-    * 
+* [コード署名証明書の作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert.html)
+    * ルネサスはRX65NにてOTA込みの認証を取得中であり、まだAWS公式に紹介記事やAWS上の設定項目に現れない
+    * [カスタムハードウェアのコード署名証明書の作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert-other.html) の項目に従って署名証明書の作成とAWS Certificate Managerへの登録を実施する
+        * [署名証明書の作成](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
+        * [AWS Certificate Managerへの登録](https://docs.aws.amazon.com/ja_jp/acm/latest/userguide/import-certificate.html)
