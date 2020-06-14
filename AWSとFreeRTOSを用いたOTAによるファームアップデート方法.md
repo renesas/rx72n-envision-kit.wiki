@@ -44,7 +44,7 @@ OTAサービスロースS3バケットアクセスポリシー: rx72n-envision-k
     * 7.「[Next: Tags (次の手順: タグ)] を選択します。」の前に「[Next: Access Control (次の手順: アクセス制限)] 」が必要なようだがここでは何も設定しなくてよい
 * [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html)
     * 予めIAMユーザを登録しておく必要がある
-        * [IAMコンソール](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) にて「ユーザ」を選択し「ユーザを追加」ボタンを押す
+        * [IAMコンソール](https://console.aws.amazon.com/iam/home) にて「ユーザ」を選択し「ユーザを追加」ボタンを押す
         * アクセスの種類で「プログラムによるアクセス」を選んでおく
         * 他はデフォルトでOK
         * あとは [OTA ユーザーポリシーの作成](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) に従って進めていく
