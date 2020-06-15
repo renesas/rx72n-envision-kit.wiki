@@ -20,6 +20,7 @@
 1. [[How to debug]]
 1. [[Custom firmware]]
 1. [[How to use Tracealyzer]]
+1. [[Trouble Shooting]]
 ### new project base
 1. [[Generate new project]]
 1. [[1+SCI_]]
