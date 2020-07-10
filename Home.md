@@ -51,6 +51,7 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[1+Ether+TCP/IP_]]
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
 1. [[1+QSPI+Serial Flash Driver(for Macronix)]]
+1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
 
 # Table of firmware for update
 * How to write firmware = [[Update firmware from SD card]]
