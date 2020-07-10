@@ -26,6 +26,7 @@
 1. [[1+SCI_]]
 1. [[1+Ether+TCP/IP_]]
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
+1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
 
 ***
 ## ホーム
@@ -58,3 +59,4 @@
 1. [[1+Ether+TCP/IP]]
 1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
 1. [[1+QSPI+シリアルフラッシュドライバ(Macronix用)]]
+1. [[1+GLCDC+DRW2D+emWin(Segger GUIミドルウェア)]]
