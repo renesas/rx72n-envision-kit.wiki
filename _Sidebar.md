@@ -13,7 +13,7 @@
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
 1. [[Macronix serial flash]]
 1. [[Segger emWin]]
-1. [[Benchmark]]
+1. [[Network Benchmark]]
 1. [[Command list]]
 # For Developer
 ### initial firmware base
@@ -44,7 +44,7 @@
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
 1. [[Macronixシリアルフラッシュ活用]]
 1. [[Segger emWin活用]]
-1. [[ベンチマーク]]
+1. [[ネットワークベンチマーク]]
 1. [[コマンドリスト]]
 # 開発者向け
 ### 初期ファームウェアベース
