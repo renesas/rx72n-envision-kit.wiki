@@ -37,7 +37,7 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
 1. [[Macronix serial flash]]
 1. [[Segger emWin]]
-1. [[Benchmark]]
+1. [[Network Benchmark]]
 1. [[Command list]]
 # For Developer
 ### initial firmware base
