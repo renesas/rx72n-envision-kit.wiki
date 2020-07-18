@@ -23,4 +23,5 @@
 |v1.0.2|dataflash|write aws mqttbrokerendpoint <mqtt_broker_end_point>|write MQTT Broker Endpoint to connect to AWS.|
 |v1.0.2|dataflash|write aws iothingname <iot_thing_name>|write IoT Thing name to connect to AWS.|
 |v1.0.3|dataflash|erase|erase all data stored into dataflash|
-
+|v1.0.4|dataflash|write tcpsendperformanceserveripaddress <ip_address>|Register the TCP send performance measurement server IP address. Example of <ip_address>: 192.168.1.206|
+|v1.0.4|dataflash|write tcpsendperformanceserverportnumber <port_number>|Register the TCP send performance measurement server Port number. Example of <port_number>: 5001|
