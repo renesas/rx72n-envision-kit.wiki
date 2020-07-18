@@ -6,14 +6,11 @@
 1. [[Revert to factory image]]
 # Additional
 1. [[OTA via AWS with FreeRTOS]]
+1. [[Network Benchmark]]
 1. [[D2 audio]]
 1. [[MEMS mic]]
 1. [[ESP32]]
-1. [[How to download Trusted Secure IP(TSIP) driver and confirm basic behavior]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
-1. [[Macronix serial flash]]
-1. [[Segger emWin]]
-1. [[Network Benchmark]]
 1. [[Command list]]
 # For Developer
 ### initial firmware base
@@ -26,6 +23,7 @@
 1. [[1+SCI_]]
 1. [[1+Ether+TCP/IP_]]
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
+1. [[1+Trusted Secure IP Driver]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
 
 ***
@@ -37,14 +35,11 @@
 1. [[初期ファームウェアに戻す方法]]
 # 追加情報
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
+1. [[ネットワークベンチマーク]]
 1. [[D2オーディオ活用]]
 1. [[MEMSマイク活用]]
 1. [[ESP32活用]]
-1. [[Trusted Secure IP(TSIP)ドライバの入手および基本動作確認]]
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
-1. [[Macronixシリアルフラッシュ活用]]
-1. [[Segger emWin活用]]
-1. [[ネットワークベンチマーク]]
 1. [[コマンドリスト]]
 # 開発者向け
 ### 初期ファームウェアベース
@@ -58,5 +53,6 @@
 1. [[1+SCI]]
 1. [[1+Ether+TCP/IP]]
 1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
+1. [[1+Trusted Secure IPドライバ]]
 1. [[1+QSPI+シリアルフラッシュドライバ(Macronix用)]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUIミドルウェア)]]
