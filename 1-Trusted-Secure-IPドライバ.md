@@ -108,7 +108,7 @@
 
 ## main()関数のコーディング (AES128動作確認)
 * 以下のように rx72n_envision_kit.c にコード追加を行う
-* このコードでは、printf()の出力をRenesas Virtual Consolに出力する
+* このコードでは、printf()の出力をRenesas Debug Virtual Consoleに出力する
 
 ```
 #include <stdio.h>
@@ -197,7 +197,7 @@ cipher: 79abc5c23868ad84d388ce61110a6274
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
 
 ## main()関数のコーディング (主要APIの性能確認)
-* AES128、SHA256、乱数生成、RSA1024鍵生成、RSA2048鍵生成、ECC P-256鍵生成の性能を計測し、実行結果をRenesas Virtual Consoleに出力する
+* AES128、SHA256、乱数生成、RSA1024鍵生成、RSA2048鍵生成、ECC P-256鍵生成の性能を計測し、実行結果をRenesas Debug Virtual Consoleに出力する
 ```
 #include <stdio.h>
 
