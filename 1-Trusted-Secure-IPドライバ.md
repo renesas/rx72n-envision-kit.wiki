@@ -77,6 +77,7 @@
             * Key Setting -> Key Data で [0123456789abcdef0123456789abcdef] を入力 (128bitの任意の値であれば何でもよい）
                 * Register ボタンを押して、入力した値がテーブルに登録されることを確認
                 * 任意の数の鍵データを登録可能
+                * AES以外にもRSAやECC等の鍵データも登録可能
             * provisioning key -> provisioning key File Path に 平文のプロビジョニング鍵のファイルパスを指定する
                 * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key\sample.key
             * provisioning key -> encrypted provisioning key File Path に 暗号文のプロビジョニング鍵のファイルパスを指定する
