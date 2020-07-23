@@ -68,7 +68,7 @@
 
 ## Renesas Secure Flash Programmerによるユーザ鍵の暗号化
 * 以下exeファイルを起動する
-    * \r20an0548jj0109-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
+    * \r20an0548jjxxxx-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
         * Renesas Secure Flash Programmer.exe
 * 以下設定を施す
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" width="480px" target="_blank"></a>
