@@ -85,6 +85,18 @@
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" width="480px" target="_blank"></a>
     * 開いたエクスプローラ内の[src]フォルダ内に暗号化されたユーザ鍵のC言語ソースファイル(key_data.c, key_data.h)をペースト
 
+## Trusted Secure IPドライバのバイナリをプロジェクトに登録する ★将来バージョンで設定不要になる見込み★
+* プロジェクトエクスプローラ上のプロジェクト名で右クリックしてプロパティを選択
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
+        * Trusted Secure IPドライバのバイナリをリンカに指定する
+            * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/053_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/053_e2_studio.png" width="480px" target="_blank"></a>
+
+## Trusted Secure IPドライバ関連の鍵データ置き場となるデータフラッシュ上のセクション設定をプロジェクトに登録する ★将来バージョンで設定不要になる見込み★
+* プロジェクトエクスプローラ上のプロジェクト名で右クリックしてプロパティを選択
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
+        * 鍵データ置き場となるデータフラッシュ上のセクション設定をリンカに指定する
+            * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" width="480px" target="_blank"></a>
+
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードでは、printf()の出力をRenesas Virtual Consolに出力する
