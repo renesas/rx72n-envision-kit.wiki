@@ -38,7 +38,7 @@
 * Trusted Secure IPドライバのソースコード版入手方法については、Trusted Secure IPドライバのホームページ参照
     * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
     * なお、Trusted Secure IPドライバはTrusted Secure IP搭載デバイスの市販暗号除外規定適用のためバイナリ版をウェブ提供としているだけであり特段セキュリティ実装上の理由はない
-    * ソースコード提供においては、需要者に対し個別に取引審査を実施の後、提供となる
+    * ソースコード版においては、需要者に対し個別に取引審査を実施の後、提供となる
 
 # 回路確認
 * Trusted Secure IP動作確認では特にボード上の回路は必要としない
