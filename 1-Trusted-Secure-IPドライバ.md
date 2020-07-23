@@ -66,10 +66,6 @@
 ### r_tsip_rx
 * ウェブダウンロード可能なTSIPドライバ(バイナリ版)ではコンフィグ可能な項目なし
 
-* SCI関連設定を施す (UART使用、SCIチャネル2使用)
-    * Use ASYNC mode を Include (調歩同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
-
 ## Renesas Secure Flash Programmerによるユーザ鍵の暗号化
 * 以下exeファイルを起動する
     * \r20an0548jj0109-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
