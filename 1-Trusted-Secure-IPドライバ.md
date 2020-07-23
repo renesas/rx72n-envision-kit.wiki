@@ -44,7 +44,7 @@
 # スマートコンフィグレータによるTrusted Secure IP用ドライバの設定
 ## Trusted Secure IP用ドライバのダウンロード
 * Trusted Secure IP用ドライバはまだRX Driver Packageに標準付属されていない
-* 以下URLからダウンロードする
+* 以下URLから手動ダウンロードする ★将来RX Driver Packageに同梱する★
     * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
         * ダウンロードボタンからダウンロード可能
 
