@@ -23,7 +23,9 @@
         * ②デッドコピーを防止するためのユニークIDを基としたデータ
         * ③リプレイアタックを防止するための乱数値を基としたデータ
         * ④使用用途を限定するための属性
-    * 鍵生成情報は英語およびソースコード上ではKeyIndexと表現される
+    * 鍵生成情報は英語およびソースコード上では KeyIndex と表現される
+    * インストールAPIの具体例は R_TSIP_GenerateAes128KeyIndex() である
+    * 量産において、システムの安全性向上のため、インストールAPIの入力値のひとつである暗号化されたプロビジョニング鍵はシステムから削除してから市場投入することが望ましい
     * 以下に上記鍵管理の概念を模式図で表す
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" width="480px" target="_blank"></a>
 
