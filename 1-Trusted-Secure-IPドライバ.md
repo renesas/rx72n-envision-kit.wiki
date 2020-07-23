@@ -1,0 +1,75 @@
+# 準備する物
+* 必須
+    * RX72N Envision Kit × 1台
+    * USBケーブル(USB Micro-B --- USB Type A) × 1 本
+    * Windows PC × 1 台
+        * Windows PC にインストールするツール
+            * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+            * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02以降
+
+# 前提条件
+* [[新規プロジェクト作成方法]] を完了すること
+    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにSCI(Serial Communication Interface)のUARTモードを用いてPCと通信するためののコードを追加する形で実装する
+
+# Trusted Secure IPドライバ 鍵管理の概念
+* Trusted Secure IPではシステム上(RX72N上)およびソースコード上でユーザ鍵データを平文では扱わない特性を持たせている
+* ユーザ鍵はプロビジョニング鍵を用いて暗号化される
+* プロビジョニング鍵はHRK(Hidden Root Key)を用いて暗号化される
+* HRKはRenesas Device Lifecycle Management (DLM) Server内部、および、Trusted Secure IP内部で守られている
+* プロビジョニング鍵により暗号化されたユーザ鍵はインストールAPIを用いてTrusted Secure IP内部で守られたHRKによる暗号化(ユーザ鍵 + 乱数成分 + チップユニークID)を経て鍵生成情報化される
+    * これら特性により、ソースコード流出やファームウェア流出、ソフトウェア不具合を利用したメモリダンプ等の脅威から平文のユーザ鍵を守ることができる
+    * 以下に上記鍵管理の概念を模式図で表す
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" width="480px" target="_blank"></a>
+
+* ウェブダウンロード可能なTrusted Secure IPドライバはバイナリ版であり、Device Lifecycle Management (DLM) Serverを用いて暗号化済のサンプルプロビジョニング鍵を同梱している
+    * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key
+        * 従ってTrusted Secure IPドライバはバイナリ版使用者はすべて同じプロビジョニング鍵となる
+            * これはUser Factoryにおいて暗号化されたユーザ鍵を復号され、平文のユーザ鍵が漏洩するリスクとなる
+                * 従って量産製品を検討される場合、Trusted Secure IPドライバのソースコード版とDevice Lifecycle Management (DLM) Serverを利用し、独自のプロビジョニング鍵を利用することを推奨する
+* Trusted Secure IPドライバのソースコード版入手方法については、Trusted Secure IPドライバのホームページ参照
+    * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
+
+# 回路確認
+* Trusted Secure IP動作確認では特にボード上の回路は必要としない
+
+# スマートコンフィグレータによるTrusted Secure IP用ドライバの設定
+## Trusted Secure IP用ドライバのダウンロード
+* Trusted Secure IP用ドライバはまだRX Driver Packageに標準付属されていない
+* 以下URLからダウンロードする
+    * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
+        * ダウンロードボタンからダウンロード可能
+
+## Trusted Secure IP用ドライバソフトウェアのインストール
+* ダウンロードパッケージ(ZIPファイル)を解凍し以下2ファイルをコピー
+    * \r20an0548jjxxxx-lib-rx-tsip-security\FITModules\r_tsip_rx_v1.09_lib.zip
+    * \r20an0548jjxxxx-lib-rx-tsip-security\FITModules\r_tsip_rx_v1.09_lib.xml
+* e2 studio 管理のFITモジュールインストールフォルダに上記2ファイルをペースト
+    * ペースト先は以下解説を参照
+        * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E7%94%BB%E9%9D%A2%E5%87%A6%E7%90%86%E7%B3%BB%E3%81%AEfit%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB
+
+## コンポーネント追加
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/048_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/048_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * 上記のようにコンポーネントを追加する
+        * r_tsip_rx 
+    * コード生成する
+
+## コンポーネント設定
+### r_tsip_rx
+* ウェブダウンロード可能なTSIPドライバ(バイナリ版)ではコンフィグ可能な項目なし
+
+* SCI関連設定を施す (UART使用、SCIチャネル2使用)
+    * Use ASYNC mode を Include (調歩同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
+
+## Renesas Secure Flash Programmerによるユーザ鍵の暗号化
+* 
+
+
+## main()関数のコーディング
+* 以下のように rx72n_envision_kit.c にコード追加を行う
+* このコードでは、printf()の出力をRenesas Virtual Consolに出力する
+
+```
+
+```
+
