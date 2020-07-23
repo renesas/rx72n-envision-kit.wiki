@@ -96,6 +96,7 @@
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
         * 鍵データ置き場となるデータフラッシュ上のセクション設定をリンカに指定する
             * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" width="480px" target="_blank"></a>
+            * 0x00100000番地に C_FIRMWARE_UPDATE_CONTROL_BLOCK* を登録
 
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
