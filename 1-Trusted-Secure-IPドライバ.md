@@ -289,7 +289,7 @@ void main(void)
 
 	_1us_timer_reset();
 	_1us_timer_start();
-	for(int i = 0; i < sizeof(plain) / 4; i+=4)
+	for(int i = 0; i < sizeof(plain) / 4; i += 4)
 	{
 		R_TSIP_GenerateRandomNumber(&random);
 	}
