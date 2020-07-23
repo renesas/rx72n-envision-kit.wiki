@@ -28,16 +28,12 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
 # Additional
-1. [[AWS with FreeRTOS demos]]
 1. [[OTA via AWS with FreeRTOS]]
+1. [[Network Benchmark]]
 1. [[D2 audio]]
 1. [[MEMS mic]]
 1. [[ESP32]]
-1. [[How to download Trusted Secure IP(TSIP) driver and confirm basic behavior]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
-1. [[Macronix serial flash]]
-1. [[Segger emWin]]
-1. [[Network Benchmark]]
 1. [[Command list]]
 # For Developer
 ### initial firmware base
@@ -50,6 +46,7 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[1+SCI_]]
 1. [[1+Ether+TCP/IP_]]
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
+1. [[1+Trusted Secure IP Driver]]
 1. [[1+QSPI+Serial Flash Driver(for Macronix)]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
 
