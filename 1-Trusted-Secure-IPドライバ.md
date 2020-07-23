@@ -191,4 +191,233 @@ cipher: 79abc5c23868ad84d388ce61110a6274
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
 
 ## main()関数のコーディング (主要APIの性能確認)
+* AES128、SHA256、乱数生成、RSA1024鍵生成、RSA2048鍵生成、ECC P-256鍵生成の性能を計測し、実行結果をRenesas Virtual Consolに出力する
+```
+#include <stdio.h>
 
+#include "r_smc_entry.h"
+#include "r_tsip_rx_if.h"
+#include "key_data.h"
+#include "r_cmt_rx_if.h"
+
+#define GENERATE_RSA_KEY_NUMBER 10
+#define GENERATE_ECC_KEY_NUMBER 10
+
+void main(void);
+void cmt_callback(void *arg);
+void cmt_1us_callback(void *arg);
+void _1us_timer_reset(void);
+void _1us_timer_stop(void);
+void _1us_timer_start(void);
+uint32_t _1us_timer_get(void);
+
+uint8_t plain[R_TSIP_AES_BLOCK_BYTE_SIZE * 1024];
+uint8_t cipher[R_TSIP_AES_BLOCK_BYTE_SIZE * 1024];
+uint32_t _1us_timer;
+volatile uint32_t _1us_timer_flag;
+
+void main(void)
+{
+	uint32_t cmt_channel1, cmt_channel2;
+
+	tsip_aes_key_index_t tsip_aes_key_index;
+	tsip_aes_handle_t tsip_aes_handle;
+	uint32_t cipher_length;
+	int i;
+
+	tsip_sha_md5_handle_t tsip_sha_md5_handle;
+	uint8_t digest[R_TSIP_SHA256_HASH_LENGTH_BYTE_SIZE];
+	uint32_t digest_length;
+	uint32_t random;
+	uint32_t tmp;
+	tsip_rsa1024_key_pair_index_t tsip_rsa1024_key_pair_index;
+	tsip_rsa2048_key_pair_index_t tsip_rsa2048_key_pair_index;
+	tsip_ecc_key_pair_index_t tsip_ecc_key_pair_index;
+
+	R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel1);
+	R_CMT_CreatePeriodic(1000000, cmt_1us_callback, &cmt_channel2);
+
+	R_TSIP_Open(NULL, NULL);
+	R_TSIP_GenerateAes128KeyIndex(
+			(uint8_t *)g_user_key_block_data.encrypted_provisioning_key,
+			(uint8_t *)g_user_key_block_data.iv,
+			(uint8_t *)g_user_key_block_data.encrypted_user_aes128_key,
+			&tsip_aes_key_index);
+
+	R_TSIP_Aes128EcbEncryptInit(&tsip_aes_handle, &tsip_aes_key_index);
+	R_TSIP_Aes128EcbEncryptUpdate(&tsip_aes_handle, plain, cipher, sizeof(plain));
+	R_TSIP_Aes128EcbEncryptFinal(&tsip_aes_handle, cipher, &cipher_length);
+
+	printf("plain: ");
+	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
+	{
+		printf("%02x", plain[i]);
+	}
+	printf("\n");
+
+	printf("cipher: ");
+	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
+	{
+		printf("%02x", cipher[i]);
+	}
+	printf("\n");
+
+	_1us_timer_reset();
+	_1us_timer_start();
+	R_TSIP_Aes128EcbEncryptInit(&tsip_aes_handle, &tsip_aes_key_index);
+	R_TSIP_Aes128EcbEncryptUpdate(&tsip_aes_handle, plain, cipher, sizeof(plain));
+	R_TSIP_Aes128EcbEncryptFinal(&tsip_aes_handle, cipher, &cipher_length);
+	_1us_timer_stop();
+	printf("AES128 encrypt %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
+
+	_1us_timer_reset();
+	_1us_timer_start();
+	R_TSIP_Sha256Init(&tsip_sha_md5_handle);
+	R_TSIP_Sha256Update(&tsip_sha_md5_handle, plain, sizeof(plain));
+	R_TSIP_Sha256Final(&tsip_sha_md5_handle, digest, &digest_length);
+	_1us_timer_stop();
+	printf("SHA256 hash %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
+
+	_1us_timer_reset();
+	_1us_timer_start();
+	for(int i = 0; i < sizeof(plain) / 4; i+=4)
+	{
+		R_TSIP_GenerateRandomNumber(&random);
+	}
+	_1us_timer_stop();
+	printf("Generate random %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
+
+	tmp = 0;
+	for(int i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
+	{
+		_1us_timer_reset();
+		_1us_timer_start();
+		R_TSIP_GenerateRsa1024RandomKeyIndex(&tsip_rsa1024_key_pair_index);
+		_1us_timer_stop();
+		printf("(%2d/%2d): Generate RSA1024 key pair takes %d us\n", i + 1, GENERATE_RSA_KEY_NUMBER, _1us_timer_get());
+		tmp += _1us_timer_get();
+	}
+	printf("---------------------------------------------------------\n");
+	printf("Generate RSA1024 key pair takes %d us as average.\n", tmp / GENERATE_RSA_KEY_NUMBER);
+	printf("---------------------------------------------------------\n");
+
+	tmp = 0;
+	for(int i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
+	{
+		_1us_timer_reset();
+		_1us_timer_start();
+		R_TSIP_GenerateRsa2048RandomKeyIndex(&tsip_rsa2048_key_pair_index);
+		_1us_timer_stop();
+		printf("(%2d/%2d): Generate RSA2048 key pair takes %d us\n", i + 1, GENERATE_RSA_KEY_NUMBER, _1us_timer_get());
+		tmp += _1us_timer_get();
+	}
+	printf("---------------------------------------------------------\n");
+	printf("Generate RSA2048 key pair takes %d us as average.\n", tmp / GENERATE_RSA_KEY_NUMBER);
+	printf("---------------------------------------------------------\n");
+
+	tmp = 0;
+	for(int i = 0; i < GENERATE_ECC_KEY_NUMBER; i++)
+	{
+		_1us_timer_reset();
+		_1us_timer_start();
+		R_TSIP_GenerateEccP256RandomKeyIndex(&tsip_ecc_key_pair_index);
+		_1us_timer_stop();
+		printf("(%2d/%2d): Generate ECC P-256 key pair takes %d us\n", i + 1, GENERATE_ECC_KEY_NUMBER, _1us_timer_get());
+		tmp += _1us_timer_get();
+	}
+	printf("---------------------------------------------------------\n");
+	printf("Generate ECC P-256 key pair takes %d us as average.\n", tmp / GENERATE_ECC_KEY_NUMBER);
+	printf("---------------------------------------------------------\n");
+
+	while(1);
+}
+
+void cmt_callback(void *arg)
+{
+	if(PORT4.PIDR.BIT.B0 == 1)
+	{
+		PORT4.PODR.BIT.B0 = 0;
+	}
+	else
+	{
+		PORT4.PODR.BIT.B0 = 1;
+	}
+}
+
+void cmt_1us_callback(void *arg)
+{
+	if(_1us_timer_flag)
+	{
+		_1us_timer++;
+	}
+}
+
+void _1us_timer_reset(void)
+{
+	_1us_timer = 0;
+}
+
+void _1us_timer_stop(void)
+{
+	_1us_timer_flag = 0;
+}
+
+void _1us_timer_start(void)
+{
+	_1us_timer_flag = 1;
+}
+
+uint32_t _1us_timer_get(void)
+{
+	return _1us_timer;
+}
+```
+
+* 出力結果
+
+```
+plain: 00000000000000000000000000000000
+cipher: 79abc5c23868ad84d388ce61110a6274
+AES128 encrypt 16384 bytes takes 667 us, throughput = 196.509750 Mbps
+SHA256 hash 16384 bytes takes 442 us, throughput = 296.542999 Mbps
+Generate random 16384 bytes takes 5120 us, throughput = 25.600000 Mbps
+( 1/10): Generate RSA1024 key pair takes 540086 us
+( 2/10): Generate RSA1024 key pair takes 334216 us
+( 3/10): Generate RSA1024 key pair takes 768522 us
+( 4/10): Generate RSA1024 key pair takes 264502 us
+( 5/10): Generate RSA1024 key pair takes 1312443 us
+( 6/10): Generate RSA1024 key pair takes 614302 us
+( 7/10): Generate RSA1024 key pair takes 96265 us
+( 8/10): Generate RSA1024 key pair takes 72716 us
+( 9/10): Generate RSA1024 key pair takes 1173135 us
+(10/10): Generate RSA1024 key pair takes 219992 us
+---------------------------------------------------------
+Generate RSA1024 key pair takes 539617 us as average.
+---------------------------------------------------------
+( 1/10): Generate RSA2048 key pair takes 5514318 us
+( 2/10): Generate RSA2048 key pair takes 8576225 us
+( 3/10): Generate RSA2048 key pair takes 6450949 us
+( 4/10): Generate RSA2048 key pair takes 13272585 us
+( 5/10): Generate RSA2048 key pair takes 5337163 us
+( 6/10): Generate RSA2048 key pair takes 9399025 us
+( 7/10): Generate RSA2048 key pair takes 6139061 us
+( 8/10): Generate RSA2048 key pair takes 5138732 us
+( 9/10): Generate RSA2048 key pair takes 9920193 us
+(10/10): Generate RSA2048 key pair takes 5580538 us
+---------------------------------------------------------
+Generate RSA2048 key pair takes 7532878 us as average.
+---------------------------------------------------------
+( 1/10): Generate ECC P-256 key pair takes 1305 us
+( 2/10): Generate ECC P-256 key pair takes 1277 us
+( 3/10): Generate ECC P-256 key pair takes 1293 us
+( 4/10): Generate ECC P-256 key pair takes 1298 us
+( 5/10): Generate ECC P-256 key pair takes 1282 us
+( 6/10): Generate ECC P-256 key pair takes 1253 us
+( 7/10): Generate ECC P-256 key pair takes 1303 us
+( 8/10): Generate ECC P-256 key pair takes 1276 us
+( 9/10): Generate ECC P-256 key pair takes 1304 us
+(10/10): Generate ECC P-256 key pair takes 1298 us
+---------------------------------------------------------
+Generate ECC P-256 key pair takes 1288 us as average.
+---------------------------------------------------------
+```
