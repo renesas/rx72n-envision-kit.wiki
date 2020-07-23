@@ -173,6 +173,7 @@ void cmt_callback(void *arg)
 ## 動作確認
 * ビルドする
     * Duplicate Symbol のワーニングが大量に出るが無視する ★将来バージョンで改善見込み★
+    * ライブラリ版故、TSIPドライバの最大容量(130KB程度)を常に消費する ★ソースコード版ではコンフィグ可能(ライブラリ生成時に工夫すれば改善するかもしれない(検討中))★
 * ダウンロードする
     * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D
 * printf()の出力先となる e2 studio の Renesas Debug Virtual Console を開いておく
@@ -183,7 +184,8 @@ void cmt_callback(void *arg)
 plain: 00000000000000000000000000000000
 cipher: 79abc5c23868ad84d388ce61110a6274
 ```
-    * ユーザ鍵は先述の通り[0123456789abcdef0123456789abcdef]である
+
+* ユーザ鍵は先述の通り[0123456789abcdef0123456789abcdef]である
 * WindowsアプリのAesCrypterを使用して、cipher[79abc5c23868ad84d388ce61110a6274]をユーザ鍵[0123456789abcdef0123456789abcdef]を用いてplain[00000000000000000000000000000000]に復号する
     * [AesCrypter](https://www.vector.co.jp/soft/winnt/util/se424956.html)
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
