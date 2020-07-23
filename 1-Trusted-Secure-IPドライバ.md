@@ -68,7 +68,7 @@
 * 以下設定を施す
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" width="480px" target="_blank"></a>
         * Key Wrap タブを選択
-            * MCU -> Select MCU で [RX72M] を選択
+            * MCU -> Select MCU で [RX72M] を選択 ★[RX72N]が選べないのは将来修正★
             * Key Setting -> Key Data で [0123456789abcdef0123456789abcdef] を入力 (128bitの任意の値であれば何でもよい）
                 * Register ボタンを押して、入力した値がテーブルに登録されることを確認
                 * 任意の数の鍵データを登録可能
