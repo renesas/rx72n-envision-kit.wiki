@@ -100,7 +100,7 @@
             * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" width="480px" target="_blank"></a>
             * 0x00100000番地に C_FIRMWARE_UPDATE_CONTROL_BLOCK* を登録
 
-## main()関数のコーディング
+## main()関数のコーディング (AES128動作確認)
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードでは、printf()の出力をRenesas Virtual Consolに出力する
 
@@ -189,3 +189,6 @@ cipher: 79abc5c23868ad84d388ce61110a6274
 * WindowsアプリのAesCrypterを使用して、cipher[79abc5c23868ad84d388ce61110a6274]をユーザ鍵[0123456789abcdef0123456789abcdef]を用いてplain[00000000000000000000000000000000]に復号する
     * [AesCrypter](https://www.vector.co.jp/soft/winnt/util/se424956.html)
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
+
+## main()関数のコーディング (主要APIの性能確認)
+
