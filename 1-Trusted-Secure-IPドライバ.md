@@ -286,7 +286,7 @@ void main(void)
 
 	_1us_timer_reset();
 	_1us_timer_start();
-	for(int i = 0; i < sizeof(plain) / 4; i += 4)
+	for(i = 0; i < sizeof(plain) / 4; i += 4)
 	{
 		R_TSIP_GenerateRandomNumber(&random);
 	}
@@ -294,7 +294,7 @@ void main(void)
 	printf("Generate random %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
 
 	tmp = 0;
-	for(int i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
+	for(i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
 	{
 		_1us_timer_reset();
 		_1us_timer_start();
@@ -308,7 +308,7 @@ void main(void)
 	printf("---------------------------------------------------------\n");
 
 	tmp = 0;
-	for(int i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
+	for(i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
 	{
 		_1us_timer_reset();
 		_1us_timer_start();
@@ -322,7 +322,7 @@ void main(void)
 	printf("---------------------------------------------------------\n");
 
 	tmp = 0;
-	for(int i = 0; i < GENERATE_ECC_KEY_NUMBER; i++)
+	for(i = 0; i < GENERATE_ECC_KEY_NUMBER; i++)
 	{
 		_1us_timer_reset();
 		_1us_timer_start();
