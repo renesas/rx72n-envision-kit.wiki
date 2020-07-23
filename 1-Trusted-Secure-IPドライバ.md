@@ -78,6 +78,7 @@
                 * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key\sample_enc.key
             * Generate Key Files ボタンを押す
                 * 暗号化されたユーザ鍵のC言語ソースファイル(key_data.c, key_data.h)が出力される
+                * 暗号化されたユーザ鍵のC言語ソースファイルをテキストエディタで開くと、ユーザ鍵[0123456789abcdef0123456789abcdef]の値がどこにもないことが確認できる
 
 ## 暗号化されたユーザ鍵のC言語ソースファイルをプロジェクトに登録する
 * プロジェクトエクスプローラでプロジェクトファイル置き場を開く
