@@ -18,6 +18,11 @@
 * HRKはRenesas Device Lifecycle Management (DLM) Server内部、および、Trusted Secure IP内部で守られている
 * プロビジョニング鍵により暗号化されたユーザ鍵はインストールAPIを用いてTrusted Secure IP内部で守られたHRKによる暗号化(ユーザ鍵 + 乱数成分 + チップユニークID)を経て鍵生成情報化される
     * これら特性により、ソースコード流出やファームウェア流出、ソフトウェア不具合を利用したメモリダンプ等の脅威から平文のユーザ鍵を守ることができる
+    * またユーザ鍵生成情報には属性情報として以下情報が含まれる
+        * ①改ざんチェックのためのデータ(MAC値)
+        * ②デッドコピーを防止するためのユニークIDを基としたデータ
+        * ③リプレイアタックを防止するための乱数値を基としたデータ
+        * ④使用用途を限定するための属性
     * 以下に上記鍵管理の概念を模式図で表す
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" width="480px" target="_blank"></a>
 
