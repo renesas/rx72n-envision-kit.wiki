@@ -51,8 +51,8 @@
 ### 新規プロジェクトベース
 1. [[新規プロジェクト作成方法]]
 1. [[1+SCI]]
-1. [[1+Ether+TCP/IP]]
-1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
 1. [[1+Trusted Secure IPドライバ]]
 1. [[1+QSPI+シリアルフラッシュドライバ(Macronix用)]]
+1. [[1+Ether+TCP/IP]]
+1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUIミドルウェア)]]
