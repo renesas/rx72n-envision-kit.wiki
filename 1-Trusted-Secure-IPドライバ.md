@@ -62,8 +62,28 @@
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
 ## Renesas Secure Flash Programmerによるユーザ鍵の暗号化
-* 
+* 以下exeファイルを起動する
+    * \r20an0548jj0109-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
+        * Renesas Secure Flash Programmer.exe
+* 以下設定を施す
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" width="480px" target="_blank"></a>
+        * Key Wrap タブを選択
+            * MCU -> Select MCU で [RX72M] を選択
+            * Key Setting -> Key Data で [0123456789abcdef0123456789abcdef] を入力 (128bitの任意の値であれば何でもよい）
+                * Register ボタンを押して、入力した値がテーブルに登録されることを確認
+                * 任意の数の鍵データを登録可能
+            * provisioning key -> provisioning key File Path に 平文のプロビジョニング鍵のファイルパスを指定する
+                * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key\sample.key
+            * provisioning key -> encrypted provisioning key File Path に 暗号文のプロビジョニング鍵のファイルパスを指定する
+                * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key\sample_enc.key
+            * Generate Key Files ボタンを押す
+                * 暗号化されたユーザ鍵のC言語ソースファイル(key_data.c, key_data.h)が出力される
 
+## 暗号化されたユーザ鍵のC言語ソースファイルをプロジェクトに登録する
+* プロジェクトエクスプローラでプロジェクトファイル置き場を開く
+    * プロジェクトエクスプローラ上のプロジェクト名で右クリックしてSystem Explorerを選択
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" width="480px" target="_blank"></a>
+    * 開いたエクスプローラ内の[src]フォルダ内に暗号化されたユーザ鍵のC言語ソースファイル(key_data.c, key_data.h)をペースト
 
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
