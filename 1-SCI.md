@@ -13,7 +13,7 @@
 
 # 前提条件
 * [[新規プロジェクト作成方法]] を完了すること
-    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにSCI(Serial Communication Interface)のUARTモードを用いてPCと通信するためののコードを追加する形で実装する
+    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにSCI(Serial Communication Interface)のUARTモードを用いてPCと通信するためのコードを追加する形で実装する
 
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/033_board_usb_serial.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/033_board_usb_serial.png" width="480px" target="_blank"></a>

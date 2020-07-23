@@ -9,7 +9,7 @@
 
 # 前提条件
 * [[新規プロジェクト作成方法]] を完了すること
-    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにSCI(Serial Communication Interface)のUARTモードを用いてPCと通信するためののコードを追加する形で実装する
+    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにTSIP(Trusted Secure IP)のコードを追加する形で実装する
 
 # Trusted Secure IPドライバ 鍵管理の概念
 * Trusted Secure IPではシステム上(RX72N上)およびソースコード上でユーザ鍵データを平文では扱わない特性を持たせている
@@ -18,11 +18,11 @@
 * HRKはRenesas Device Lifecycle Management (DLM) Server内部、および、Trusted Secure IP内部で守られている
 * プロビジョニング鍵により暗号化されたユーザ鍵はインストールAPIを用いてTrusted Secure IP内部で守られたHRKによる暗号化(ユーザ鍵 + 乱数成分 + チップユニークID)を経て鍵生成情報化される
     * 鍵生成情報は暗号化されていることにより、ソースコード流出やファームウェア流出、ソフトウェア不具合を利用したメモリダンプ等の脅威から平文のユーザ鍵を守ることができる
-    * またユーザ鍵生成情報には鍵データの特性として一般的に必要とされる以下のような属性情報が含まれる
-        * ①改ざんチェックのためのデータ(MAC値)
-        * ②デッドコピーを防止するためのユニークIDを基としたデータ
-        * ③リプレイアタックを防止するための乱数値を基としたデータ
-        * ④使用用途を限定するための属性
+    * またユーザ鍵生成情報には鍵データの属性として一般的に必要とされる以下のような情報が含まれる
+        * ①改ざんチェックのための情報(MAC値)
+        * ②デッドコピーを防止するためのチップユニークIDを基とした情報
+        * ③リプレイアタックを防止するための乱数値を基とした情報
+        * ④使用用途を限定するための属性情報
     * 鍵生成情報は各種API入力時に上述の属性情報のチェックが行われ、異常検出されるとその鍵生成情報は各種APIには受け付けられない
     * 鍵生成情報は英語およびソースコード上では KeyIndex と表現される
     * インストールAPIの具体例は R_TSIP_GenerateAes128KeyIndex() である
@@ -44,7 +44,7 @@
 # スマートコンフィグレータによるTrusted Secure IP用ドライバの設定
 ## Trusted Secure IP用ドライバのダウンロード
 * Trusted Secure IP用ドライバはまだRX Driver Packageに標準付属されていない
-* 以下URLからダウンロードする
+* 以下URLから手動ダウンロードする ★将来RX Driver Packageに同梱する★
     * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
         * ダウンロードボタンからダウンロード可能
 
@@ -68,7 +68,7 @@
 
 ## Renesas Secure Flash Programmerによるユーザ鍵の暗号化
 * 以下exeファイルを起動する
-    * \r20an0548jj0109-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
+    * \r20an0548jjxxxx-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
         * Renesas Secure Flash Programmer.exe
 * 以下設定を施す
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" width="480px" target="_blank"></a>
@@ -108,7 +108,7 @@
 
 ## main()関数のコーディング (AES128動作確認)
 * 以下のように rx72n_envision_kit.c にコード追加を行う
-* このコードでは、printf()の出力をRenesas Virtual Consolに出力する
+* このコードでは、printf()の出力をRenesas Debug Virtual Consoleに出力する
 
 ```
 #include <stdio.h>
@@ -197,7 +197,7 @@ cipher: 79abc5c23868ad84d388ce61110a6274
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
 
 ## main()関数のコーディング (主要APIの性能確認)
-* AES128、SHA256、乱数生成、RSA1024鍵生成、RSA2048鍵生成、ECC P-256鍵生成の性能を計測し、実行結果をRenesas Virtual Consoleに出力する
+* AES128、SHA256、乱数生成、RSA1024鍵生成、RSA2048鍵生成、ECC P-256鍵生成の性能を計測し、実行結果をRenesas Debug Virtual Consoleに出力する
 ```
 #include <stdio.h>
 
@@ -286,7 +286,7 @@ void main(void)
 
 	_1us_timer_reset();
 	_1us_timer_start();
-	for(int i = 0; i < sizeof(plain) / 4; i += 4)
+	for(i = 0; i < sizeof(plain) / 4; i += 4)
 	{
 		R_TSIP_GenerateRandomNumber(&random);
 	}
@@ -294,7 +294,7 @@ void main(void)
 	printf("Generate random %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
 
 	tmp = 0;
-	for(int i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
+	for(i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
 	{
 		_1us_timer_reset();
 		_1us_timer_start();
@@ -308,7 +308,7 @@ void main(void)
 	printf("---------------------------------------------------------\n");
 
 	tmp = 0;
-	for(int i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
+	for(i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
 	{
 		_1us_timer_reset();
 		_1us_timer_start();
@@ -322,7 +322,7 @@ void main(void)
 	printf("---------------------------------------------------------\n");
 
 	tmp = 0;
-	for(int i = 0; i < GENERATE_ECC_KEY_NUMBER; i++)
+	for(i = 0; i < GENERATE_ECC_KEY_NUMBER; i++)
 	{
 		_1us_timer_reset();
 		_1us_timer_start();
