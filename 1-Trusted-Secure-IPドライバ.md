@@ -37,7 +37,7 @@
                 * 従って量産製品を検討する場合、Trusted Secure IPドライバのソースコード版とDevice Lifecycle Management (DLM) Serverを利用し、独自のプロビジョニング鍵を利用することを推奨する
 * Trusted Secure IPドライバのソースコード版入手方法については、Trusted Secure IPドライバのホームページ参照
     * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
-* なお、Trusted Secure IPドライバはTrusted Secure IP搭載デバイスの市販暗号除外規定適用のためバイナリ版をウェブ提供としているだけであり特段セキュリティ実装上の理由はない
+    * なお、Trusted Secure IPドライバはTrusted Secure IP搭載デバイスの市販暗号除外規定適用のためバイナリ版をウェブ提供としているだけであり特段セキュリティ実装上の理由はない
     * ソースコード提供においては、需要者に対し個別に取引審査を実施の後、提供となる
 
 # 回路確認
