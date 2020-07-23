@@ -17,7 +17,16 @@
 * プロビジョニング鍵はHRK(Hidden Root Key)を用いて暗号化される
 * HRKはRenesas Device Lifecycle Management (DLM) Server内部、および、Trusted Secure IP内部で守られている
 * プロビジョニング鍵により暗号化されたユーザ鍵はインストールAPIを用いてTrusted Secure IP内部で守られたHRKによる暗号化(ユーザ鍵 + 乱数成分 + チップユニークID)を経て鍵生成情報化される
-    * これら特性により、ソースコード流出やファームウェア流出、ソフトウェア不具合を利用したメモリダンプ等の脅威から平文のユーザ鍵を守ることができる
+    * 鍵生成情報は暗号化されていることにより、ソースコード流出やファームウェア流出、ソフトウェア不具合を利用したメモリダンプ等の脅威から平文のユーザ鍵を守ることができる
+    * またユーザ鍵生成情報には鍵データの特性として一般的に必要とされる以下のような属性情報が含まれる
+        * ①改ざんチェックのためのデータ(MAC値)
+        * ②デッドコピーを防止するためのユニークIDを基としたデータ
+        * ③リプレイアタックを防止するための乱数値を基としたデータ
+        * ④使用用途を限定するための属性
+    * 鍵生成情報は各種API入力時に上述の属性情報のチェックが行われ、異常検出されるとその鍵生成情報は各種APIには受け付けられない
+    * 鍵生成情報は英語およびソースコード上では KeyIndex と表現される
+    * インストールAPIの具体例は R_TSIP_GenerateAes128KeyIndex() である
+    * 量産において、システムの安全性向上のため、インストールAPIの入力値のひとつである暗号化されたプロビジョニング鍵はシステムから削除してから市場投入することが望ましい
     * 以下に上記鍵管理の概念を模式図で表す
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" width="480px" target="_blank"></a>
 
@@ -25,7 +34,7 @@
     * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key
         * 従ってTrusted Secure IPドライバはバイナリ版使用者はすべて同じプロビジョニング鍵となる
             * これはUser Factoryにおいて暗号化されたユーザ鍵を復号され、平文のユーザ鍵が漏洩するリスクとなる
-                * 従って量産製品を検討される場合、Trusted Secure IPドライバのソースコード版とDevice Lifecycle Management (DLM) Serverを利用し、独自のプロビジョニング鍵を利用することを推奨する
+                * 従って量産製品を検討する場合、Trusted Secure IPドライバのソースコード版とDevice Lifecycle Management (DLM) Serverを利用し、独自のプロビジョニング鍵を利用することを推奨する
 * Trusted Secure IPドライバのソースコード版入手方法については、Trusted Secure IPドライバのホームページ参照
     * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
 
@@ -56,10 +65,6 @@
 ## コンポーネント設定
 ### r_tsip_rx
 * ウェブダウンロード可能なTSIPドライバ(バイナリ版)ではコンフィグ可能な項目なし
-
-* SCI関連設定を施す (UART使用、SCIチャネル2使用)
-    * Use ASYNC mode を Include (調歩同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
 
 ## Renesas Secure Flash Programmerによるユーザ鍵の暗号化
 * 以下exeファイルを起動する
@@ -281,7 +286,7 @@ void main(void)
 
 	_1us_timer_reset();
 	_1us_timer_start();
-	for(int i = 0; i < sizeof(plain) / 4; i+=4)
+	for(int i = 0; i < sizeof(plain) / 4; i += 4)
 	{
 		R_TSIP_GenerateRandomNumber(&random);
 	}
