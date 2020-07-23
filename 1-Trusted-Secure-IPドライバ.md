@@ -85,13 +85,15 @@
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" width="480px" target="_blank"></a>
     * 開いたエクスプローラ内の[src]フォルダ内に暗号化されたユーザ鍵のC言語ソースファイル(key_data.c, key_data.h)をペースト
 
-## Trusted Secure IPドライバのバイナリをプロジェクトに登録する ★将来バージョンで設定不要になる見込み★
+## Trusted Secure IPドライバのバイナリをプロジェクトに登録する
+* 本設定は★将来バージョンで設定不要になる見込み★
 * プロジェクトエクスプローラ上のプロジェクト名で右クリックしてプロパティを選択
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
         * Trusted Secure IPドライバのバイナリをリンカに指定する
             * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/053_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/053_e2_studio.png" width="480px" target="_blank"></a>
 
-## Trusted Secure IPドライバ関連の鍵データ置き場となるデータフラッシュ上のセクション設定をプロジェクトに登録する ★将来バージョンで設定不要になる見込み★
+## Trusted Secure IPドライバ関連の鍵データ置き場となるデータフラッシュ上のセクション設定をプロジェクトに登録する
+* 本設定は★将来バージョンで設定不要になる見込み★
 * プロジェクトエクスプローラ上のプロジェクト名で右クリックしてプロパティを選択
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
         * 鍵データ置き場となるデータフラッシュ上のセクション設定をリンカに指定する
@@ -168,3 +170,20 @@ void cmt_callback(void *arg)
 }
 ```
 
+## 動作確認
+* ビルドする
+    * Duplicate Symbol のワーニングが大量に出るが無視する ★将来バージョンで改善見込み★
+* ダウンロードする
+    * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D
+* printf()の出力先となる e2 studio の Renesas Debug Virtual Console を開いておく
+    * Renesas view -> デバッグ -> Renesas Debug Virtual Console
+* 実行する
+    * Renesas Debug Virtual Console に以下のように出力される
+```
+plain: 00000000000000000000000000000000
+cipher: 79abc5c23868ad84d388ce61110a6274
+```
+    * ユーザ鍵は先述の通り[0123456789abcdef0123456789abcdef]である
+* WindowsアプリのAesCrypterを使用して、cipher[79abc5c23868ad84d388ce61110a6274]をユーザ鍵[0123456789abcdef0123456789abcdef]を用いてplain[00000000000000000000000000000000]に復号する
+    * [AesCrypter](https://www.vector.co.jp/soft/winnt/util/se424956.html)
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
