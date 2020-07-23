@@ -103,6 +103,68 @@
 * このコードでは、printf()の出力をRenesas Virtual Consolに出力する
 
 ```
+#include <stdio.h>
 
+#include "r_smc_entry.h"
+#include "r_tsip_rx_if.h"
+#include "key_data.h"
+#include "r_cmt_rx_if.h"
+
+void main(void);
+void cmt_callback(void *arg);
+
+uint8_t plain[R_TSIP_AES_BLOCK_BYTE_SIZE];
+uint8_t cipher[R_TSIP_AES_BLOCK_BYTE_SIZE];
+
+void main(void)
+{
+	uint32_t channel;
+
+	tsip_aes_key_index_t tsip_aes_key_index;
+	tsip_aes_handle_t tsip_aes_handle;
+	uint32_t cipher_length;
+	int i;
+
+	R_CMT_CreatePeriodic(10, cmt_callback, &channel);
+
+	R_TSIP_Open(NULL, NULL);
+	R_TSIP_GenerateAes128KeyIndex(
+			(uint8_t *)g_user_key_block_data.encrypted_provisioning_key,
+			(uint8_t *)g_user_key_block_data.iv,
+			(uint8_t *)g_user_key_block_data.encrypted_user_aes128_key,
+			&tsip_aes_key_index);
+
+	R_TSIP_Aes128EcbEncryptInit(&tsip_aes_handle, &tsip_aes_key_index);
+	R_TSIP_Aes128EcbEncryptUpdate(&tsip_aes_handle, plain, cipher, sizeof(plain));
+	R_TSIP_Aes128EcbEncryptFinal(&tsip_aes_handle, cipher, &cipher_length);
+
+	printf("plain: ");
+	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
+	{
+		printf("%02x", plain[i]);
+	}
+	printf("\n");
+
+	printf("cipher: ");
+	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
+	{
+		printf("%02x", cipher[i]);
+	}
+	printf("\n");
+
+	while(1);
+}
+
+void cmt_callback(void *arg)
+{
+	if(PORT4.PIDR.BIT.B0 == 1)
+	{
+		PORT4.PODR.BIT.B0 = 0;
+	}
+	else
+	{
+		PORT4.PODR.BIT.B0 = 1;
+	}
+}
 ```
 
