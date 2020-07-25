@@ -42,6 +42,7 @@
     * FreeRTOS_Object -> Taskを選択
     * Task CodeとTask Nameに led_task と入力
     * コード生成
+
 ## LEDタスク(led_task.c)において、0.1秒の待ち状態の後、LEDを点滅させるコードを追加する
 * 待ち状態を作り出すvTaskDelay()という関数を使用する
     * 引数はFreeRTOSのTimeTick=1msを分解能とする待ち時間
@@ -101,11 +102,22 @@ void main_task(void *pvParameters)
 }
 ```
 
-## 参考
+### 参考
 * 複数タスク間で同じ優先度の場合はどうなるか？
     * FreeRTOSにはスケジューラのメカニズムを選択できるコンフィグレーションがある
     * デフォルトは "Preemptive" 有効である
     * この場合、同じ優先度のタスクが存在する場合、FreeRTOSのTimeTick=1msが経過するまたは実行中のタスクが終了すると同じ優先度の別のタスクに切り替わる
+
+## ヒープ容量を調整する
+* タスクなどの資源を増やすと、必要となるヒープメモリも増える
+* FreeRTOSはヒープメモリを設定できる
+    * まずはスマートコンフィグレータが算出したヒープ見積もり値を確認する
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/057_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/057_e2_studio_sc.png" width="480px" target="_blank"></a>
+        * Total For Heap Usage に 5856 byte(s) と見積もられている
+    * 次にスマートコンフィグレータでFreeRTOSのヒープ値を設定する
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/058_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/058_e2_studio_sc.png" width="480px" target="_blank"></a>
+        * 見積もり値に対してある程度余裕のある数値を入力する。この例では 8 (8KB設定値となる) と入力
+
 
 # 動作確認
 * [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
