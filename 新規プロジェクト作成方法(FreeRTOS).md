@@ -35,5 +35,13 @@
 # RX72N Envision Kitに合わせてスマートコンフィグレータでクロック設定を施す 
 * [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#rx72n-envision-kit%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%A7%E3%82%AF%E3%83%AD%E3%83%83%E3%82%AF%E8%A8%AD%E5%AE%9A%E3%82%92%E6%96%BD%E3%81%99)
 
+# FreeRTOSのタスクを使用し0.1秒周期割り込みを発生させLEDを0.1秒周期で点滅させる
+## スマートコンフィグレータでタスクを登録しコード生成する
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/056_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/056_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * スマートコンフィグレータの下部、「コンポーネント」タブを押す
+    * FreeRTOS_Object -> Taskを選択
+    * Task CodeとTask Nameに led_task と入力
+    * コード生成
+
 # 動作確認
 * [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
