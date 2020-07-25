@@ -42,6 +42,70 @@
     * FreeRTOS_Object -> Taskを選択
     * Task CodeとTask Nameに led_task と入力
     * コード生成
+## LEDタスク(led_task.c)において、0.1秒の待ち状態の後、LEDを点滅させるコードを追加する
+* 待ち状態を作り出すvTaskDelay()という関数を使用する
+    * 引数はFreeRTOSのTimeTick=1msを分解能とする待ち時間
+    * 100を指定すると100ms、つまり0.1秒の待ち状態を作り出すことができる
+
+```
+#include "task_function.h"
+/* Start user code for import. Do not edit comment generated here */
+#include "platform.h"
+/* End user code. Do not edit comment generated here */
+
+void led_task(void * pvParameters)
+{
+/* Start user code for function. Do not edit comment generated here */
+	PORT4.PDR.BYTE = 1;	/* 本来スマートコンフィグレータで設定されるべき(★要改善) */
+	while(1)
+	{
+		vTaskDelay(100);
+		if(PORT4.PIDR.BIT.B0 == 1)
+		{
+			PORT4.PODR.BIT.B0 = 0;
+		}
+		else
+		{
+			PORT4.PODR.BIT.B0 = 1;
+		}
+	}
+/* End user code. Do not edit comment generated here */
+}
+/* Start user code for other. Do not edit comment generated here */
+/* End user code. Do not edit comment generated here */
+```
+
+## メインタスク(rx72n_envision_kit.c)において、無限ループ時にOSに制御を渡すための待ち状態を作り出す
+* メインタスクは優先度 "3" で登録されている
+* LEDタスクは優先度 "1" で登録されている
+* 優先度は数字が大きい方が高い
+* この状態では、LEDタスクにプログラムカウンタが渡らずLED制御が動作しない
+* 従って以下のように無限ループ時にOSに制御を渡すための待ち状態を作り出す
+
+```
+#include "FreeRTOS.h"
+#include "task.h"
+
+void main_task(void *pvParameters)
+{
+
+	/* Create all other application tasks here */
+
+	while(1)
+	{
+		vTaskDelay(10);
+	}
+
+	vTaskDelete(NULL);
+
+}
+```
+
+## 参考
+* 複数タスク間で同じ優先度の場合はどうなるか？
+    * FreeRTOSにはスケジューラのメカニズムを選択できるコンフィグレーションがある
+    * デフォルトは "Preemptive" 有効である
+    * この場合、同じ優先度のタスクが存在する場合、FreeRTOSのTimeTick=1msが経過するまたは実行中のタスクが終了すると同じ優先度の別のタスクに切り替わる
 
 # 動作確認
 * [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
