@@ -12,6 +12,11 @@
     * ウィザード -> C/C++ -> C/C++ プロジェクト -> 次へ
         * All -> Renesas CC-RX C/C++ Executable Project
             * プロジェクト名 = rx72n_envision_kit を入力 -> 次へ
+                * Toolchain Settings
+                    * RTOS -> FreeRTOS(Kernel Only)
+                    * RTOS Version に何も表示されない場合は "Manage RTOS Versions..." リンクからRTOSパッケージを入手
+                * Device Settings 
+                    * Target Board -> EnvisionRX72N (無い場合はCustomを選び...)
                 * Device Settings -> ターゲット・デバイス -> ...ボタン -> RX700 -> RX72N -> RX72N - 144pin -> R5F572NNHxFB (ファームウェアアップデートも試そうと考えている場合は、R5F572NNHxFB_DUALを選択)
                 * Configuration -> Hardware Debug 構成を生成 -> E2 Lite (RX) -> 次へ
                     * スマート・コンフィグレータを使用する にチェック -> 終了
