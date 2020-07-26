@@ -34,7 +34,7 @@
 # スマートコンフィグレータによるSCI用ドライバソフトウェアの設定
 ## コンポーネント追加
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" width="480px" target="_blank"></a>
-    * 上記のように4個のコンポーネントを追加する
+    * 上記のように2個のコンポーネントを追加する
         * r_sci_rx (上記スクリーンショットで説明)
         * r_byteq
 * r_sci_rx が表示されない場合、「ソフトウェアコンポーネントの選択」ウィンドウにおいて「基本設定」を選択し「すべてのFITモジュールを表示」にチェックを入れる
