@@ -58,4 +58,4 @@
 1. [[1+GLCDC+DRW2D+emWin(Segger GUIミドルウェア)]]
 ### 新規プロジェクトベース(FreeRTOS)
 1. [[新規プロジェクト作成方法(FreeRTOS)]]
-1. [[queueの活用: printf()のシリアライズ]]
+1. [[queueの活用: printデバッグのシリアライズ]]
