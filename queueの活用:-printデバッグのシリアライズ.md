@@ -159,6 +159,8 @@ void task_3(void * pvParameters)
 /* Start user code for other. Do not edit comment generated here */
 /* End user code. Do not edit comment generated here */
 ```
+# ヒープ容量を調整する
+* [参考](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E3%83%92%E3%83%BC%E3%83%97%E5%AE%B9%E9%87%8F%E3%82%92%E8%AA%BF%E6%95%B4%E3%81%99%E3%82%8B)
 
 # 動作確認
 * Windows PC上でTeratermを立ち上げ、COMポート(COMx: RSK USB Serial Port(COMx))を選択し接続
