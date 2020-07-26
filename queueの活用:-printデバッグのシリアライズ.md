@@ -35,7 +35,7 @@
 * r_sci_rx
     * [参考](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI#r_sci_rx)
     * 上記参考に含まれていない設定として、「送信完了時に割り込みを発生させる設定」を有効にする
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/061_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/061_e2_studio_sc.png" width="480px" target="_blank"></a>
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/062_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/062_e2_studio_sc.png" width="480px" target="_blank"></a>
 * FreeRTOS_Object
     * タスク登録
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/059_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/059_e2_studio_sc.png" width="480px" target="_blank"></a>
