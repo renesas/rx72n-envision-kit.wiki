@@ -95,6 +95,8 @@
 * 上記の設定をすべて完了後、SCのコード生成を実行する
 
 # main()関数のコーディング
+## コード全容
+* まずは```main()```関数の全内容を以下に記載する（説明は後述）
 ```72n_envision_kit.c
 #include "platform.h"
 #include "r_smc_entry.h"
@@ -511,7 +513,10 @@ static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no)
 # 追加情報
 
 ## USBメモリ/eMMCカード/Serial Flashメモリを接続したい
-* TFATはSDカードだけでなく、USBメモリ、eMMCカード、及び、Serial Flashメモリにも対応している
+* TFATはSDカードだけでなく以下の記憶メディアにも対応している
+  * USBメモリ
+  * eMMCカード
+  * Serial Flashメモリ
 * SDカード、USBメモリ、及び、eMMCカードは同時接続可能である（将来的にはSerial Flashメモリも同時接続できる予定）
 * USBメモリを用いたデモプロジェクト（ターゲットボードはRenesas Starter Kit+ for RX72M）を以下からダウンロードできる
   * [オープンソースFAT ファイルシステム M3S-TFAT-Tiny モジュールFirmware Integration Technology](https://www.renesas.com/software/D4800306.html)
@@ -522,14 +527,19 @@ static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no)
 * Serial Flashメモリを接続するためには以下のソースコードを変更する
   * (工事中)
 
-## FATファイルシステムをRTOSと共に使いたい
+## FATファイルシステムをリアルタイムOS(RTOS)と共に使いたい
 * TFATはFreeRTOS及び[RI600V4](https://www.renesas.com/products/software-tools/software-os-middleware-driver/itron-os/ri600v4-for-rx-family.html)(Renesas製RXファミリ用μITRON)に対応している
 * FreeRTOS及びRI600V4用のSC対応プロジェクトをe2 studioから簡単に作成することができる
-
+  * プロジェクト生成時にプルダウンメニューから使用したいRTOSを選択する
+    * なお、RI600V4をインストール済みの場合のみRI600V4を選択できる
 ## FATファイルシステムのLong Filename形式(LFN)を使いたい
 * TFATはデフォルトでShort Filename形式(SFN)、8.3形式とも呼ばれる、に設定されている
-* SFNとは、拡張子に最大3バイト/ドットを除く拡張子以外に最大8バイトの名前形式であり、また、小文字は大文字に置換される名前形式である
-* LFNとは、FATファイルシステムにおいてファイル名の最大長を250文字（パスの最大長は259文字）に増大させ、また、大文字/小文字の区別がある名前形式である
+  * SFN(8.3形式)
+    * ドットを除く拡張子以外に最大8バイト、拡張子に最大3バイト
+    * 小文字は大文字に置換される
+  * LFN
+    * FATファイルシステムにおいてファイル名の最大長が250文字（パスの最大長は259文字）
+    * 大文字/小文字の区別がある
 * LFNを有効にするためには以下のソースコードを変更すればよい
   * TFAT FITの```ffconf.h```
     * ```FF_USE_LFN```：```1```、```2```、```3```のいずれか
@@ -539,5 +549,7 @@ static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no)
 ## ファイルシステムの日時取得にはCMTではなくRTCを使いたい
 * SCを使用してRTC FITモジュールをプロジェクトに組み込むことで、CMTからRTCに簡単に変更できる
 * ソースコードは以下の箇所を変更すればよい（動作未確認）
-  * TFAT driver FITの```r_tfat_drv_if.c```の```get_fattime()```関数の処理にて、システムタイマ FITモジュールの代わりにRTC FITモジュールのAPIを使用して日時取得するように変更する
-  * ```rx72n_envidion_kit.c```の```initialize_sdc_demo()```関数の処理にて、システムタイマ FITモジュールの代わりにRTC FITモジュールの初期化を実施する
+  * TFAT driver FITの```r_tfat_drv_if.c```の```get_fattime()```関数
+    * システムタイマ FITモジュールの代わりにRTC FITモジュールのAPIを使用して日時取得するように変更
+  * ```rx72n_envidion_kit.c```の```initialize_sdc_demo()```関数
+    * システムタイマ FITモジュールの代わりにRTC FITモジュールの初期化を実施
