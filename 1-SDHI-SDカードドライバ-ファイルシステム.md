@@ -15,8 +15,8 @@
   * micro SDカード(SD、SDHI、SDXC規格のいずれか) × 1 個
 
 # 前提条件
- * 新規プロジェクト作成方法 を完了すること
-   * 本稿では、新規プロジェクト作成方法で作成したLED0.1秒周期点滅プログラムにFATファイルシステムTFATを介してmicro SDカードと通信するためのコードを追加する形で実装する
+ * [新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95) を完了すること
+   * 本稿では、[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)で作成したLED0.1秒周期点滅プログラムにFATファイルシステムTFATを介してmicro SDカードと通信するためのコードを追加する形で実装する
   * 最新のRX Driver Package(FITモジュール)を使用すること
   * 事前にmicro SDカードをFAT32でフォーマットしておくこと
 
@@ -96,7 +96,7 @@
 
 # main()関数のコーディング
 ## コード全容
-* まずは```main()```関数の全内容を以下に記載する（説明は後述）
+* ```main()```関数に以下の内容を記載する（説明は後述）
 ```72n_envision_kit.c
 #include "platform.h"
 #include "r_smc_entry.h"
