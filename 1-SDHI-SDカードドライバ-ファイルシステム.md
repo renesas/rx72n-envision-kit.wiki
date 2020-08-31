@@ -30,6 +30,7 @@
 
 # スマート・コンフィグレータ(SC)によるドライバソフトウェア/ミドルソフトウェアの設定
 ## コンポーネント追加
+![setting_component](https://user-images.githubusercontent.com/69192275/91710706-a9e72480-ebbf-11ea-96fa-a1b5b74a38a2.png)
 * 上記のように5個のコンポーネントを追加する
   * r_sdhi_rx (上記スクリーンショットで説明)
   * r_sys_time_rx
@@ -44,6 +45,7 @@
     | 設定項目 | 値 |
     | ---- | ---- |
     | Use SDHI Channel 0 | Used |
+  * ![setting_sdhi1](https://user-images.githubusercontent.com/69192275/91710888-f16db080-ebbf-11ea-8c07-93938b4bcd79.png)
 * SDHI関連の端子を使用する設定にする
   * CLK, CMD, CD, WP, D0, D1, D2, D3端子を使用
     | 設定項目 | 値 |
@@ -58,7 +60,7 @@
     | SDHI_D1端子 | 使用する |
     | SDHI_D2端子 | 使用する |
     | SDHI_D3端子 | 使用する |
-
+  * ![setting_sdhi2](https://user-images.githubusercontent.com/69192275/91710902-f599ce00-ebbf-11ea-8b39-84b4a9abaac0.png)
 ### r_sys_time_rx
 * 無し
 ### r_sdc_sdmem_rx
@@ -68,6 +70,7 @@
     | ---- | ---- |
     | Status check mode | Hardware Interrupt |
     | Data transfer type | Software transfers |
+  * ![setting_sdc_sdmem](https://user-images.githubusercontent.com/69192275/91711056-35f94c00-ebc0-11ea-89db-f83f64497d41.png)
 ### r_tfat_driver_rx
 * TFAT driver I/F関連の設定を施す
   * SDカードに使用するドライブ数：1、SDカードに使用するドライブ：Drive 0
@@ -75,6 +78,7 @@
     | ---- | ---- |
     | Number of SD memory card drives | 1 |
     | Memory drive 0 | SD memory card |
+  * ![setting_tfat_driver](https://user-images.githubusercontent.com/69192275/91711138-59bc9200-ebc0-11ea-9404-acb83032afc4.png)
 ### r_tfat_rx
 * 無し
 ### r_bsp
@@ -93,8 +97,10 @@
     | SDHI_D2 | P87 |
     | SDHI_D3 | P17 |
     | SDHI_WP | P24 |
+![setting_pin](https://user-images.githubusercontent.com/69192275/91711193-748f0680-ebc0-11ea-8195-4df4806c8b08.png)
 ## コード生成
 * 上記の設定をすべて完了後、SCのコード生成を実行する
+![setting_code_generate](https://user-images.githubusercontent.com/69192275/91711341-b8820b80-ebc0-11ea-83f9-4d7ae266f973.png)
 
 # main()関数のコーディング
 ## コード全容
@@ -216,7 +222,6 @@ static void initialize_sdc_demo (void)
 
     /* System timer settings */
     R_SYS_TIME_Open();
-    R_CMT_CreatePeriodic(1000, (void (*) (void *)) R_SDC_SD_1msInterval, &cmt_channel);
     sys_time.year = 2020;
     sys_time.month = 1;
     sys_time.day = 1;
@@ -244,6 +249,9 @@ static void initialize_sdc_demo (void)
     {
         error_trap_r_sdc_sd(SDC_SD_CARD_NO0);
     }
+
+    /* Setting of internal timer of SD card driver */
+    R_CMT_CreatePeriodic(1000, (void (*) (void *)) R_SDC_SD_1msInterval, &cmt_channel);
 
     /* Table between SD card number of SD card driver and dirve number of TFAT */
     g_drv_tbl[SDC_SD_CARD_NO0] = TFAT_DRIVE_NUM_0;
@@ -555,6 +563,7 @@ void cmt_callback(void *arg)
 * TFATはFreeRTOS及び[RI600V4](https://www.renesas.com/products/software-tools/software-os-middleware-driver/itron-os/ri600v4-for-rx-family.html)(Renesas製RXファミリ用μITRON)に対応している
 * FreeRTOS及びRI600V4用のSC対応プロジェクトをe2 studioから簡単に作成することができる
   * プロジェクト生成時にプルダウンメニューから使用したいRTOSを選択する
+  * ![rtos_selection](https://user-images.githubusercontent.com/69192275/91711278-a011f100-ebc0-11ea-803b-7980783dcae3.png)
     * なお、RI600V4をインストール済みの場合のみRI600V4を選択できる
 ## FATファイルシステムのLong Filename形式(LFN)を使いたい
 * TFATはデフォルトでShort Filename形式(SFN)、8.3形式とも呼ばれる、に設定されている
