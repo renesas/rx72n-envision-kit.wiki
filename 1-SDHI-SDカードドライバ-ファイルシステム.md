@@ -190,6 +190,7 @@ sdc_sd_status_t r_sdc_sdmem_demo_power_on(uint32_t card_no);
 sdc_sd_status_t r_sdc_sdmem_demo_power_off(uint32_t card_no);
 bool r_sdc_sdmem_demo_softwaredelay(uint32_t delay, sdc_sd_delay_units_t units);
 static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no);
+void cmt_callback(void *arg);
 
 void main(void)
 {
@@ -267,6 +268,7 @@ void idle_sdc_detection (void)
     static sdc_sd_status_t previous_sdc_sd_card_detection = SDC_SD_SUCCESS;
     sdc_sd_cfg_t sdc_sd_config;
     uint32_t drv_sdmem_cnt;
+    uint32_t cmt_channel;
 
     while (1)
     {
@@ -296,6 +298,9 @@ void idle_sdc_detection (void)
                         }
                     }
 
+                    /* Start of blinking LED */
+                    R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
+
                     /* Process file system tasks */
                     if (TFAT_DRIVE_NUM_0 == g_drv_tbl[drv_sdmem_cnt])
                     {
@@ -319,6 +324,9 @@ void idle_sdc_detection (void)
                     {
                         printf("Detected detached SD card.\n");
                         r_sdc_sdmem_demo_power_off(drv_sdmem_cnt);
+
+                        /* End of blinking LED */
+                        R_CMT_Stop(cmt_channel);
                     }
                 } /* if (SDC_SD_SUCCESS == sdc_sd_card_detection) */
             } /* if (previous_sdc_sd_card_detection != sdc_sd_card_detection) */
@@ -378,6 +386,8 @@ void tfat_sample (void)
     {
         printf("TFAT Error: File close.\n");
     }
+
+    printf("End TFAT sample.\n");
 }
 
 sdc_sd_status_t r_sdc_sdmem_demo_power_init(uint32_t card_no)
@@ -510,6 +520,18 @@ static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no)
     {
         R_BSP_NOP();
     }
+}
+
+void cmt_callback(void *arg)
+{
+	if(PORT4.PIDR.BIT.B0 == 1)
+	{
+		PORT4.PODR.BIT.B0 = 0;
+	}
+	else
+	{
+		PORT4.PODR.BIT.B0 = 1;
+	}
 }
 ```
 # 追加情報
