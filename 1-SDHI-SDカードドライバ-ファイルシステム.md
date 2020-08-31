@@ -17,12 +17,14 @@
 # 前提条件
  * [新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95) を完了すること
    * 本稿では、[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)で作成したLED0.1秒周期点滅プログラムにFATファイルシステムTFATを介してmicro SDカードと通信するためのコードを追加する形で実装する
-  * 最新のRX Driver Package(FITモジュール)を使用すること
+  * 最新の[RX Driver Package](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)(FITモジュール)を使用すること
   * 事前にmicro SDカードをFAT32でフォーマットしておくこと
 
 # 回路確認
 * micro SD スロットはSDHI インタフェースを介してMCU と接続される
 * RX72N Envision Kitでは、micro SD スロットは以下の信号とポートが割り当てられている
+![circuit_SDHI](https://user-images.githubusercontent.com/69192275/91703206-c893ee00-ebb4-11ea-9c78-fe02c297e94b.png)
+![pin_assign_table_sd](https://user-images.githubusercontent.com/69192275/91703286-e5c8bc80-ebb4-11ea-9366-5ac6c92de00c.png)
 * RX72N Envision Kitでは、電源管理回路を使用してMCU により電源出力を制御し、SDHI への3.3V 電源出力を過負荷および短絡から保護する
   * この回路における電源出力用の信号線は```P42_SD_ENABLE```(ポート42に割り当て)である
 
