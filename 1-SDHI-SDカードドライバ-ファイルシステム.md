@@ -512,27 +512,29 @@ void blink_LED(void)
 }
 ```
 # 追加情報
-
-## USBメモリ/eMMCカード/Serial Flashメモリを接続したい
-<a name="TFAT_multi_connection"></a>
+## <a name="TFAT_multi_connection"></a>USBメモリ/eMMCカード/Serial Flashメモリを接続したい
 * TFATはSDカードだけでなく以下の記憶メディアにも対応している
   * USBメモリ
   * eMMCカード
   * Serial Flashメモリ
 * USBメモリを接続するためには以下を変更する
-  > [補足]デモプロジェクト（ターゲットボードはRenesas Starter Kit+ for RX72M）を以下からダウンロードできる
+  > [補足]デモプロジェクト（ターゲットボードはRenesas Starter Kit+ for RX72M）を以下からダウンロードできる<br>
     [オープンソースFAT ファイルシステム M3S-TFAT-Tiny モジュールFirmware Integration Technology](https://www.renesas.com/software/D4800306.html)
     * TFAT driver FITのコンポーネント設定
       * ```Number of USB drivers```：```1```以上```10```以下（同時接続したいUSBメモリの数）
       * ```Memory Drive x```：```USB```
+      * ![setting_tfat_driver_usb](https://user-images.githubusercontent.com/69192275/92724350-681b6280-f3a5-11ea-863c-4638892bf441.png)
     * USB basic FITのコンポーネント設定
       * ```USB operating mode setting```：```USB Host mode```
       * ```Device class setting```：```Host Mass Storage Class```
-      * <図>
+      * ```USB0_VBUSEN端子```：```使用する```
+      * ```USB0_OVRCURA端子```：```使用する```
+      * ![setting_usb](https://user-images.githubusercontent.com/69192275/92723449-07d7f100-f3a4-11ea-805d-d33bf108b00f.png)
+      * ![setting_usb2](https://user-images.githubusercontent.com/69192275/92723463-0e666880-f3a4-11ea-943c-7406f7107be6.png)
     * USBの端子設定
       * ```USB0_OVRCURA```：```P14```
       * ```USB0_VBUSEN```：```P16```
-      * <図>
+      * ![pin_usb](https://user-images.githubusercontent.com/69192275/92723488-19b99400-f3a4-11ea-9466-3fb8dea90670.png)
 * eMMCカードを接続するためには以下を変更する
     * TFAT driver FITのコンポーネント設定
       * ```Number of MMC drivers```：```1```以上```10```以下（同時接続したいeMMCカードの数）
@@ -552,7 +554,7 @@ void blink_LED(void)
       * ```Memory Drive x```：```USB```、```SD momoery card```、```MMC```、```USB mini```、または```Serial FLASH```
         （各ドライブに紐づける記憶メディア）
       * 以下はUSBを2個、SDカードを1個同時接続する時の設定例
-        <図>
+        * ![setting_multi_connection](https://user-images.githubusercontent.com/69192275/92723780-86349300-f3a4-11ea-8723-3655abaafaad.png)
   * 将来的にはSerial Flashメモリも同時接続できる予定
 
 ## FATファイルシステムをリアルタイムOS(RTOS)と共に使いたい
