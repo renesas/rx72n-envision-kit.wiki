@@ -81,7 +81,7 @@
 * これを避けるためにはR_SCI_Send()とコールバック(sci_callback)を直接ハンドリングする方法、またはリアルタイムOSを使用する方法がある
 * タイミングにシビアでない処理をmain()に実装することを前提にprintf()をmain()でのみ使用することとし、ここではprintf()を使用する
 
-```
+```rx72n_envision_kit.c
 #include <stdio.h>
 
 #include "r_smc_entry.h"
@@ -169,7 +169,7 @@ char my_sw_charget_function(void)
 * command変数はget_command_code()に渡されコマンド毎の定数値に変換されswitch-caseでふるい分けられる
 * コマンドを追加する場合、get_command_code()関数を拡張し、main()内のswitch-caseを拡張すればよい
 
-```
+```rx72n_envision_kit.c
 #include <stdio.h>
 #include <string.h>
 
