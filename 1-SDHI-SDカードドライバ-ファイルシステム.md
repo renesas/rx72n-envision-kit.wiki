@@ -20,7 +20,7 @@
   * 最新の[RX Driver Package](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)(FITモジュール)を使用すること
   * 事前にmicro SDカードをFAT32でフォーマットしておくこと
 
-# 回路確認
+# <a name="circuit_SDHI"></a>回路確認
 * micro SD スロットはSDHI インタフェースを介してMCU と接続される
 * RX72N Envision Kitでは、micro SD スロットは以下の信号とポートが割り当てられている
 ![circuit_SDHI](https://user-images.githubusercontent.com/69192275/91703206-c893ee00-ebb4-11ea-9c78-fe02c297e94b.png)
@@ -79,10 +79,10 @@
 * 上記の設定をすべて完了後、SCのコード生成を実行する <スマート・コンフィグレータの使い方>
 ![setting_code_generate](https://user-images.githubusercontent.com/69192275/91711341-b8820b80-ebc0-11ea-83f9-4d7ae266f973.png)
 
-# main()関数のコーディング
-## コード全容
-* ```main()```関数に以下の内容を記載する（説明は後述）
-```72n_envision_kit.c
+# ユーザアプリケーション部のコーディング
+## ソースコード全体
+* ```rx72n_envision_kit.c```のソースコード全体を以下に記載する（説明は後述）
+```rx72n_envision_kit.c
 #include "platform.h"
 #include "r_smc_entry.h"
 #include "r_sdhi_rx_pinset.h"
@@ -511,6 +511,57 @@ void blink_LED(void)
     }
 }
 ```
+## main()関数
+* 以下の処理を実行する
+  * デモプログラムの初期化```initialize_sdc_demo()```
+  * アプリの状況に応じて実行する処理を切り分けるループ
+## initialize_sdc_demo()関数
+* 以下の処理を実行する
+  * SDHI端子の初期化
+  * r_sys_time_rxの初期化
+  * SDHI電源供給用端子の初期化```r_sdc_sdmem_demo_power_init()```
+  * r_sdc_sdmem_rxの初期化
+  * SDカード挿抜状態確認要求のための関数```set_status_sdc_detection()```を<br>周期実行ハンドラに登録```R_SYS_TIME_RegisterPeriodicCallback()```
+    > [補足] ```R_SYS_TIME_RegisterPeriodicCallback()```には最大30個の関数ポインタを登録可能
+  * その他の初期化処理
+## card_detection()関数
+* 以下の処理を実行する（ステータスが```REQUEST_SDC_DETECTION_TASK```時に実行される）
+  * SDカード挿抜状態を確認
+## process_on_sdc_insertion()関数
+* 以下の処理を実行する（ステータスが```REQUEST_SDC_INSERTION_TASK```時に実行される）
+  * SDカード挿入後のSDカード接続初期化```initialize_sdc_on_insertion()```
+  * LEDの点滅開始
+  * ファイルシステムの利用```tfat_sample()```
+  * SDカードの接続終了処理```deinitialize_sdc_on_insertion()```
+## initialize_sdc_on_insertion()関数
+* 以下の処理を実行する
+  * SDHI電源の供給ON```r_sdc_sdmem_demo_power_on()```
+  * SDカード初期化```R_SDC_SD_Initialize()```
+## tfat_sample()関数
+* 以下の処理を実行する
+  * ファイルシステムの利用
+    * マウント```f_mount()```
+    * フォルダ作成```f_mkdir()```
+    * ファイルオープン```f_open()```
+    * ファイル書き込み```f_write()```
+    * ファイルクローズ```f_close()```
+## deinitialize_sdc_on_insertion()関数
+* 以下の処理を実行する
+  * SDカードの接続終了処理```R_SDC_SD_End()```
+## process_on_sdc_removal()関数
+* 以下の処理を実行する（ステータスが```REQUEST_SDC_REMOVAL_TASK```時に実行される）
+  * SDHI電源の供給OFF```r_sdc_sdmem_demo_power_off()```
+  * LEDの点滅終了
+## r_sdc_sdmem_demo_power_init()、r_sdc_sdmem_demo_power_on()、r_sdc_sdmem_demo_power_off()関数
+* 以下の処理を実行する
+  * SDHIに電源を供給するための初期化、電源ON、電源OFF処理
+    * SDHI電源供給を制御するポートはP42（[SDHI回路図](#circuit_SDHI)）
+## blink_LED()関数
+* 以下の処理を実行する
+  * LEDを点滅
+    * LEDを制御するポートはP40（[LED回路図](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29)）
+***
+
 # 追加情報
 ## <a name="TFAT_multi_connection"></a>USBメモリ/eMMCカード/Serial Flashメモリを接続したい
 * TFATはSDカードだけでなく以下の記憶メディアにも対応している
