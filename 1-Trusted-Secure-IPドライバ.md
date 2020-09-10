@@ -210,7 +210,7 @@ cipher: 79abc5c23868ad84d388ce61110a6274
 
 ## main()関数のコーディング (主要APIの性能確認)
 * AES128、SHA256、乱数生成、RSA1024鍵生成、RSA2048鍵生成、ECC P-256鍵生成の性能を計測し、実行結果をRenesas Debug Virtual Consoleに出力する
-```
+```a.c
 #include <stdio.h>
 
 #include "r_smc_entry.h"
