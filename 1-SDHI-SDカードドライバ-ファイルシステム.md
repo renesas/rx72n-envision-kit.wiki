@@ -115,99 +115,74 @@
 #include "r_sdc_sd_rx_config.h"
 #include "r_tfat_driver_rx_config.h"
 
-/* **** The #defines specify the ports used for card power supply. **** */
-/* ==== SDHI Card No. 0 ==== */
-#define R_SDC_SD_CFG_POWER_CARD0_PORT   4   /* Port Number (Uppercase only) */
-#define R_SDC_SD_CFG_POWER_CARD0_BIT    2   /* Bit Number  */
+typedef enum{
+    NO_INITIALIZED = 0,
+    IDLE,
+    ON_PROCESS, /* Prevent from processing another task */
+    REQUEST_SDC_DETECTION_TASK,
+    REQUEST_SDC_INSERTION_TASK,
+    REQUEST_SDC_REMOVAL_TASK,
+} app_status_t;
 
-/* **** Definitions of string conversion to access I/O registers. **** */
-#define SFR1_PDR( x,y )        PORT ## x.PDR.BIT.B ## y        /* String "PORTx.PDR.BIT.By"    */
-#define SFR2_PDR( x,y )        SFR1_PDR( x , y )               /* Refer to __PDR( x )          */
-#define SFR1_PIDR( x,y )       PORT ## x.PIDR.BIT.B ## y       /* String "PORTx.PIDR.BIT.By"   */
-#define SFR2_PIDR( x,y )       SFR1_PIDR( x , y )              /* Refer to __PIDR( x )         */
-#define SFR1_PODR( x,y )       PORT ## x.PODR.BIT.B ## y       /* String "PORTx.PODR.BIT.By"   */
-#define SFR2_PODR( x,y )       SFR1_PODR( x , y )              /* Refer to __PODR( x )         */
-#define SFR1_PMR( x,y )        PORT ## x.PMR.BIT.B ## y        /* String "PORTx.PMR.BIT.By"    */
-#define SFR2_PMR( x,y )        SFR1_PMR( x , y )               /* Refer to __PMR( x )          */
-#define SFR1_DSCR( x,y )       PORT ## x.DSCR.BIT.B ## y       /* String "PORTx.DCSR.BIT.By"   */
-#define SFR2_DSCR( x,y )       SFR1_DSCR( x , y )              /* Refer to __DSCR( x )         */
-#define SFR1_MPC( x,y )        MPC.P ## x ## y ## PFS.BYTE     /* String "MPC.PxyPFS.BYTE"     */
-#define SFR2_MPC( x,y )        SFR1_MPC( x , y )               /* Refer to __MPC( x )          */
-#define SFR1_PCR( x,y )        PORT ## x.PCR.BIT.B ## y        /* String "PORTx.PCR.BIT.By"    */
-#define SFR2_PCR( x,y )        SFR1_PCR( x , y )               /* Refer to __PCR( x )          */
-
-/* **** Definitions of I/O registers of ports used for SDHI. **** */
-/* ==== SDHI Card_No 0 ==== */
-/* ---- Registers of the port used as SDHI_POWER. ---- */
-/* If do not need the port for the SD card power supply control,
- * please enable #define SDC_SD_CFG_POWER_PORT_NONE. */
-#if !defined(SDC_SD_CFG_POWER_PORT_NONE)
-#define SDHI_POWER_CARD0_PDR    SFR2_PDR(R_SDC_SD_CFG_POWER_CARD0_PORT, R_SDC_SD_CFG_POWER_CARD0_BIT)
-#define SDHI_POWER_CARD0_PODR   SFR2_PODR(R_SDC_SD_CFG_POWER_CARD0_PORT, R_SDC_SD_CFG_POWER_CARD0_BIT)
-#define SDHI_POWER_CARD0_PMR    SFR2_PMR(R_SDC_SD_CFG_POWER_CARD0_PORT, R_SDC_SD_CFG_POWER_CARD0_BIT)
-#define SDHI_POWER_CARD0_PCR    SFR2_PCR(R_SDC_SD_CFG_POWER_CARD0_PORT, R_SDC_SD_CFG_POWER_CARD0_BIT)
-#endif /* #if !defined(SDC_SD_CFG_POWER_PORT_NONE) */
-
-/* ==== #define for the card power supply ==== */
-//#define SDC_SD_CFG_POWER_PORT_NONE */
-#if !defined(SDC_SD_CFG_POWER_PORT_NONE)
-/* 0 : Supplies Low to a port controlling a card power supply circuit.
- * 1 : Supplies High to a port controlling a card power supply circuit. */
-#define SDC_SD_CFG_POWER_HIGH_ACTIVE    (1)
-#endif /* #if !defined(SDC_SD_CFG_POWER_PORT_NONE) */
-
-/* **** #define for Supplies the Power to the SD Card and waits **** */
-#define SDC_SD_CFG_POWER_ON_WAIT        (100)   /* Uint : ms */
-#define SDC_SD_CFG_POWER_OFF_WAIT       (100)   /* Uint : ms */
-
-/* Overhead of 20 cycles or 4 loops to call/return. */
-#define SDC_SD_OVERHEAD_LOOP_COUNT     (4)
-/* Known number (4) of CPU cycles required to execute the loop. */
-#define SDC_SD_CPU_CYCLES_PER_LOOP     (4)
-
-#define FILESIZE (8u)   /* 8 Bytes */
-
-/* Available delay units. */
-typedef enum
-{
-    SDC_SD_DELAY_MICROSECS = 1000000,  /* Requested delay amount is in microseconds */
-    SDC_SD_DELAY_MILLISECS = 1000,     /* Requested delay amount is in milliseconds */
-    SDC_SD_DELAY_SECS = 1              /* Requested delay amount is in seconds */
-} sdc_sd_delay_units_t;
-
-uint32_t g_sdc_sd_work[TFAT_SDMEM_DRIVE_NUM][50];
 uint8_t g_drv_tbl[TFAT_SDMEM_DRIVE_NUM];
+uint32_t g_sdc_sd_work[TFAT_SDMEM_DRIVE_NUM][50];
 FATFS g_fatfs[TFAT_SDMEM_DRIVE_NUM];
 FIL g_file[TFAT_SDMEM_DRIVE_NUM];
-/* 8 bytes data: Renesas\n */
-const uint8_t filebuffer[FILESIZE] =
+app_status_t g_app_status = NO_INITIALIZED;
+uint8_t g_oneshot_timer_flg = 0;
+const uint8_t data_to_write[8] =
 {
     0x52, 0x65, 0x6E, 0x65, 0x73, 0x61, 0x73, 0x0a,
-};
+}; /* 8 bytes data: Renesas\n */
 
 void main(void);
 static void initialize_sdc_demo (void);
 sdc_sd_status_t r_sdc_sd_cd_callback (int32_t cd);
-void idle_sdc_detection (void);
+void set_status_sdc_detection(void);
+void card_detection(void);
+void process_on_sdc_insertion (void);
+void process_on_sdc_removal (void);
+void initialize_sdc_on_insertion (uint32_t sdc_no);
+void deinitialize_sdc_on_insertion (uint32_t sdc_no);
 sdc_sd_status_t r_sdc_sd_callback (int32_t channel);
 void tfat_sample (void);
 sdc_sd_status_t r_sdc_sdmem_demo_power_init(uint32_t card_no);
 sdc_sd_status_t r_sdc_sdmem_demo_power_on(uint32_t card_no);
 sdc_sd_status_t r_sdc_sdmem_demo_power_off(uint32_t card_no);
-bool r_sdc_sdmem_demo_softwaredelay(uint32_t delay, sdc_sd_delay_units_t units);
+sys_time_err_t wait_milliseconds (uint32_t interval_milliseconds);
+void set_oneshot_timer_flg (void);
 static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no);
-void cmt_callback(void *arg);
+void blink_LED(void);
 
-void main(void)
+void main (void)
 {
     /* Initialize for this demo program */
     initialize_sdc_demo();
 
-    printf("!!! Attach SD card. !!!\n");
-
-    /* Idle task for SD card detection, 
-     * then process file system tasks when occurring some SD card event */
-    idle_sdc_detection();
+    /* Process tasks by a current status. */
+    while (1)
+    {
+        switch (g_app_status)
+        {
+        case NO_INITIALIZED:
+            return;
+        case IDLE:
+            break;
+        case ON_PROCESS:
+            break;
+        case REQUEST_SDC_DETECTION_TASK:
+            card_detection();
+            break;
+        case REQUEST_SDC_INSERTION_TASK:
+            process_on_sdc_insertion();
+            break;
+        case REQUEST_SDC_REMOVAL_TASK:
+            process_on_sdc_removal();
+            break;
+        default:
+            return;
+        }
+    }
 }
 
 static void initialize_sdc_demo (void)
@@ -215,6 +190,10 @@ static void initialize_sdc_demo (void)
     uint32_t cmt_channel;
     SYS_TIME sys_time;
     sdc_sd_status_t sdc_sd_status = SDC_SD_SUCCESS;
+
+    /* Initialize global variables for this demo */
+    g_app_status = NO_INITIALIZED;
+    g_oneshot_timer_flg = 0;
 
     /* Initialize pin settings for SDHI.
      * This function is generated by SDHI FIT's pin settings of the Smart Configurator. */
@@ -255,6 +234,14 @@ static void initialize_sdc_demo (void)
 
     /* Table between SD card number of SD card driver and dirve number of TFAT */
     g_drv_tbl[SDC_SD_CARD_NO0] = TFAT_DRIVE_NUM_0;
+
+    /* Set status to check the SD card insertion/removal every 10 ms,
+     * then process file system tasks when occurring SD card's insertion */
+    if (SYS_TIME_SUCCESS == R_SYS_TIME_RegisterPeriodicCallback(set_status_sdc_detection, 1))
+    {
+        printf("!!! Ready for this demo. Attach SD card. !!!\n");
+        g_app_status = IDLE;
+    }
 }
 
 sdc_sd_status_t r_sdc_sd_cd_callback (int32_t cd)
@@ -269,77 +256,109 @@ sdc_sd_status_t r_sdc_sd_cd_callback (int32_t cd)
     return SDC_SD_SUCCESS;
 }
 
-void idle_sdc_detection (void)
+void set_status_sdc_detection (void)
+{
+    if (IDLE == g_app_status)
+    {
+        g_app_status = REQUEST_SDC_DETECTION_TASK;
+    }
+}
+
+void card_detection (void)
+{
+    static sdc_sd_status_t sdc_sd_card_detection = SDC_SD_ERR;
+    static sdc_sd_status_t previous_sdc_sd_card_detection = SDC_SD_ERR;
+
+    g_app_status = ON_PROCESS;
+
+    sdc_sd_card_detection = R_SDC_SD_GetCardDetection(SDC_SD_CARD_NO0);
+    if (previous_sdc_sd_card_detection != sdc_sd_card_detection)
+    {
+        previous_sdc_sd_card_detection = sdc_sd_card_detection;
+
+        if (SDC_SD_SUCCESS == sdc_sd_card_detection)
+        {
+            /* Detected attached SD card */
+            printf("Detected attached SD card.\n");
+            g_app_status = REQUEST_SDC_INSERTION_TASK;
+        }
+        else
+        {
+            /* Detected detached SD card */
+            printf("Detected detached SD card.\n");
+            g_app_status = REQUEST_SDC_REMOVAL_TASK;
+
+        }
+    }
+    else /* if (previous_sdc_sd_card_detection != sdc_sd_card_detection) */
+    {
+        g_app_status = IDLE;
+    }
+}
+
+void process_on_sdc_insertion (void)
+{
+    g_app_status = ON_PROCESS;
+
+    /* SD card initialization */
+    initialize_sdc_on_insertion(SDC_SD_CARD_NO0);
+
+    /* Start of blinking LED per 500 ms. */
+    R_SYS_TIME_RegisterPeriodicCallback(blink_LED, 50);
+
+    /* Process file system tasks */
+    if (TFAT_DRIVE_NUM_0 == g_drv_tbl[SDC_SD_CARD_NO0])
+    {
+        tfat_sample();
+    }
+
+    /* SD card de-initialization */
+    deinitialize_sdc_on_insertion(SDC_SD_CARD_NO0);
+
+    printf("!!! Detach SD card !!!.\n");
+    g_app_status = IDLE;
+}
+
+void process_on_sdc_removal (void)
+{
+    g_app_status = ON_PROCESS;
+
+    r_sdc_sdmem_demo_power_off(SDC_SD_CARD_NO0);
+
+    /* End of blinking LED */
+    R_SYS_TIME_UnregisterPeriodicCallback(blink_LED);
+    PORT4.PODR.BIT.B0 = 1; /* LED off */
+
+    g_app_status = IDLE;
+}
+
+void initialize_sdc_on_insertion (uint32_t sdc_no)
 {
     sdc_sd_status_t sdc_sd_status = SDC_SD_SUCCESS;
-    static sdc_sd_status_t sdc_sd_card_detection = SDC_SD_SUCCESS;
-    static sdc_sd_status_t previous_sdc_sd_card_detection = SDC_SD_SUCCESS;
     sdc_sd_cfg_t sdc_sd_config;
-    uint32_t drv_sdmem_cnt;
-    uint32_t cmt_channel;
 
-    while (1)
+    r_sdc_sdmem_demo_power_on(sdc_no);
+    R_SDHI_PinSetTransfer();
+    R_SDC_SD_IntCallback(sdc_no, r_sdc_sd_callback);
+    sdc_sd_config.mode = SDC_SD_CFG_DRIVER_MODE;
+    sdc_sd_config.voltage = SDC_SD_VOLT_3_3;
+    sdc_sd_status = R_SDC_SD_Initialize(sdc_no, &sdc_sd_config,
+            SDC_SD_MODE_MEM);
+    if (SDC_SD_SUCCESS != sdc_sd_status)
     {
-        for (drv_sdmem_cnt = 0; drv_sdmem_cnt < TFAT_SDMEM_DRIVE_NUM; drv_sdmem_cnt++)
-        {
-            sdc_sd_card_detection = R_SDC_SD_GetCardDetection(drv_sdmem_cnt);
-            if (previous_sdc_sd_card_detection != sdc_sd_card_detection)
-            {
-                /* Detected attached SD card */
-                previous_sdc_sd_card_detection = sdc_sd_card_detection;
-                if (SDC_SD_SUCCESS == sdc_sd_card_detection)
-                {
-                    printf("Detected attached SD card.\n");
+        error_trap_r_sdc_sd(sdc_no);
+    }
+}
 
-                    /* SD card initialization */
-                    r_sdc_sdmem_demo_power_on(drv_sdmem_cnt);
-                    R_SDHI_PinSetTransfer();
-                    R_SDC_SD_IntCallback(drv_sdmem_cnt, r_sdc_sd_callback);
-                    sdc_sd_config.mode = SDC_SD_CFG_DRIVER_MODE;
-                    sdc_sd_config.voltage = SDC_SD_VOLT_3_3;
-                    sdc_sd_status = R_SDC_SD_Initialize(drv_sdmem_cnt, &sdc_sd_config, SDC_SD_MODE_MEM);
-                    if (SDC_SD_SUCCESS != sdc_sd_status)
-                    {
-                        while (1)
-                        {
-                            R_BSP_NOP();
-                        }
-                    }
+void deinitialize_sdc_on_insertion (uint32_t sdc_no)
+{
+    sdc_sd_status_t sdc_sd_status = SDC_SD_SUCCESS;
 
-                    /* Start of blinking LED */
-                    R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
-
-                    /* Process file system tasks */
-                    if (TFAT_DRIVE_NUM_0 == g_drv_tbl[drv_sdmem_cnt])
-                    {
-                        tfat_sample();
-                    }
-
-                    /* SD card de-initialization */
-                    sdc_sd_status = R_SDC_SD_End(drv_sdmem_cnt, SDC_SD_MODE_MEM);
-                    if (SDC_SD_SUCCESS != sdc_sd_status)
-                    {
-                        error_trap_r_sdc_sd(drv_sdmem_cnt);
-                    }
-
-                    printf("!!! Detach SD card !!!.\n");
-                }
-                else /* if (SDC_SD_SUCCESS == sdc_sd_card_detection) */
-                {
-                    /* Detected detached SD card */
-                    previous_sdc_sd_card_detection = sdc_sd_card_detection;
-                    if (SDC_SD_SUCCESS != sdc_sd_card_detection)
-                    {
-                        printf("Detected detached SD card.\n");
-                        r_sdc_sdmem_demo_power_off(drv_sdmem_cnt);
-
-                        /* End of blinking LED */
-                        R_CMT_Stop(cmt_channel);
-                    }
-                } /* if (SDC_SD_SUCCESS == sdc_sd_card_detection) */
-            } /* if (previous_sdc_sd_card_detection != sdc_sd_card_detection) */
-        } /* for (drv_sdmem_cnt = 0; drv_sdmem_cnt < TFAT_SDMEM_DRIVE_NUM; drv_sdmem_cnt++) */
-    } /* while (1) */
+    sdc_sd_status = R_SDC_SD_End(sdc_no, SDC_SD_MODE_MEM);
+    if (SDC_SD_SUCCESS != sdc_sd_status)
+    {
+        error_trap_r_sdc_sd(sdc_no);
+    }
 }
 
 sdc_sd_status_t r_sdc_sd_callback (int32_t channel)
@@ -367,7 +386,11 @@ void tfat_sample (void)
 
     /* Create the directory */
     rst = f_mkdir(path_fld);
-    if (FR_OK != rst)
+    if (FR_EXIST == rst)
+    {
+        printf("TFAT Error: Directory \"FLD\" is already existing.\n");
+    }
+    else if (FR_OK != rst)
     {
         printf("TFAT Error: Directory creation.\n");
     }
@@ -381,8 +404,8 @@ void tfat_sample (void)
     /* Complete file open */
 
     /* Copy the contents to the newly created file */
-    rst = f_write( &g_file[drv_no], (void *) filebuffer, sizeof(filebuffer), &file_rw_cnt);
-    if (rst != FR_OK || file_rw_cnt < sizeof(filebuffer))
+    rst = f_write( &g_file[drv_no], (void *) data_to_write, sizeof(data_to_write), &file_rw_cnt);
+    if (rst != FR_OK || file_rw_cnt < sizeof(data_to_write))
     {
         printf("TFAT Error: File writing operation.\n");
     }
@@ -398,121 +421,90 @@ void tfat_sample (void)
     printf("End TFAT sample.\n");
 }
 
-sdc_sd_status_t r_sdc_sdmem_demo_power_init(uint32_t card_no)
+sdc_sd_status_t r_sdc_sdmem_demo_power_init (uint32_t card_no)
 {
     if (SDC_SD_CARD_NO0 == card_no)
     {
-#if !defined(SDC_SD_CFG_POWER_PORT_NONE)
-        SDHI_POWER_CARD0_PMR    = 0x00;
-        SDHI_POWER_CARD0_PCR    = 0x00;
-    #if (SDC_SD_CFG_POWER_HIGH_ACTIVE == 1)
-        SDHI_POWER_CARD0_PODR   = 0x00;     /* SDHI_POWER off */
-    #else
-        SDHI_POWER_CARD0_PODR   = 0x01;     /* SDHI_POWER off */
-    #endif  /* (SDC_SD_CFG_POWER_HIGH_ACTIVE == 1) */
-        SDHI_POWER_CARD0_PDR    = 0x01;
-#endif  /* #if !defined(SDC_SD_CFG_POWER_PORT_NONE) */
+        PORT4.PMR.BIT.B2 = 0x00;
+        PORT4.PCR.BIT.B2 = 0x00;
+        PORT4.PODR.BIT.B2 = 0x00;     /* SDHI_POWER off */
+        PORT4.PDR.BIT.B2 = 0x01;
     }
-    else
-    {
-        /* User must create processing for device number 1 or later. */
-    }
-
     return SDC_SD_SUCCESS;
 }
 
-sdc_sd_status_t r_sdc_sdmem_demo_power_on(uint32_t card_no)
+sdc_sd_status_t r_sdc_sdmem_demo_power_on (uint32_t card_no)
 {
-#if !defined(SDC_SD_CFG_POWER_PORT_NONE)
     /* ---- Power On ---- */
     if (SDC_SD_CARD_NO0 == card_no)
     {
-#if (SDC_SD_CFG_POWER_HIGH_ACTIVE == 1)
-        SDHI_POWER_CARD0_PODR   = 0x01;     /* SDHI_POWER on */
-#else
-        SDHI_POWER_CARD0_PODR   = 0x00;     /* SDHI_POWER on */
-#endif  /* (SDC_SD_CFG_POWER_HIGH_ACTIVE == 1) */
-        if (1 == SDHI_POWER_CARD0_PODR)
+        PORT4.PODR.BIT.B2 = 0x01;     /* SDHI_POWER on */
+        if (1 == PORT4.PODR.BIT.B2)
         {
             /* Wait for the write completion. */
             R_BSP_NOP();
         }
     }
-    else
-    {
-        /* User must create processing for device number 1 or later. */
-    }
 
-    /* ---- Supplies the Power to the SD Card and waits. ---- */
-    if (true != r_sdc_sdmem_demo_softwaredelay(SDC_SD_CFG_POWER_ON_WAIT, SDC_SD_DELAY_MILLISECS))
+    /* ---- Supplies the Power to the SD Card and waits for 100 ms. ---- */
+    if(SYS_TIME_SUCCESS != wait_milliseconds(100))
     {
         return SDC_SD_ERR;
     }
-#endif  /* #if !defined(SDC_SD_CFG_POWER_PORT_NONE) */
+
     return SDC_SD_SUCCESS;
 }
 
-sdc_sd_status_t r_sdc_sdmem_demo_power_off(uint32_t card_no)
+
+sdc_sd_status_t r_sdc_sdmem_demo_power_off (uint32_t card_no)
 {
-#if !defined(SDC_SD_CFG_POWER_PORT_NONE)
     /* ---- Power Off ---- */
     if (SDC_SD_CARD_NO0 == card_no)
     {
-#if (SDC_SD_CFG_POWER_HIGH_ACTIVE == 1)
-        SDHI_POWER_CARD0_PODR   = 0x00;     /* SDHI_POWER off */
-#else
-        SDHI_POWER_CARD0_PODR   = 0x01;     /* SDHI_POWER off */
-#endif  /* (SDC_SD_CFG_POWER_HIGH_ACTIVE == 1) */
-        if (1 == SDHI_POWER_CARD0_PODR)
+        PORT4.PODR.BIT.B2 = 0x00;     /* SDHI_POWER off */
+        if (1 == PORT4.PODR.BIT.B2)
         {
             /* Wait for the write completion. */
             R_BSP_NOP();
         }
     }
-    else
-    {
-        /* User must create processing for device number 1 or later. */
-    }
 
-    /* ---- Stops the Power to the SD Card and waits. ---- */
-    if (true != r_sdc_sdmem_demo_softwaredelay(SDC_SD_CFG_POWER_OFF_WAIT, SDC_SD_DELAY_MILLISECS))
+    /* ---- Stops the Power to the SD Card and waits for 100 ms. ---- */
+    if(SYS_TIME_SUCCESS != wait_milliseconds(100))
     {
         return SDC_SD_ERR;
     }
-#endif  /* #if !defined(SDC_SD_CFG_POWER_PORT_NONE) */
+
     return SDC_SD_SUCCESS;
 }
 
-R_BSP_PRAGMA_STATIC_INLINE_ASM(r_sdc_sdmem_demo_delaywait)
-void r_sdc_sdmem_demo_delaywait (unsigned long loop_cnt)
+sys_time_err_t wait_milliseconds (uint32_t interval_milliseconds)
 {
-    R_BSP_ASM_INTERNAL_USED(loop_cnt)
-    R_BSP_ASM_BEGIN
-    R_BSP_ASM(    BRA.B   R_BSP_ASM_LAB_NEXT(0)     )
-    R_BSP_ASM(    NOP                               )
-    R_BSP_ASM_LAB(0:                                )
-    R_BSP_ASM(    NOP                               )
-    R_BSP_ASM(    SUB     #01H, R1                  )
-    R_BSP_ASM(    BNE.B   R_BSP_ASM_LAB_PREV(0)     )
-    R_BSP_ASM_END
+    sys_time_err_t sys_time_err = SYS_TIME_ERR_BAD_INTERVAL;
+    uint32_t interval_10milliseconds;
+
+    if (1 == g_oneshot_timer_flg)
+    {
+        return sys_time_err;
+    }
+    interval_10milliseconds = interval_milliseconds / 10;
+    sys_time_err = R_SYS_TIME_RegisterPeriodicCallback(set_oneshot_timer_flg, interval_10milliseconds);
+    if (SYS_TIME_SUCCESS != sys_time_err)
+    {
+        return sys_time_err;
+    }
+    while(0 == g_oneshot_timer_flg)
+    {
+        R_BSP_NOP();
+    }
+    sys_time_err = R_SYS_TIME_UnregisterPeriodicCallback(set_oneshot_timer_flg);
+    g_oneshot_timer_flg = 0;
+    return sys_time_err;
 }
 
-bool r_sdc_sdmem_demo_softwaredelay(uint32_t delay, sdc_sd_delay_units_t units)
+void set_oneshot_timer_flg (void)
 {
-    uint64_t loop_cnt;
-
-    /* Calculate the number of loops, accounting for the overhead of 20 cycles (4 loops at 5 cycles/loop) */
-    loop_cnt = (((uint64_t)delay * (uint64_t)BSP_ICLK_HZ) / (SDC_SD_CPU_CYCLES_PER_LOOP * units))
-                - SDC_SD_OVERHEAD_LOOP_COUNT;
-
-    /* Make sure the request is valid and did not result in an overflow. */
-    if ((loop_cnt > 0xFFFFFFFF) || (loop_cnt == 0) ||
-        ((units != SDC_SD_DELAY_MICROSECS) && (units != SDC_SD_DELAY_MILLISECS) && (units != SDC_SD_DELAY_SECS)))
-    {
-        return (false);
-    }
-    r_sdc_sdmem_demo_delaywait((uint32_t)loop_cnt);
-    return (true);
+    g_oneshot_timer_flg = 1;
 }
 
 static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no)
@@ -530,16 +522,16 @@ static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no)
     }
 }
 
-void cmt_callback(void *arg)
+void blink_LED(void)
 {
-	if(PORT4.PIDR.BIT.B0 == 1)
-	{
-		PORT4.PODR.BIT.B0 = 0;
-	}
-	else
-	{
-		PORT4.PODR.BIT.B0 = 1;
-	}
+    if(PORT4.PIDR.BIT.B0 == 1)
+    {
+        PORT4.PODR.BIT.B0 = 0;
+    }
+    else
+    {
+        PORT4.PODR.BIT.B0 = 1;
+    }
 }
 ```
 # 追加情報
