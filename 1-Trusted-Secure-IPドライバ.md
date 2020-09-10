@@ -122,7 +122,7 @@
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードでは、printf()の出力をRenesas Debug Virtual Consoleに出力する
 
-```
+```rx72n_envision_kit.c
 #include <stdio.h>
 
 #include "r_smc_entry.h"
