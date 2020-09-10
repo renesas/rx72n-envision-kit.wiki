@@ -48,7 +48,7 @@
     * 引数はFreeRTOSのTimeTick=1msを分解能とする待ち時間
     * 100を指定すると100ms、つまり0.1秒の待ち状態を作り出すことができる
 
-```
+```led_task.c
 #include "task_function.h"
 /* Start user code for import. Do not edit comment generated here */
 #include "platform.h"
@@ -83,7 +83,7 @@ void led_task(void * pvParameters)
 * この状態では、LEDタスクにプログラムカウンタが渡らずLED制御が動作しない
 * 従って以下のように無限ループ時にOSに制御を渡すための待ち状態を作り出す
 
-```
+```rx72n_envision_kit.c
 #include "FreeRTOS.h"
 #include "task.h"
 
