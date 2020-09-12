@@ -109,6 +109,8 @@ void main_task(void *pvParameters)
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/058_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/058_e2_studio_sc.png" width="480px" target="_blank"></a>
         * 見積もり値に対してある程度余裕のある数値を入力する。この例では 8 (8KB設定値となる) と入力
         * もしヒープが足りない状態で実行すると、vApplicationMallocFailedHook()で無限ループする
+# デバッガ設定
+* [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
 
 # 動作確認
-* [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
+* [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB)#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
