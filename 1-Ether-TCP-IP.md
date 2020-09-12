@@ -23,6 +23,7 @@
 * 過去R8C、H8、M16C、SH2A等をサポートし、2020年時点ではRXをサポート
 * ソースコードは以下に格納 (改築を繰り返しスパゲッティ状態のため作り直したいが機会に恵まれず)
     * https://github.com/renesas/rx-driver-package/tree/master/source/r_t4_rx/r_t4_rx_vx.xx/r_t4_rx/make_lib
+* RXファミリを中心に多くの量産製品に搭載されている
 * OS環境を利用する場合、[AWS社のFreeRTOS](https://aws.amazon.com/freertos/) 等のOSベンダが提供するTCP/IPスタックを利用することを推奨
     * FreeRTOSはリアルタイムOSのカーネル部分のみならず、AWS接続に必要なTCP/IPスタック、SSL、MQTTなど各種プロトコルも包含するようになった
 
