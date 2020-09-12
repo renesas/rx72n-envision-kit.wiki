@@ -38,12 +38,13 @@
     * PHYチップとの通信は、MDC/MDIOの2本線によるクロック同期シリアル通信で行う
         * PHYチップはI2C通信のようにPHYアドレスを持つ
         * PHYアドレスはPHYチップリセット時の端子状態により確定する
-        * PHYAD0="L", PHYAD1="L"、PHYAD2="L"となっている
-            * 回路図上プルアップされているように見えるが（DNF）であり未接続
-            * PHYチップ内部で弱プルダウンされており、"L"となる
-        * PHYチップ内部でPHYAD3="L", PHYAD4="L"となっており、PHYアドレスは "0" である
-            * [PHYチップ(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
-                * 2.2 STRAP-IN OPTION – KSZ8041NL 参照
+        * 回路図上、PHYAD0="Hi-Z", PHYAD1="Hi-Z"、PHYAD2="Hi-Z"となっている
+            * 回路図上プルアップ/プルダウンされているように見えるが（DNF）であり未接続
+            * PHYチップ内部でデフォルト値が保持されており、PHYAD[2:0] = "001"となる
+            * またPHYチップ内部でPHYAD3="L", PHYAD4="L"と固定されておりPHYAD[4:3] = "00"となる
+                * つまりPHYアドレスは "00001" である
+        * [PHYチップ(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
+            * 2.2 STRAP-IN OPTION – KSZ8041NL 参照
 
 ***
 以下工事中
