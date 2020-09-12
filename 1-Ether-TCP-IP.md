@@ -3,7 +3,7 @@
     * RX72N Envision Kit × 1台
     * USBケーブル(USB Micro-B --- USB Type A) × 2 本
     * LANケーブル x 2 本
-    * インターネット接続されたルータ(Ethernet接続対応品) x 1台
+    * インターネット接続可能なルータ(Ethernet接続対応品) x 1台
     * Windows PC × 1 台
         * Windows PC にインストールするツール
             * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
@@ -28,6 +28,13 @@
 * OS環境を利用する場合、[AWS社のFreeRTOS](https://aws.amazon.com/freertos/) 等のOSベンダが提供するTCP/IPスタックを利用することを推奨
     * FreeRTOSはリアルタイムOSのカーネル部分のみならず、AWS接続に必要なTCP/IPスタック、SSL、MQTTなど各種プロトコルも包含するようになった
 
+## 接続方法
+```
+               (LANケーブル)
+RX72N ENvision Kit -------インターネット接続可能なルータ
+ |(USB(ECN1, CN8))           |(LANケーブル)
+PC---------------------------+
+```
 
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" width="480px" target="_blank"></a>
