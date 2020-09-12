@@ -20,6 +20,7 @@
     * 20KB程度のROM、数KB程度のRAM、タイマ1本で動作する
 * [筆者](https://github.com/HirokiIshiguro) がスクラッチ開発
 * 開発開始は2003年
+* 通称T4 "ティーフォー" と呼ばれる
 * 過去R8C、H8、M16C、SH2A等をサポートし、2020年時点ではRXをサポート
 * ソースコードは以下に格納 (改築を繰り返しスパゲッティ状態のため作り直したいが機会に恵まれず)
     * https://github.com/renesas/rx-driver-package/tree/master/source/r_t4_rx/r_t4_rx_vx.xx/r_t4_rx/make_lib
@@ -46,46 +47,44 @@
         * [PHYチップ(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
             * 2.2 STRAP-IN OPTION – KSZ8041NL 参照
 
+# スマートコンフィグレータによるEtherC/EDMAC用ドライバソフトウェアおよびTCP/IPの設定
+## コンポーネント追加
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/064_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/064_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * 上記のようにT4のコンポーネントを追加する
+        * r_t4_rx (上記スクリーンショットで説明)
+    * 依存関係にある以下コンポーネントが自動で登録される
+        * r_ether_rx, r_sys_time_rx, r_t4_driver_rx
+## コンポーネント設定
+### r_t4_rx
+* 特に設定は不要
+    * 主要設定項目には以下のようなものがある
+        * DHCPのON/OFF
+        * DHCPがOFFの時の固定IPアドレス
+        * 通信端点(ソケットという呼称のほうが通りが良い)の設定
+            * デフォルトでTCPの通信端点が6個定義されている
+            * 通信端点毎にデフォルト設定値は1460バイトの受信ウィンドウを抱える必要がありその分RAMが必要
+            * 通信端点は同時に通信が必要な最低限の分を定義するとよい
+
+### r_ether_rx
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/065_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/065_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * PHYアドレスを "0" から "1" に変更
+    * "The register bus of PHY0/1 for ETHER0/1" を "Use ETHER1" から "Use ETHER0" に変更
+    * "The link status is detected" を "Used" から "Unused" に変更
+        * ET_LINKSTA端子とPHYチップのリンク状態出力信号を繋いである回路であれば、リンク状態の変化を割り込みとしてキャッチすることが可能
+        * リンク状態の変化はLANケーブルの挿抜のことであり、直ちに処理が必要になるケースが少なく、ET_LINKSTA端子は使われないことが多い
+        * この設定を"Unused"にすると、MDC/MIDOを使用して定期的にPHYチップにリンク状態を問いかけに行く実装(10ms周期のポーリング)に切り替わる
+            * この10ms周期の制御はr_t4_driver.c の以下コードにより行われる
+                * https://github.com/renesas/rx-driver-package/blob/ebfbb6d89e6d4229a5ce524128499c9fe6b41377/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L484
+
+### r_sys_time_rx
+* 無し
+
+### r_t4_driver_rx
+* 無し
+
 ***
 以下工事中
 ***
-
-
-# スマートコンフィグレータによるEtherC/EDMAC用ドライバソフトウェアおよびTCP/IPの設定
-## コンポーネント追加
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" width="480px" target="_blank"></a>
-    * 上記のように2個のコンポーネントを追加する
-        * r_sci_rx (上記スクリーンショットで説明)
-        * r_byteq
-* r_sci_rx が表示されない場合、「ソフトウェアコンポーネントの選択」ウィンドウにおいて「基本設定」を選択し「すべてのFITモジュールを表示」にチェックを入れる
-
-## コンポーネント設定
-### r_sci_rx
-* SCI関連設定を施す (UART使用、SCIチャネル2使用)
-    * Use ASYNC mode を Include (調歩同期式モード(UART)を選択) および、Include software support for channel 1 を Not、およびInclude software support for channel 2 を Include
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/035_e2_studio_sc.png" width="480px" target="_blank"></a>
-
-* SCI関連の端子を使用する設定にする (SCI2のTXD2、RXD2使用)
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/036_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/036_e2_studio_sc.png" width="480px" target="_blank"></a>
-
-### r_byteq
-* 無し
-
-### r_bsp
-* UARTの送受信をより一般的なC言語のソフトウェアインタフェース(printf(), scanf()等)で用いるため、r_bspで標準ライブラリの入出力先を変更する
-    * PC上のソフトウェアでprintf()を実行すると「printf()→C言語標準ライブラリ→PC画面上に文字列が表示される」となる
-    * RXマイコン上のソフトウェアでprintf()を実行すると「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→E1/E2エミュレータのデバッグポート出力」となっている
-        * この結果、e2 studio のRenesas Debug Virtual Consolウィンドウにprintf()データが到達する
-    * デフォルトでは上記のようにE1/E2デバッガのインタフェース経由で入出力される設定になっている
-    * デバッガを接続しているときはデフォルトでもよいが、実機をスタンドアロン(デバッガ非接続)で動作させるときにも実機とPCを繋いで実機を操作したい場面は多い
-    * r_bsp で以下設定を行う
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/038_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/038_e2_studio_sc.png" width="480px" target="_blank"></a>
-    * 上記設定を施すとprintf()のデータ伝達経路が「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→my_sw_charput_function()」に切り替わる
-    * my_sw_charput_function()の実装はユーザが自由に作りこみができる
-    * RX72N Envision Kitではmy_sw_charput_function()をSCIチャネル2のUARTモードの送信関数で実装することで、printf()の出力をCN8に接続し、PCとUART通信が可能となる
-    * このときのprintf()のデータ出力経路をまとめると「printf()→C言語標準ライブラリ→r_bsp内部lowlvl.cのcharput()関数呼び出し→my_sw_charput_function()→R_SCI_Send(channel2, ...)->SCI2(TXD2) -> P13 -> CN8 -> USBケーブル -> PC(COMポート) -> PC(Tera Term等)」となる
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/039_printf.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/039_printf.png" width="480px" target="_blank"></a>
-
 
 ## 端子設定
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" width="480px" target="_blank"></a>
