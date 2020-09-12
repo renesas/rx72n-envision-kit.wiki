@@ -88,17 +88,15 @@
     * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
     * ボードコンフィグレーションファイル(BDF)を読み込むことで、スマートコンフィグレータ上の「端子設定」が自動化される
 
-***
-以下工事中
-***
+## TeraTermの設定
+* 以下参照
+    * https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95
 
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
-* このコードでは、printf()の出力をSCIチャネル2に出力する
-* my_sw_charput_function()の実装は「送信バッファが空であることを確認→送信実行→送信完了を待たずに終了」となっている
-* printf()を実行中は割り込み処理を除く他のソフトウェアの実行がブロックされることに注意が必要
-* これを避けるためにはR_SCI_Send()とコールバック(sci_callback)を直接ハンドリングする方法、またはリアルタイムOSを使用する方法がある
-* タイミングにシビアでない処理をmain()に実装することを前提にprintf()をmain()でのみ使用することとし、ここではprintf()を使用する
+* このコードではTCP/IPを起動するところまでを実現する
+* 正常にTCP/IPが起動すると、TeraTerm側にDHCPで入手したIPアドレス等の情報が表示される
+* PCからこのIPアドレスに対し コマンドプロンプトで ping 192.168.1.207 と入力すると応答があることが確認できる
 
 ```rx72n_envision_kit.c
 #include <stdio.h>
@@ -107,9 +105,14 @@
 #include "platform.h"
 #include "r_cmt_rx_if.h"
 #include "r_sci_rx_if.h"
+#include "r_t4_itcpip.h"
+#include "r_t4_rx_config.h"
 
 #include "Pin.h"
 #include "r_sci_rx_pinset.h"
+#include "r_ether_rx_pinset.h"
+
+#define DEBUG_PRINT 1
 
 void main(void);
 void cmt_callback(void *arg);
@@ -118,12 +121,17 @@ void my_sw_charput_function(char *data);
 char my_sw_charget_function(void);
 
 static sci_hdl_t sci_handle;
+static UB guc_event[T4_CFG_SYSTEM_CHANNEL_NUMBER];
+static DHCP* gpt_dhcp[T4_CFG_SYSTEM_CHANNEL_NUMBER];
+
+static UW tcpudp_work[14800];
 
 void main(void)
 {
     uint32_t cmt_channel;
     R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
     sci_cfg_t   my_sci_config;
+    int32_t size;
 
     /* Set up the configuration data structure for asynchronous (UART) operation. */
     my_sci_config.async.baud_rate    = 115200;
@@ -137,8 +145,22 @@ void main(void)
     R_Pins_Create();
     R_SCI_Open(SCI_CH2, SCI_MODE_ASYNC, &my_sci_config, sci_callback, &sci_handle);
     R_SCI_PinSet_SCI2();
+    R_ETHER_PinSet_ETHERC0_MII();
 
     printf("Hello World\n");
+
+    R_SYS_TIME_Open();
+
+    /* start LAN controller */
+    lan_open();
+
+    /* initialize TCP/IP */
+    size = tcpudp_get_ramsize();
+    if (size > (sizeof(tcpudp_work)))
+    {
+        while (1);
+    }
+    tcpudp_open(tcpudp_work);
 
     while(1);
 }
@@ -175,6 +197,150 @@ void my_sw_charput_function(char *data)
 char my_sw_charget_function(void)
 {
 	return 0;
+}
+
+ER system_callback(UB channel, UW eventid, VP param)
+{
+#if defined(DEBUG_PRINT)
+    uint8_t*    ev_tbl[] =
+    {
+        "ETHER_EV_LINK_OFF",
+        "ETHER_EV_LINK_ON",
+        "ETHER_EV_COLLISION_IP",
+        "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
+        "DHCP_EV_LEASE_IP",
+        "DHCP_EV_LEASE_OVER",
+        "DHCP_EV_INIT",
+        "DHCP_EV_INIT_REBOOT",
+        "DHCP_EV_APIPA",
+        "DHCP_EV_NAK",
+        "DHCP_EV_FATAL_ERROR",
+        "DHCP_EV_PLEASE_RESET"
+    };
+    printf("^^>>>user_cb<<< ch:%d,eventID = %s\n", channel, ev_tbl[eventid]);
+#endif /*#if defined(DEBUG_PRINT)*/
+    guc_event[channel] = eventid;
+    switch(eventid)
+    {
+        case ETHER_EV_LINK_OFF:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case ETHER_EV_LINK_ON:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case ETHER_EV_COLLISION_IP:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_LEASE_IP:
+        {
+            /* cast from VP to DHCP* */
+            gpt_dhcp[channel] = (DHCP*)param;
+#if defined(DEBUG_PRINT)
+            printf("DHCP.ipaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->ipaddr[0], gpt_dhcp[channel]->ipaddr[1],
+                   gpt_dhcp[channel]->ipaddr[2], gpt_dhcp[channel]->ipaddr[3]);
+            printf("DHCP.maskaddr[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->maskaddr[0], gpt_dhcp[channel]->maskaddr[1],
+                   gpt_dhcp[channel]->maskaddr[2], gpt_dhcp[channel]->maskaddr[3]);
+            printf("DHCP.gwaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->gwaddr[0], gpt_dhcp[channel]->gwaddr[1],
+                   gpt_dhcp[channel]->gwaddr[2], gpt_dhcp[channel]->gwaddr[3]);
+            printf("DHCP.dnsaddr[4]  %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr[0], gpt_dhcp[channel]->dnsaddr[1],
+                   gpt_dhcp[channel]->dnsaddr[2], gpt_dhcp[channel]->dnsaddr[3]);
+            printf("DHCP.dnsaddr2[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr2[0], gpt_dhcp[channel]->dnsaddr2[1],
+                   gpt_dhcp[channel]->dnsaddr2[2], gpt_dhcp[channel]->dnsaddr2[3]);
+            printf("DHCP.macaddr[6]  %02X:%02X:%02X:%02X:%02X:%02X\n",
+                   gpt_dhcp[channel]->macaddr[0],  gpt_dhcp[channel]->macaddr[1],  gpt_dhcp[channel]->macaddr[2],
+                   gpt_dhcp[channel]->macaddr[3],  gpt_dhcp[channel]->macaddr[4],  gpt_dhcp[channel]->macaddr[5]);
+            printf("DHCP.domain[%d] %s\n", strlen(gpt_dhcp[channel]->domain), gpt_dhcp[channel]->domain);
+            printf("\n");
+#endif /*#if defined(DEBUG_PRINT)*/
+        }
+        break;
+
+        case DHCP_EV_LEASE_OVER:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_INIT:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_INIT_REBOOT:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_APIPA:
+        {
+            /* cast from VP to DHCP* */
+            gpt_dhcp[channel] = (DHCP*)param;
+#if defined(DEBUG_PRINT)
+            printf("DHCP.ipaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->ipaddr[0], gpt_dhcp[channel]->ipaddr[1],
+                   gpt_dhcp[channel]->ipaddr[2], gpt_dhcp[channel]->ipaddr[3]);
+            printf("DHCP.maskaddr[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->maskaddr[0], gpt_dhcp[channel]->maskaddr[1],
+                   gpt_dhcp[channel]->maskaddr[2], gpt_dhcp[channel]->maskaddr[3]);
+            printf("DHCP.gwaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->gwaddr[0], gpt_dhcp[channel]->gwaddr[1],
+                   gpt_dhcp[channel]->gwaddr[2], gpt_dhcp[channel]->gwaddr[3]);
+            printf("DHCP.dnsaddr[4]  %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr[0], gpt_dhcp[channel]->dnsaddr[1],
+                   gpt_dhcp[channel]->dnsaddr[2], gpt_dhcp[channel]->dnsaddr[3]);
+            printf("DHCP.dnsaddr2[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr2[0], gpt_dhcp[channel]->dnsaddr2[1],
+                   gpt_dhcp[channel]->dnsaddr2[2], gpt_dhcp[channel]->dnsaddr2[3]);
+            printf("DHCP.macaddr[6]  %02X:%02X:%02X:%02X:%02X:%02X\n",
+                   gpt_dhcp[channel]->macaddr[0],  gpt_dhcp[channel]->macaddr[1],  gpt_dhcp[channel]->macaddr[2],
+                   gpt_dhcp[channel]->macaddr[3],  gpt_dhcp[channel]->macaddr[4],  gpt_dhcp[channel]->macaddr[5]);
+            printf("DHCP.domain[%d] %s\n", strlen(gpt_dhcp[channel]->domain), gpt_dhcp[channel]->domain);
+            printf("\n");
+#endif /*#if defined(DEBUG_PRINT)*/
+        }
+        break;
+
+        case DHCP_EV_NAK:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_FATAL_ERROR:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_PLEASE_RESET:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        default:
+        {
+            /* Do Nothing. */
+        }
+        break;
+    }
+    return 0;
 }
 ```
 
