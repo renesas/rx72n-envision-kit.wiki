@@ -35,6 +35,15 @@
     * MIIで規定される信号以外に以下が接続されている
         * P56/CLKOUT25M: RX72NからPHYチップに供給するクロックであり25MHzが供給される
             * MIIではこの25MHzが転送クロックとなり、送信受信それぞれ4本ずつのデータラインにより1クロックあたり4ビットの転送、つまり100Mbpsを実現する
+    * PHYチップとの通信は、MDC/MDIOの2本線によるクロック同期シリアル通信で行う
+        * PHYチップはI2C通信のようにPHYアドレスを持つ
+        * PHYアドレスはPHYチップリセット時の端子状態により確定する
+        * PHYAD0="L", PHYAD1="L"、PHYAD2="L"となっている
+            * 回路図上プルアップされているように見えるが（DNF）であり未接続
+            * PHYチップ内部で弱プルダウンされており、"L"となる
+        * PHYチップ内部でPHYAD3="L", PHYAD4="L"となっており、PHYアドレスは "0" である
+            * [PHYチップ(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
+                * 2.2 STRAP-IN OPTION – KSZ8041NL 参照
 
 ***
 以下工事中
