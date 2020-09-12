@@ -3,7 +3,7 @@
     * RX72N Envision Kit × 1台
     * USBケーブル(USB Micro-B --- USB Type A) × 2 本
     * LANケーブル x 2 本
-    * インターネット接続されたルータ x 1台
+    * インターネット接続されたルータ(Ethernet接続対応品) x 1台
     * Windows PC × 1 台
         * Windows PC にインストールするツール
             * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
