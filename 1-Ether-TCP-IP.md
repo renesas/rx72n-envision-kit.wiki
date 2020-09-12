@@ -28,7 +28,7 @@
 * OS環境を利用する場合、[AWS社のFreeRTOS](https://aws.amazon.com/freertos/) 等のOSベンダが提供するTCP/IPスタックを利用することを推奨
     * FreeRTOSはリアルタイムOSのカーネル部分のみならず、AWS接続に必要なTCP/IPスタック、SSL、MQTTなど各種プロトコルも包含するようになった
 
-## 接続方法
+# 接続方法
 ```
 RX72N ENvision Kit ----(LANケーブル)---インターネット接続可能なルータ
  |(USB(ECN1, CN8))                        |
