@@ -39,6 +39,9 @@
     * 「Windows PC上でTeratermを立ち上げ、COMポート(COMx: RSK USB Serial Port(COMx))を選択し接続」の項目参照
 
 # 動作確認(ネットワーク接続確認)
+* TeraTerm上に以下ログが出力されれば成功
+* "19 4924 [IP-task] IP Address: 192.168.1.209" のようにDHCPからIPアドレスが入手出来ていれば正しく起動できている
+
 ```
 0 1 [ETHER_RECEI] Deferred Interrupt Handler Task started
 1 1 [ETHER_RECEI] Network buffers: 8 lowest 8
