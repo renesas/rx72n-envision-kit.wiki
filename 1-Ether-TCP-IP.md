@@ -42,7 +42,7 @@
             * 回路図上プルアップ/プルダウンされているように見えるが（DNF）であり未接続
             * PHYチップ内部でデフォルト値が保持されており、PHYAD[2:0] = "001"となる
             * またPHYチップ内部でPHYAD3="L", PHYAD4="L"と固定されておりPHYAD[4:3] = "00"となる
-                * つまりPHYアドレス、PHYAD[4:0] = "00001" である
+                * つまりPHYアドレスは、PHYAD[4:0] = "00001" である
         * [PHYチップ(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
             * 2.2 STRAP-IN OPTION – KSZ8041NL 参照
 
@@ -51,7 +51,7 @@
 ***
 
 
-# スマートコンフィグレータによるSCI用ドライバソフトウェアの設定
+# スマートコンフィグレータによるEtherC/EDMAC用ドライバソフトウェアおよびTCP/IPの設定
 ## コンポーネント追加
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/034_e2_studio_sc.png" width="480px" target="_blank"></a>
     * 上記のように2個のコンポーネントを追加する
