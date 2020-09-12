@@ -27,25 +27,19 @@
 * OS環境を利用する場合、[AWS社のFreeRTOS](https://aws.amazon.com/freertos/) 等のOSベンダが提供するTCP/IPスタックを利用することを推奨
     * FreeRTOSはリアルタイムOSのカーネル部分のみならず、AWS接続に必要なTCP/IPスタック、SSL、MQTTなど各種プロトコルも包含するようになった
 
+
+# 回路確認
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" width="480px" target="_blank"></a>
+    * EtherC/EDMACとは、上記回路のPC4/ET0_TX_CLK~PC3/ET-INTn のようにデータ信号線ET0_ETXD0-3(送信)、ET0_ERXD0-3(受信)の8本を使用、送信と受信それぞれにET0_TX_CLK、ET0_RX_CLKの2本の転送クロック、ET0_TX_ENなどの制御用信号を合わせた[Media Independ Interface(MII)](https://ja.wikipedia.org/wiki/Media-independent_interface#:~:text=media%2Dindependent%20interface%EF%BC%88MII%E3%80%81,%E3%81%9F%E6%A8%99%E6%BA%96%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%95%E3%82%A7%E3%83%BC%E3%82%B9%E3%81%A7%E3%81%82%E3%82%8B%E3%80%82)で接続されている
+    * MIIの信号はPHYチップ(KSZ8041NL)に接続されている
+    * MIIで規定される信号以外に以下が接続されている
+        * P56/CLKOUT25M: RX72NからPHYチップに供給するクロックであり25MHzが供給される
+            * MIIではこの25MHzが転送クロックとなり、送信受信それぞれ4本ずつのデータラインにより1クロックあたり4ビットの転送、つまり100Mbpsを実現する
+
 ***
 以下工事中
 ***
 
-# 回路確認
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/033_board_usb_serial.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/033_board_usb_serial.png" width="480px" target="_blank"></a>
-    * SCI(Serial Communication Interface)とは、上記回路のP13/TXD2、P12/RXD2のようにデータ信号線の送信側TXDx、受信側RXDx(xはチャネル番号)の2本のUARTインタフェースを持つ
-    * TXDx、RXDx にCTS/RTS信号を追加してフロー制御機構を併せ持ったUARTインタフェースとして使用することも可能
-    * また、I2CやSPIなどのUART以外のモードとしても使用可能
-    * RX72N Envision Kit では、**SCIのチャネル2**をUSB-シリアル変換チップを介しCN8に接続されており、RX72NとPCとはCN8コネクタを通じてUART通信することが可能
-    * 上記回路においてCN8はSW3の選択によりESP32(WiFiモジュール)と接続することも可能
-        * これはESP32のファームウェアを更新したり、接続先のSSL証明書を書き込むための仕掛けである
-        * 通常システム動作時はこの機能は使わず、RX72NとCN8を接続するようSW3を設定しておく
-        * もしRX72NとCN8が繋がっていないと思われる場合、SW3の設定を確認すること
-            * SW3-2がOFFになっていれば、RX72NとCN8が繋がっている
-            * SW3-2がONになっていれば、ESP32とCN8が繋がっている
-        * なお、RX72NとESP32はP30/RXD1、P26/TXD1、P31/CTS1#、P27_RTS#で接続されており、SSL証明書を書き込む経路とは別となっている
-            * つまり、ESP32のファームウェアを更新したりSSL証明書を書き込むとき以外はSW3-2をOFFにすること
-        * ESP32の応用については[[ESP32活用]]のページを参照のこと
 
 # スマートコンフィグレータによるSCI用ドライバソフトウェアの設定
 ## コンポーネント追加
