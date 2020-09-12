@@ -82,17 +82,17 @@
 ### r_t4_driver_rx
 * 無し
 
+## 端子設定
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * RX72N マイコンは、1個の端子に複数機能が割り当たっているため、どの機能を使用するかの設定をソフトウェアにより施す必要がある
+    * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
+    * ボードコンフィグレーションファイル(BDF)を読み込むことで、スマートコンフィグレータ上の「端子設定」が自動化される
+
 ***
 以下工事中
 ***
 
-## 端子設定
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/037_e2_studio_sc.png" width="480px" target="_blank"></a>
-    * RX72N マイコンは、1個の端子に複数機能が割り当たっているため、どの機能を使用するかの設定をソフトウェアにより施す必要がある
-    * RX72N Envision KitではSCIはP13(<-TXD2), P12(<-RXD2)の2本でUART制御を行う
-    * 上記のようにスマートコンフィグレータ上で端子設定を行い、コード生成する
-
-## main()関数のコーディング(送信側だけで良い場合)
+## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードでは、printf()の出力をSCIチャネル2に出力する
 * my_sw_charput_function()の実装は「送信バッファが空であることを確認→送信実行→送信完了を待たずに終了」となっている
@@ -178,162 +178,3 @@ char my_sw_charget_function(void)
 }
 ```
 
-## main()関数のコーディング(送信・受信を活用しコマンド・レスポンス的な動作を目指す場合)
-* 以下のように rx72n_envision_kit.c にコード追加を行う
-* このコードでは、SCI2からの入力をSCI2の割り込みで1バイトずつ受信し、改行コードが受信されたらグローバル変数のフラグをONにセットしmain()側で検出させることとする
-* my_sw_charget_function()の実装は「何もしない」となっている
-* my_sw_charget_function()を実装しscanf()等を使用可能としても良いが、scanf()はユーザからの入力を常に待つ状態となりリアルタイムOSを使わない場合他のソフトウェアが一切動かせないため、ここでは未実装とした
-* ここでは、"hello"とコマンドを打ち込むと"Hello World."がレスポンスとして返る実装とした
-* main()内のsscanf()により、コマンドはcommand変数、引数はarg1 ~ arg4 に格納される
-* command変数はget_command_code()に渡されコマンド毎の定数値に変換されswitch-caseでふるい分けられる
-* コマンドを追加する場合、get_command_code()関数を拡張し、main()内のswitch-caseを拡張すればよい
-
-```rx72n_envision_kit.c
-#include <stdio.h>
-#include <string.h>
-
-#include "r_smc_entry.h"
-#include "platform.h"
-#include "r_cmt_rx_if.h"
-#include "r_sci_rx_if.h"
-
-#include "Pin.h"
-#include "r_sci_rx_pinset.h"
-
-#define COMMAND_UNKNOWN -1
-#define COMMAND_HELLO 1
-
-#define PROMPT "\nRX72N Envision Kit\n$ "
-
-void main(void);
-void cmt_callback(void *arg);
-void sci_callback(void *arg);
-void my_sw_charput_function(char *data);
-char my_sw_charget_function(void);
-
-static int32_t get_command_code(uint8_t *command);
-
-static sci_hdl_t sci_handle;
-static uint8_t sci_buffer[4096];
-static uint8_t command[256];
-static uint8_t arg1[256];
-static uint8_t arg2[256];
-static uint8_t arg3[256];
-static uint8_t arg4[256];
-static uint32_t sci_current_received_size;
-
-static volatile uint32_t sci_command_received_flag;
-
-void main(void)
-{
-    uint32_t cmt_channel;
-    R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
-    sci_cfg_t   my_sci_config;
-
-    /* Set up the configuration data structure for asynchronous (UART) operation. */
-    my_sci_config.async.baud_rate    = 115200;
-    my_sci_config.async.clk_src      = SCI_CLK_INT;
-    my_sci_config.async.data_size    = SCI_DATA_8BIT;
-    my_sci_config.async.parity_en    = SCI_PARITY_OFF;
-    my_sci_config.async.parity_type  = SCI_EVEN_PARITY;
-    my_sci_config.async.stop_bits    = SCI_STOPBITS_1;
-    my_sci_config.async.int_priority = 15; /* disable 0 - low 1 - 15 high */
-
-    R_Pins_Create();
-    R_SCI_Open(SCI_CH2, SCI_MODE_ASYNC, &my_sci_config, sci_callback, &sci_handle);
-    R_SCI_PinSet_SCI2();
-
-    printf("%s", PROMPT);
-    while(1)
-    {
-        while(sci_command_received_flag)
-        {
-            if ( 0 != sscanf((char*)sci_buffer, "%256s %256s %256s %256s %256s", command, arg1, arg2, arg3, arg4))
-            {
-                switch(get_command_code(command))
-                {
-                    case COMMAND_HELLO:
-                        printf("Hello World.\n");
-                        break;
-                    default:
-                        printf("Command not found.\n");
-                        break;
-                }
-            }
-            sci_command_received_flag = 0;
-            printf("%s", PROMPT);
-        }
-    }
-}
-
-void cmt_callback(void *arg)
-{
-    if(PORT4.PIDR.BIT.B0 == 1)
-    {
-        PORT4.PODR.BIT.B0 = 0;
-    }
-    else
-    {
-        PORT4.PODR.BIT.B0 = 1;
-    }
-}
-
-void sci_callback(void *arg)
-{
-    sci_cb_args_t   *p_args;
-
-    p_args = (sci_cb_args_t *)arg;
-
-    if (SCI_EVT_RX_CHAR == p_args->event)
-    {
-        R_SCI_Receive(p_args->hdl, &sci_buffer[sci_current_received_size], 1);
-        R_SCI_Send(sci_handle, (uint8_t*)&sci_buffer[sci_current_received_size], 1);
-        if(((char)sci_buffer[sci_current_received_size - 1] == '\r') && ((char)sci_buffer[sci_current_received_size] == '\n'))
-        {
-            sci_buffer[sci_current_received_size + 1] = 0;
-            sci_command_received_flag = 1;
-            sci_current_received_size = 0;
-        }
-        else if(sci_current_received_size == (sizeof(sci_buffer) - 1)) /* -1 means string terminator after "\n" */
-        {
-            sci_current_received_size = 0;
-        }
-        else
-        {
-            sci_current_received_size++;
-        }
-    }
-}
-
-void my_sw_charput_function(char *data)
-{
-    uint32_t arg = 0;
-    /* do not call printf()->charput in interrupt context */
-    do
-    {
-        R_SCI_Control(sci_handle, SCI_CMD_TX_Q_BYTES_FREE, (void*)&arg);
-    }
-    while (SCI_CFG_CH2_TX_BUFSIZ != arg);
-    R_SCI_Send(sci_handle, (uint8_t*)&data, 1);
-}
-
-char my_sw_charget_function(void)
-{
-    return 0;
-}
-
-static int32_t get_command_code(uint8_t *command)
-{
-    int32_t return_code;
-
-    if(!strcmp((char*)command, "hello"))
-    {
-        return_code = COMMAND_HELLO;
-    }
-    else
-    {
-        return_code = COMMAND_UNKNOWN;
-    }
-    return return_code;
-}
-```
