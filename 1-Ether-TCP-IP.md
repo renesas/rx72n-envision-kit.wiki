@@ -42,7 +42,7 @@
             * 回路図上プルアップ/プルダウンされているように見えるが（DNF）であり未接続
             * PHYチップ内部でデフォルト値が保持されており、PHYAD[2:0] = "001"となる
             * またPHYチップ内部でPHYAD3="L", PHYAD4="L"と固定されておりPHYAD[4:3] = "00"となる
-                * つまりPHYアドレスは "00001" である
+                * つまりPHYアドレス、PHYAD[4:0] = "00001" である
         * [PHYチップ(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
             * 2.2 STRAP-IN OPTION – KSZ8041NL 参照
 
