@@ -343,4 +343,35 @@ ER system_callback(UB channel, UW eventid, VP param)
     return 0;
 }
 ```
+## 出力結果(TeraTerm)
+```
+Hello World
+^^>>>user_cb<<< ch:0,eventID = ETHER_EV_LINK_ON
+^^>>>user_cb<<< ch:0,eventID = DHCP_EV_INIT
+^^>>>user_cb<<< ch:0,eventID = DHCP_EV_LEASE_IP
+DHCP.ipaddr[4]   192.168.1.207
+DHCP.maskaddr[4] 255.255.255.0
+DHCP.gwaddr[4]   192.168.1.1
+DHCP.dnsaddr[4]  192.168.1.1
+DHCP.dnsaddr2[4] 0.0.0.0
+DHCP.macaddr[6]  74:90:50:00:79:03
+DHCP.domain[0]
+```
+
+## Ping応答(コマンドプロンプト)
+```
+C:\Users\Shelty>ping 192.168.1.207
+
+192.168.1.207 に ping を送信しています 32 バイトのデータ:
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+
+192.168.1.207 の ping 統計:
+    パケット数: 送信 = 4、受信 = 4、損失 = 0 (0% の損失)、
+ラウンド トリップの概算時間 (ミリ秒):
+    最小 = 0ms、最大 = 0ms、平均 = 0ms
+```
+
 
