@@ -13,7 +13,7 @@
 # 前提条件
 * [[新規プロジェクト作成方法]] を完了すること
 * [[1+SCI]] を完了すること
-    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムに[[1+SCI]]で作成したログ表示機構にTCP/IPスタック([組み込み用TCP/IP M3S-T4-Tiny](https://www.renesas.com/products/software-tools/software-os-middleware-driver/protocol-stack/m3s-t4-tiny-for-rx.html)を追加する形で実装する
+    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムと[[1+SCI]]で作成したログ表示機構に、TCP/IPスタック([組み込み用TCP/IP M3S-T4-Tiny](https://www.renesas.com/products/software-tools/software-os-middleware-driver/protocol-stack/m3s-t4-tiny-for-rx.html)を追加する形で実装する
 
 # 組み込み用TCP/IP M3S-T4-Tiny の特性
 * OSレス環境で動作する軽量のTCP/IPプロトコルスタック
