@@ -3,7 +3,7 @@
     * RX72N Envision Kit × 1台
     * USBケーブル(USB Micro-B --- USB Type A) × 2 本
     * LANケーブル x 2 本
-    * インターネット接続されたルータ(Ethernet接続対応品) x 1台
+    * インターネット接続可能なルータ(Ethernet接続対応品) x 1台
     * Windows PC × 1 台
         * Windows PC にインストールするツール
             * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
@@ -13,7 +13,7 @@
 # 前提条件
 * [[新規プロジェクト作成方法]] を完了すること
 * [[1+SCI]] を完了すること
-    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムに[[1+SCI]]で作成したログ表示機構にTCP/IPスタック([組み込み用TCP/IP M3S-T4-Tiny](https://www.renesas.com/products/software-tools/software-os-middleware-driver/protocol-stack/m3s-t4-tiny-for-rx.html)を追加する形で実装する
+    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムと[[1+SCI]]で作成したログ表示機構に、TCP/IPスタック([組み込み用TCP/IP M3S-T4-Tiny](https://www.renesas.com/products/software-tools/software-os-middleware-driver/protocol-stack/m3s-t4-tiny-for-rx.html))を追加する形で実装する
 
 # 組み込み用TCP/IP M3S-T4-Tiny の特性
 * OSレス環境で動作する軽量のTCP/IPプロトコルスタック
@@ -28,6 +28,12 @@
 * OS環境を利用する場合、[AWS社のFreeRTOS](https://aws.amazon.com/freertos/) 等のOSベンダが提供するTCP/IPスタックを利用することを推奨
     * FreeRTOSはリアルタイムOSのカーネル部分のみならず、AWS接続に必要なTCP/IPスタック、SSL、MQTTなど各種プロトコルも包含するようになった
 
+# 接続方法
+```
+RX72N ENvision Kit ----(LANケーブル)---インターネット接続可能なルータ
+ |(USB(ECN1, CN8))                        |
+PC---------------(LANケーブル)------------+
+```
 
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" width="480px" target="_blank"></a>
@@ -39,7 +45,7 @@
     * PHYチップとの通信は、MDC/MDIOの2本線によるクロック同期シリアル通信で行う
         * PHYチップはI2C通信のようにPHYアドレスを持つ
         * PHYアドレスはPHYチップリセット時の端子状態により確定する
-        * 回路図上、PHYAD0="Hi-Z", PHYAD1="Hi-Z"、PHYAD2="Hi-Z"となっている
+        * 回路図上、PHYAD0="フローティング", PHYAD1="フローティング"、PHYAD2="フローティング"となっている
             * 回路図上プルアップ/プルダウンされているように見えるが（DNF）であり未接続
             * PHYチップ内部でデフォルト値が保持されており、PHYAD[2:0] = "001"となる
             * またPHYチップ内部でPHYAD3="L", PHYAD4="L"と固定されておりPHYAD[4:3] = "00"となる
@@ -89,8 +95,16 @@
     * ボードコンフィグレーションファイル(BDF)を読み込むことで、スマートコンフィグレータ上の「端子設定」が自動化される
 
 ## TeraTermの設定
-* 以下参照
-    * https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95
+* [参照](https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95)
+    * 「CN8(USB Micro-B)と通信相手となるUSBポート(PC等)をUSBケーブルを用いて接続」の項目参照
+    * 「Windows PC上でTeratermを立ち上げ、COMポート(COMx: RSK USB Serial Port(COMx))を選択し接続」の項目参照
+
+## セクション設定変更
+* ビルドすると、Ether関連のセクション「B_ETHERNET_BUFFERS」等に他の変数が割りあたるBセクションがオーバーラップしてきている旨エラーがでる
+* 以下3点のセクションを0x00800000にある拡張RAM領域に割り当てると良い
+    * B_ETHERNET_BUFFERS_1
+    * B_RX_DESC_1
+    * B_TX_DESC_1
 
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
@@ -343,4 +357,35 @@ ER system_callback(UB channel, UW eventid, VP param)
     return 0;
 }
 ```
+## 出力結果(TeraTerm)
+```
+Hello World
+^^>>>user_cb<<< ch:0,eventID = ETHER_EV_LINK_ON
+^^>>>user_cb<<< ch:0,eventID = DHCP_EV_INIT
+^^>>>user_cb<<< ch:0,eventID = DHCP_EV_LEASE_IP
+DHCP.ipaddr[4]   192.168.1.207
+DHCP.maskaddr[4] 255.255.255.0
+DHCP.gwaddr[4]   192.168.1.1
+DHCP.dnsaddr[4]  192.168.1.1
+DHCP.dnsaddr2[4] 0.0.0.0
+DHCP.macaddr[6]  74:90:50:00:79:03
+DHCP.domain[0]
+```
+
+## Ping応答(コマンドプロンプト)
+```
+C:\Users\Shelty>ping 192.168.1.207
+
+192.168.1.207 に ping を送信しています 32 バイトのデータ:
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+192.168.1.207 からの応答: バイト数 =32 時間 <1ms TTL=80
+
+192.168.1.207 の ping 統計:
+    パケット数: 送信 = 4、受信 = 4、損失 = 0 (0% の損失)、
+ラウンド トリップの概算時間 (ミリ秒):
+    最小 = 0ms、最大 = 0ms、平均 = 0ms
+```
+
 
