@@ -99,6 +99,13 @@ PC---------------(LANケーブル)------------+
     * 「CN8(USB Micro-B)と通信相手となるUSBポート(PC等)をUSBケーブルを用いて接続」の項目参照
     * 「Windows PC上でTeratermを立ち上げ、COMポート(COMx: RSK USB Serial Port(COMx))を選択し接続」の項目参照
 
+## セクション設定変更
+* ビルドすると、Ether関連のセクション「B_ETHERNET_BUFFERS」等に他の変数が割りあたるBセクションがオーバーラップしてきている旨エラーがでる
+* 以下3点のセクションを0x00800000にある拡張RAM領域に割り当てると良い
+    * B_ETHERNET_BUFFERS_1
+    * B_RX_DESC_1
+    * B_TX_DESC_1
+
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
 * このコードではTCP/IPを起動するところまでを実現する
