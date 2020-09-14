@@ -23,8 +23,8 @@
 # <a name="circuit_SDHI"></a>回路確認
 * micro SD スロットはSDHI インタフェースを介してMCU と接続される
 * RX72N Envision Kitでは、micro SD スロットは以下の信号とポートが割り当てられている
-![circuit_SDHI](https://user-images.githubusercontent.com/69192275/91703206-c893ee00-ebb4-11ea-9c78-fe02c297e94b.png)
-![pin_assign_table_sd](https://user-images.githubusercontent.com/69192275/91703286-e5c8bc80-ebb4-11ea-9366-5ac6c92de00c.png)
+  * ![circuit_SDHI](https://user-images.githubusercontent.com/69192275/91703206-c893ee00-ebb4-11ea-9c78-fe02c297e94b.png)
+  * ![pin_assign_table_sd](https://user-images.githubusercontent.com/69192275/91703286-e5c8bc80-ebb4-11ea-9366-5ac6c92de00c.png)
 * RX72N Envision Kitでは、電源管理回路を使用してMCU により電源出力を制御し、SDHI への3.3V 電源出力を過負荷および短絡から保護する
   * この回路における電源出力用の信号線は```P42_SD_ENABLE```(ポート42に割り当て)である
 
