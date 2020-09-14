@@ -105,6 +105,8 @@ PC---------------(LANケーブル)------------+
     * B_ETHERNET_BUFFERS_1
     * B_RX_DESC_1
     * B_TX_DESC_1
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_e2_studio_sc.png" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_e2_studio_sc.png" width="480px" target="_blank"></a>
 
 ## main()関数のコーディング
 * 以下のように rx72n_envision_kit.c にコード追加を行う
