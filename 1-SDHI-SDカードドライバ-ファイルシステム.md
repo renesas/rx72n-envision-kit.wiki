@@ -23,8 +23,8 @@
 # <a name="circuit_SDHI"></a>回路確認
 * micro SD スロットはSDHI インタフェースを介してMCU と接続される
 * RX72N Envision Kitでは、micro SD スロットは以下の信号とポートが割り当てられている
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_circuit_sdhi.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_circuit_sdhi.jpg" width="480px" target="_blank"></a>
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_pin_assign_table_sd.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_pin_assign_table_sd.jpg" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_circuit_sdhi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_circuit_sdhi.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_pin_assign_table_sd.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_pin_assign_table_sd.png" width="480px" target="_blank"></a>
 * RX72N Envision Kitでは、電源管理回路を使用してMCU により電源出力を制御し、SDHI への3.3V 電源出力を過負荷および短絡から保護する
   * この回路における電源出力用の信号線は```P42_SD_ENABLE```(ポート42に割り当て)である
 
@@ -34,7 +34,7 @@
   * 適用されていない場合、<未作成> を参照
 
 ## コンポーネント追加
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.jpg" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" width="480px" target="_blank"></a>
 * 上記のように5個のコンポーネントを追加する
   * r_sdhi_rx (上記スクリーンショットで説明)
   * r_sys_time_rx
@@ -46,23 +46,23 @@
 ### r_sdhi_rx
 * SDHI関連設定を施す
   * SDHIチャネル0を使用
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.jpg" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.png" width="480px" target="_blank"></a>
 * SDHI関連の端子を使用する設定にする
   * CLK, CMD, CD, WP, D0, D1, D2, D3端子を使用
     > [補足] RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
   
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.jpg" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.png" width="480px" target="_blank"></a>
 ### r_sys_time_rx
 * 無し
 ### r_sdc_sdmem_rx
 * SDモードSDカード制御関連の設定を施す
   * プロトコルステータス確認方法：Hardware 割り込み、データ転送方式：Software 転送
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/072_setting_sdc_sdmem.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/072_setting_sdc_sdmem.jpg" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/072_setting_sdc_sdmem.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/072_setting_sdc_sdmem.png" width="480px" target="_blank"></a>
 ### r_tfat_driver_rx
 * TFAT driver I/F関連の設定を施す
   * SDカードに使用するドライブ数：1、SDカードに使用するドライブ：Drive 0
       > [補足] TFATは、SDカード/USBメモリ/eMMCカード/Serial Flashメモリを最大10個まで同時接続できる（[参考](#TFAT_multi_connection)）
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.jpg" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.png" width="480px" target="_blank"></a>
 ### r_tfat_rx
 * 無し
 ### r_bsp
@@ -74,7 +74,7 @@
 * RX72N Envision KitのBDFを使用している場合、すでに端子を設定済みであるため、作業不要
   > [補足] ただし、RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
 
-<a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.jpg" width="480px" target="_blank"></a>
+<a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" width="480px" target="_blank"></a>
 ## コード生成
 * 上記の設定をすべて完了後、SCのコード生成を実行する <スマート・コンフィグレータの使い方>
 ![setting_code_generate](https://user-images.githubusercontent.com/69192275/91711341-b8820b80-ebc0-11ea-83f9-4d7ae266f973.png)
@@ -574,18 +574,18 @@ void blink_LED(void)
     * TFAT driver FITのコンポーネント設定
       * ```Number of USB drivers```：```1```以上```10```以下（同時接続したいUSBメモリの数）
       * ```Memory Drive x```：```USB```
-      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/075_setting_tfat_driver_usb.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/075_setting_tfat_driver_usb.jpg" width="480px" target="_blank"></a>
+      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/075_setting_tfat_driver_usb.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/075_setting_tfat_driver_usb.png" width="480px" target="_blank"></a>
     * USB basic FITのコンポーネント設定
       * ```USB operating mode setting```：```USB Host mode```
       * ```Device class setting```：```Host Mass Storage Class```
       * ```USB0_VBUSEN端子```：```使用する```
       * ```USB0_OVRCURA端子```：```使用する```
-      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/076_setting_usb.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/076_setting_usb.jpg" width="480px" target="_blank"></a>
-      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/077_setting_usb2.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/077_setting_usb2.jpg" width="480px" target="_blank"></a>
+      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/076_setting_usb.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/076_setting_usb.png" width="480px" target="_blank"></a>
+      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/077_setting_usb2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/077_setting_usb2.png" width="480px" target="_blank"></a>
     * USBの端子設定
       * ```USB0_OVRCURA```：```P14```
       * ```USB0_VBUSEN```：```P16```
-      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/078_setting_pin_usb.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/078_setting_pin_usb.jpg" width="480px" target="_blank"></a>
+      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/078_setting_pin_usb.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/078_setting_pin_usb.png" width="480px" target="_blank"></a>
 * eMMCカードを接続するためには以下を変更する
     * TFAT driver FITのコンポーネント設定
       * ```Number of MMC drivers```：```1```以上```10```以下（同時接続したいeMMCカードの数）
@@ -605,14 +605,14 @@ void blink_LED(void)
       * ```Memory Drive x```：```USB```、```SD momoery card```、```MMC```、```USB mini```、または```Serial FLASH```
         （各ドライブに紐づける記憶メディア）
       * 以下はUSBを2個、SDカードを1個同時接続する時の設定例
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/079_setting_tfat_multi.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/079_setting_tfat_multi.jpg" width="480px" target="_blank"></a>
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/079_setting_tfat_multi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/079_setting_tfat_multi.png" width="480px" target="_blank"></a>
   * 将来的にはSerial Flashメモリも同時接続できる予定
 
 ## FATファイルシステムをリアルタイムOS(RTOS)と共に使いたい
 * TFATはFreeRTOS及び[RI600V4](https://www.renesas.com/products/software-tools/software-os-middleware-driver/itron-os/ri600v4-for-rx-family.html)(Renesas製RXファミリ用μITRON)に対応している
 * FreeRTOS及びRI600V4用のSC対応プロジェクトをe2 studioから簡単に作成することができる
   * プロジェクト生成時にプルダウンメニューから使用したいRTOSを選択する
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/080_rtos_selection.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/080_rtos_selection.jpg" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/080_rtos_selection.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/080_rtos_selection.png" width="480px" target="_blank"></a>
     * なお、RI600V4をインストール済みの場合のみRI600V4を選択できる
 ## FATファイルシステムのLong Filename形式(LFN)を使いたい
 * TFATはデフォルトでShort Filename形式(SFN)、8.3形式とも呼ばれる、に設定されている
