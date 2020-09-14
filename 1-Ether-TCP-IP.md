@@ -105,6 +105,7 @@ PC---------------(LANケーブル)------------+
     * B_ETHERNET_BUFFERS_1
     * B_RX_DESC_1
     * B_TX_DESC_1
+* e2 studio プロジェクトエクスプローラ上にて
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_e2_studio_sc.png" width="480px" target="_blank"></a>
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_e2_studio_sc.png" width="480px" target="_blank"></a>
 
