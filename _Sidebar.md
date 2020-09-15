@@ -25,6 +25,8 @@
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
 1. [[1+Trusted Secure IP Driver]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
+### development tool
+1. [[How to use the Smart Configurator]]
 
 ***
 ## ホーム
@@ -61,3 +63,5 @@
 1. [[queueの活用 printデバッグのシリアライズ]]
 ### 新規プロジェクトベース(FreeRTOS(with IoT Libaries))
 1. [[新規プロジェクト作成方法(FreeRTOS(with IoT Libraries))]]
+### 開発ツール
+1. [[スマート・コンフィグレータの使用方法]]
