@@ -30,18 +30,18 @@
 
 # スマート・コンフィグレータ(SC)によるドライバソフトウェア/ミドルソフトウェアの設定
 ## BDF確認
-* プロジェクトにBDF```EnvisionRX72N```が適用されていることを確認する
-  * 適用されていない場合、<未作成> を参照
+* プロジェクトにBDF```EnvisionRX72N```が適用されていることを確認する([スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting)を参照)
+  * 適用されていない場合、[([スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting) を参照
 
 ## コンポーネント追加
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" width="480px" target="_blank"></a>
-* 上記のように5個のコンポーネントを追加する
-  * r_sdhi_rx (上記スクリーンショットで説明)
+* ([スマート・コンフィグレータの使い方#コンポーネント組み込み](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_import)を参考に以下の5個のコンポーネントを追加する
+  * r_sdhi_rx
   * r_sys_time_rx
   * r_sdc_sdmem_rx
   * r_tfat_driver_rx
   * r_tfat_rx
-* r_sdhi_rx が表示されない場合、「ソフトウェアコンポーネントの選択」ウィンドウにおいて「基本設定」を選択し「すべてのFITモジュールを表示」にチェックを入れる
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" width="480px" target="_blank"></a>
+
 ## コンポーネント設定
 ### r_sdhi_rx
 * SDHI関連設定を施す
@@ -74,10 +74,9 @@
 * RX72N Envision KitのBDFを使用している場合、すでに端子を設定済みであるため、作業不要
   > [補足] ただし、RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
 
-<a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" width="480px" target="_blank"></a>
 ## コード生成
-* 上記の設定をすべて完了後、SCのコード生成を実行する <スマート・コンフィグレータの使い方>
-![setting_code_generate](https://user-images.githubusercontent.com/69192275/91711341-b8820b80-ebc0-11ea-83f9-4d7ae266f973.png)
+* 上記の設定をすべて完了後、SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)を実行する
 
 # ユーザアプリケーション部のコーディング
 ## ソースコード全体
