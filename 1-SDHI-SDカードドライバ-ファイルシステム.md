@@ -30,11 +30,11 @@
 
 # スマート・コンフィグレータ(SC)によるドライバソフトウェア/ミドルソフトウェアの設定
 ## BDF確認
-* プロジェクトにBDF```EnvisionRX72N```が適用されていることを確認する([スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting)を参照)
-  * 適用されていない場合、[([スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting) を参照
+* プロジェクトにBDF```EnvisionRX72N```が適用されていることを確認する（[スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting)を参照）
+  * 適用されていない場合、[スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting) を参照
 
 ## コンポーネント追加
-* ([スマート・コンフィグレータの使い方#コンポーネント組み込み](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_import)を参考に以下の5個のコンポーネントを追加する
+* [スマート・コンフィグレータの使い方#コンポーネント組み込み](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_import)を参考に以下の5個のコンポーネントを追加する
   * r_sdhi_rx
   * r_sys_time_rx
   * r_sdc_sdmem_rx
