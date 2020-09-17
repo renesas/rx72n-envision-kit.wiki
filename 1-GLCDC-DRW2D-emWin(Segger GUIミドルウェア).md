@@ -2,7 +2,7 @@
 * 液晶ディスプレイを介した対話的なGUIアプリケーションの作成方法を紹介する
   * [QE for Display[RX]](https://www.renesas.com/products/software-tools/tools/solution-toolkit/qe-qe-for-display.html)を使用して下記ソフトウェアの組み込み/設定を行う
   * [Draw2D](http://www.draw2d.org/draw2d/home.html)やSEGGER社の[emWin](https://www.segger.com/products/user-interface/emwin/)を使用し、液晶ディスプレイに文字や図形を表示する
-  * GUIデザインツール[AppWizard](https://www.embitek.co.jp/download/ps/emWin_forFREE.pdf)を使用し、液晶ディスプレイに対話的なGUIを設置する
+  * GUIデザインツール[AppWizard](https://www.segger.com/products/user-interface/emwin/tools/tools-overview/#AppWizard)を使用し、液晶ディスプレイに対話的なGUIを設置する
   * 液晶ディスプレイへ表示させたボタンのタッチ操作によってLEDの点灯を制御する
 
 # <a name="things_to_prepare"></a>準備するもの
@@ -46,28 +46,40 @@
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/084_qe_main1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/084_qe_main1.png" width="480px" target="_blank"></a>
 
 ## LCDコントローラの設定
-* 詳細は`LCD メイン RX (QE)` -> `LCDコントローラの導入` -> `導入方法`を参照
-* 導入方法の要点を以下に記載する
-  * スマート・コンフィグレータ（SC）を使用してGLCDC FITモジュールをプロジェクトに追加
-    * スマート・コンフィグレータ（SC）を開き、`r_glcdc_rx`を[コンポーネント追加](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#add_component)する
-    * `LCD メイン RX (QE)` -> `LCDコントローラの導入` -> `導入済み`になっていることを確認する
-  * LCDコントローラの設定を実施する
-    * （工事中）
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" width="480px" target="_blank"></a>
+* LCDコントローラの設定方法を以下に記載する
+  * スマート・コンフィグレータ（SC）を使用してLCDコントローラ（GLCDC FITモジュール）をプロジェクトに導入する
+    * SCを開き、`r_glcdc_rx`を[コンポーネント追加](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#add_component)する
+      * FITモジュールの依存関係でエラーになる場合は、各種FITモジュールのバージョンが適切でない可能性がある
+        * エラー内容に従って各種FITモジュールの[バージョンを変更](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#change_component_version)すること
+    * SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)を一旦実行する
+  * `LCD メイン RX (QE)` -> `LCDコントローラの導入` -> `導入済み`になっていることを確認する
+  * `LCD メイン RX (QE)` -> `LCDの表示調整` -> `表示タイミング調整`LCDコントローラの設定を実施する
+    * デフォルトの`タイミング設定`ではエラーが発生しているので、エラーを解消する
+      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/093_qe_lcd_error.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/093_qe_lcd_error.png" width="480px" target="_blank"></a>
+      
+      * `リフレッシュレート[Hz]`と`水平周波数[kHz]`がそれぞれ設定可能な値を満たし、かつ、`差分`が`0.0`になるように設定する（以下は例）
+        * `PLL回路周波数[MHz]`：`240`
+          * PLL回路周波数をSCの[クロック設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#clock_setting)から確認できる
+        * `パネルクロック周波数[MHz]`：`10.000000`
+          * パネルクロック周波数はPCLKA以下になるように設定する？
+          * PCLKAをSCの[クロック設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#clock_setting)から確認できる
+        * `HPW`：`30`
+        * `HBP`：`54`
+        * `HFP`：`20`
+        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" width="480px" target="_blank"></a>
     * QE for Displayを使用する場合、SCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
-  * LCDコントローラのファイル（コード）を生成する
+  * LCDコントローラの設定ファイルを**QE for Displayから**生成する
      * `LCD メイン RX (QE)` -> `LCDの表示調整` -> `ファイル出力`を実行
        * デフォルトの出力先は`.\rx72n_envision_kit\src`直下である
        * `フォルダ指定`をチェックして`ファイル出力`を実行すると、出力先を選択可能
        * ただし、`.\rx72n_envision_kit\src\smc_gen`配下は避ける
-         * SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)によって出力されたファイルが削除される恐れがあるため
-     * QE for Displayを使用する場合、SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)は**不要**
+         * 出力されたファイルがSCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)によって削除される恐れがあるため
      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/085_qe_main2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/085_qe_main2.png" width="480px" target="_blank"></a>
+* 導入方法の詳細は`LCD メイン RX (QE)` -> `LCDコントローラの導入` -> `導入方法`を参照
 
 ## GUI描画ツールの設定
-* 詳細は`LCD メイン RX (QE)` -> `GUI描画ツールの導入` -> `導入方法`を参照
-* 導入方法の要点を以下に記載する
-  * SCを使用してemWin FITモジュールをプロジェクトに追加
+* GUI描画ツールの設定方法を以下に記載する
+  * SCを使用してGUI描画ツール（emWin FITモジュール）をプロジェクトに導入する
     * SCを開き、`r_emwin_rx`を[コンポーネント追加](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#add_component)する
       * SCの機能により、emWin FITと依存関係をもつ以下のFITモジュールも自動でプロジェクトに追加される
         * r_cmt_rx
@@ -77,8 +89,9 @@
         * r_gpio_rx
         * r_sci_iic_rx
       * FITモジュールの依存関係でエラーになる場合は、各種FITモジュールのバージョンが適切でない可能性がある
-      * エラー内容に従って各種FITモジュールの[バージョンを変更](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#change_component_version)すること
-    * `LCD メイン RX (QE)` -> `GUI描画ツールの導入` -> `導入済み`になっていることを確認する
+        * エラー内容に従って各種FITモジュールの[バージョンを変更](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#change_component_version)すること
+    * SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)を一旦実行する
+  * `LCD メイン RX (QE)` -> `GUI描画ツールの導入` -> `導入済み`になっていることを確認する
   * emWinの設定を実施する
     * `フレームバッファ2アドレス`：`0x00840000`
       * RAM領域に配置する
@@ -87,14 +100,14 @@
     * `DRW2Dの使用`：`使用する`
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/088_qe_emwin.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/088_qe_emwin.png" width="480px" target="_blank"></a>
     * QE for Displayを使用する場合、SCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
-  * emWinのファイル（コード）を生成する
+  * emWinの設定ファイルを**QE for Displayから**生成する
      * `LCD メイン RX (QE)` -> `GUI描画ツールの初期設定` -> `ファイル出力`を実行
        * デフォルトの出力先は`.\rx72n_envision_kit\src`直下である
        * `フォルダ指定`をチェックして`ファイル出力`を実行すると、出力先を選択可能
        * ただし、`.\rx72n_envision_kit\src\smc_gen`配下は避ける
-         * SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)によって出力されたファイルが削除される恐れがあるため
-     * QE for Displayを使用する場合、SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)は**不要**
+         * 出力されたファイルがSCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)によって削除される恐れがあるため
      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/086_qe_main3.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/086_qe_main3.png" width="480px" target="_blank"></a>
+* 導入方法の詳細は`LCD メイン RX (QE)` -> `GUI描画ツールの導入` -> `導入方法`を参照
 
 # スマート・コンフィグレータ(SC)によるドライバソフトウェア/ミドルソフトウェアの設定
 ## コンポーネント追加
@@ -134,12 +147,125 @@
 ## コード生成
 * 上記の設定をすべて完了後、SCの[コード生成](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#code_generation)を実行する
 
-# AppWizardによる対話的なGUIの設置
-(工事中)
-## AppWizardのインストール
-* 初回のみ
+# AppWizardによるGUIオブジェクトの設置
+## <a name="appwizard_install"></a>AppWizardのインストール
+* 初回のみ実施
+* `LCD メイン RX (QE)` -> `GUIの作成` -> `設定`を押し、`AppWizardの設定`ウィンドウを表示する
+* `AppWizardはインストールされていません`と表示されている場合、<br>`AppWizardインストールフォルダ`にインストールしたいファイルパスを入力 -> <br>`AppWizaradをインストールする`を押す
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/094_appwizard_install.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/094_appwizard_install.png" width="480px" target="_blank"></a>
+* インストールウィザードが表示されるので、画面内容に従ってAppWizardをインストールする
+* `AppWizardの設定`ウィンドウを閉じる
+## AppWizardの設定
+* `LCD メイン RX (QE)` -> `GUIの作成` -> `設定`を押し、`AppWizardの設定`ウィンドウを表示する
+* `AppWizardはインストールされています`と表示されている場合、`OK`を押す
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/095_appwizard_ok.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/095_appwizard_ok.png" width="480px" target="_blank"></a>
+* `AppWizardはインストールされていません`と表示されている場合、以下のどちらかの対応を行う
+  * `AppWizardインストールフォルダ`にAppWizardがインストールされているファイルパスを入力する -> <br>`AppWizardはインストールされています`に表示が変われば`OK`を押す
+  * [AppWizardのインストール](#appwizard_install)を実施する
+## GUIオブジェクトの設置
+### AppWizardの起動
+* `LCD メイン RX (QE)` -> `GUIの作成` -> `GUI描画ツール起動`を押し、AppWizardを起動する
+* AppWizardの起動後、e2 studioのプロジェクトツリーから`./aw/Resource`と`./aw/Source`が作成されることを確認する
+### GUIオブジェクトの画面設計
+* AppWizardの画面設計の基本的な流れは以下のとおり
+  1. `Add objects`ペインから配置したいオブジェクトを選択する
+  2. `Hierarchc tree`ペインに選択したオブジェクトが追加されたことを確認する
+  3. `Hierarchc tree`ペインでオブジェクトの階層を変更する
+  4. `Hierarchc tree`ペインでオブジェクトの位置や大きさを変更する
+  5. `Properties`ペインでオブジェクトのプロパティを変更する
+  6. `Interactions`ペインでオブジェクトのイベントを登録する
+  7. 1.~6. を繰り返す
+  8. `File` -> `Export & Save`を実行
+     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+* `Hierarchc tree`のトップにはオブジェクト`Screen`を必ず配置すること
+#### `Screen` オブジェクト
+* まず最初にオブジェクト`Screen`を配置する
+  * `Add objects` -> `Screen`を選択する
+  * `Hierarchc tree`のトップにオブジェクト`Screen`が追加されたことを確認する
+  * `Editor`にオブジェクト`Screen`が追加されたことを確認する
+  * `Properties`は特に変更する必要はない
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+#### `Box` オブジェクト
+* 背景用にオブジェクト`Box`を画面一杯に配置する
+  * `Add objects` -> `Box`を選択する
+  * `Hierarchc tree`でオブジェクト`Screen`の下にオブジェクト`Box`が追加されたことを確認する
+  * `Editor`にオブジェクト`Box`が追加されたことを確認する
+    * サイズは変更しない（フルサイズとする）
+  * `Properties` -> `Set color`で長方形のエリアを押し、色選択画面を表示する
+  * 背景にしたい色を選択する（RGBA = (75, 75, 75, 255)）-> `OK`
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+#### `Switch` オブジェクト
+* LEDのスイッチ用にオブジェクト`Switch`を配置する
+  * `Add objects` -> `Switch`を選択する
+  * `Hierarchc tree`でオブジェクト`Box`の下にオブジェクト`Switch`が追加されたことを確認する
+  * `Editor`にオブジェクト`Switch`が追加されたことを確認する
+  * `Editor`上のオブジェクト`Switch`の大きさを変更する
+    * `Properties` -> `Size`：`150`, `50`
+  * `Editor`上のオブジェクト`Switch`をドラッグアンドドロップし、画面の真ん中に移動させる
+    * `Properties` -> `Position`：`165`, `111`
+  * `Properties`を変更する
+    * `Id`：`ID_SWITCH_0`
+    * `Set Bitmaps` -> `BG-Left`： `Left_80x30.png` -> `Select`
+    * `Set Bitmaps` -> `BG-Right`： `Right_80x30.png` -> `Select`
+    * `Set Bitmaps` -> `BG-Disabled`： `Disabled_80x30.png` -> `Select`
+    * `Set Bitmaps` -> `Thumb-Left`： `ThumbLeft_80x30.png` -> `Select`
+    * `Set Bitmaps` -> `Thumb-Right`： `ThumbRight_80x30.png` -> `Select`
+    * `Set Bitmaps` -> `Thumb-Disabled`： `Disabled_80x30.png` -> `Select`
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
-## GUIの設置
+#### `Text` オブジェクト
+* スイッチの用途を示す文字列用のオブジェクト`Text`を配置する
+  * `Add objects` -> `Text`を選択する
+  * `Hierarchc tree`でオブジェクト`Switch`の下にオブジェクト`Text`が追加されたことを確認する
+  * `Editor`にオブジェクト`Text`が追加されたことを確認する
+  * `Editor`上のオブジェクト`Text`の大きさを変更する
+    * `Properties` -> `Size`：`150`, `32`
+  * `Editor`上のオブジェクト`Text`をドラッグアンドドロップし、<br>オブジェクト`ID_SWITCH_00`の真上に移動させる
+    * `Properties` -> `Position`：`165`, `79`
+  * `Properties`を変更する
+    * `Id`：`ID_TEXT_LED_WITCH`
+    * `Set text color`： RGBA = (255, 255, 255, 255) -> `OK`
+    * `Set text` ：`ID_TEXT_LED_SWITCH_TXT` -> `Select`
+      * [Text定義](#text_definition)で新しく`ID_TEXT_LED_SWITCH_TXT`を作成する
+        * `Id`："ID_TEXT_LED_SWITCH_TXT"、`English`："LED Switch"
+    * `Set text alignment`：Center
+    * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
+
+#### イベント登録
+* スイッチ状態に合わせてLED状態を表示させるためのイベントを登録する
+  * 最初にLED状態を表示させるための`Text` オブジェクトを配置する
+    * `Properties` -> `Id`："ID_TEXT_LED_STATE"
+    * `Properties` -> `Position`：`165`, `166`
+    * `Properties` -> `Size`：`150`, `32`
+    * `Set text alignment`：Center
+    * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
+* スイッチの状態変化イベントを登録する
+  * `Interactions` -> `+`を押す
+    * `Emitter`(イベント発生元)：`ID_SWITCH_00`
+    * `Signal`(イベント種類)：`VALUE_CHANGED`(値の変化のイベント)
+    * `Job`(イベント発生によって連動するタスク)：`SETTEXT`(テキストの設定を実行)
+    * `Receiver`(連動するタスクの宛先)：`ID_TEXT_LED_STATE`
+  * ポップアップされる`Set interaction parameters`ウィンドウ -> `Use custom defined value`を押す
+  * 
+
+(工事中)
+
+#### <a name="text_definition"></a>Text定義
+* 初回のみ言語を追加する
+  * `New language` -> "English"を入力 -> `OK`
+* Text定義を追加する
+  * `Add text`を押すと、新規にText定義が追加される
+  * 新規に追加されたText定義を押す -> `Id`を任意の識別文字に変更する -> <br>`English`項（`New language`で作成した項目）で定義したい文字列を入力する
+* `Applay`でText定義を更新する
+
+#### GUIオブジェクトのプレビュー
+* `Editor`ペインの再生マークを押し、配置したオブジェクトのプレビューができる
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+
+#### GUIオブジェクトのソースコード出力
+* `File` -> `Export & Save`を実行する
+* `./aw/Source`にソースが出力されたことを確認する
+
 
 # <a name="code"></a>ユーザアプリケーション部のコーディング
 (工事中)
@@ -151,18 +277,24 @@
 #include "Pin.h"
 #include "GUI.h"
 #include "r_emwin_rx_config.h"
+#include "Generated/Resource.h"
 
 void main(void);
 void touch_detection(void);
 
 void main (void)
 {
-    R_Pins_Create();
-    GUI_Init();
-
-    while(1)
+    APPW_X_Setup();
+    APPW_Init(APPW_PROJECT_PATH);
+    APPW_CreateRoot(APPW_INITIAL_SCREEN, WM_HBKWIN);
+    while (1)
     {
-
+        while (GUI_Exec1())
+        {
+            APPW_Exec();
+        }
+        APPW_Exec();
+        GUI_Delay(5);
     }
 }
 
