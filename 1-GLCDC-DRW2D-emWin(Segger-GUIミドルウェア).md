@@ -86,7 +86,7 @@
         * `HBP`：`54`
         * `HFP`：`20`
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" width="480px" target="_blank"></a>
-    * QE for Displayを使用する場合、`r_glcdc_rx`に関するSCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
+    * QE for Displayを使用する場合、r_glcdc_rxに関するSCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
   * LCDコントローラの設定ファイルを**QE for Displayから**生成する
      * `LCD メイン RX (QE)` -> `LCDの表示調整` -> `ファイル出力`を実行
        * デフォルトの出力先は`.\rx72n_envision_kit\src`直下である
@@ -119,7 +119,7 @@
     * `IICで使用するチャネル`：`6`
     * `DRW2Dの使用`：`使用する`
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/088_qe_emwin.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/088_qe_emwin.png" width="480px" target="_blank"></a>
-    * QE for Displayを使用する場合、SCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
+    * QE for Displayを使用する場合、r_emwin_rxに関するSCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
   * emWinの設定ファイルを**QE for Displayから**生成する
      * `LCD メイン RX (QE)` -> `GUI描画ツールの初期設定` -> `ファイル出力`を実行
        * デフォルトの出力先は`.\rx72n_envision_kit\src`直下である
