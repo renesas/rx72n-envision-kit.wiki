@@ -1,9 +1,11 @@
 # <a name="purpose"></a>目的
 * 液晶ディスプレイを介した対話的なGUIアプリケーションの作成方法を紹介する
-  * [QE for Display[RX]](https://www.renesas.com/products/software-tools/tools/solution-toolkit/qe-qe-for-display.html)を使用して下記ソフトウェアの組み込み/設定を行う
-  * [Draw2D](http://www.draw2d.org/draw2d/home.html)やSEGGER社の[emWin](https://www.segger.com/products/user-interface/emwin/)を使用し、液晶ディスプレイに文字や図形を表示する
-  * GUIデザインツール[AppWizard](https://www.segger.com/products/user-interface/emwin/tools/tools-overview/#AppWizard)を使用し、液晶ディスプレイに対話的なGUIを設置する
-  * 液晶ディスプレイへ表示させたボタンのタッチ操作によってLEDの点灯を制御する
+  1. [QE for Display[RX]](https://www.renesas.com/products/software-tools/tools/solution-toolkit/qe-qe-for-display.html)を使用して下記のドライバやソフトウェアの組み込み/設定を行う
+       > 組み込み/設定方法はQE for Display[RX]の[アプリケーションノート（R20AN0582xxxxxx）](https://www.renesas.com/jp/ja/software/D4800348.html)も参照のこと
+  2. RX72Nマイコン周辺機能のグラフィックLCD コントローラ(GLCDC)や2D 描画エンジン(DRW2D)、
+及び、SEGGER社の[emWin](https://www.segger.com/products/user-interface/emwin/)ソフトを使用し、液晶ディスプレイに文字や図形を表示する
+  3. GUIデザインツール[AppWizard](https://www.segger.com/products/user-interface/emwin/tools/tools-overview/#AppWizard)を使用し、液晶ディスプレイに対話的なGUIを設置する
+  4. 液晶ディスプレイへ表示させたボタンのタッチ操作によってLEDの点灯を制御する
 
 # <a name="things_to_prepare"></a>準備するもの
 * 必須
@@ -17,24 +19,41 @@
 
 # <a name="prerequisites"></a>前提条件
  * [新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)を完了すること
-   * 本稿では、[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)で作成したLED0.1秒周期点滅プログラムに対し、QE for Displayを活用したLCDコントローラやGUI描画のコードを追加する形で実装する
+   * 本稿では、[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)で作成したLED0.1秒周期点滅プログラムに対し、以下の内容を追加する形で実装する
+      1. QE for Displayを活用し、GLCDドライバ、DRW2Dドライバ、emWinを手軽に組み込み/設定
+      2. AppWizardを使用してGUIを設置
+      3. GUIを制御するコードを追加
   * 最新の[RX Driver Package](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)(FITモジュール)を使用すること
 
 
 # <a name="preparation"></a>QE for Display使用のための事前準備
 * 初回のみ実施
   * [インストール方法](https://www.renesas.com/software/D4001360.html)に従ってQE for Displayをダウンロード/インストールする
-  * [Draw2D FITモジュール](https://github.com/renesas/rx-driver-package/tree/master/FITModules)、及び、[emWin FITモジュール](https://www.renesas.com/software/D4800346.html)をダウンロードし、[FITモジュールの保存先フォルダ](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#stored_fit_folder)に配置する
-    > Draw2D FITモジュール、及び、emWin FITモジュールはRX Driver Package V1.26時点には同梱されていないため
+  * [DRW2D FITモジュール](https://github.com/renesas/rx-driver-package/tree/master/FITModules)、及び、[emWin FITモジュール](https://www.renesas.com/software/D4800346.html)をダウンロードし、[FITモジュールの保存先フォルダ](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#stored_fit_folder)に配置する
+    > DRW2D FITモジュール、及び、emWin FITモジュールはRX Driver Package V1.26時点には同梱されていないため
 
 # <a name="circuit"></a>回路確認
+* LCDに関連する回路を以下のとおり確認する
+## LCDグラフィックLCDコントローラ(GLCDC)
+* RX72N Envision Kitには4.3インチWQVGA TFT-LCDが実装されている
+  * 出力データフォーマットはRGB565形式（パラレル16ビット）
+    * RGB565とは、RとBがそれぞれ5bit、Gが6bitの計16bit（65,536色）で色を表現する形式
+      * ちなみに、GがRやBに比べて1bit分大きい理由は、緑色が人間の目に最も反応しやすいため
+  * RGB565の場合、LCDにデータを出力する端子（LCD信号出力端子）はLCD_DATA15～LCD_DATA0の16bitバス
+    > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1.5章 (3)を参照
+  * その他、パネルクロック出力端子（LCD_CLK）や同期信号出力端子（LCD_TCON3～LCD_TCON0）を使用
+    > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1章 表51.2を参照
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" width="480px" target="_blank"></a>
+
+## 静電容量方式タッチコントローラ
 * 静電容量方式タッチコントローラ（FT5260）がRX72N Envision Kitに実装されている
-* RX72NマイコンはI2Cシリアルインタフェースにて静電容量方式タッチコントローラとデータ通信を行い、コントローラの動作を制御する
+* RX72NマイコンはI2Cシリアルインタフェースにて静電容量方式タッチコントローラとデータ通信を行い、<br>コントローラの動作を制御する
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/083_circuit_touch.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/083_circuit_touch.png" width="480px" target="_blank"></a>
 
 # BDF確認
-* プロジェクトにBDF`EnvisionRX72N`が適用されていることを確認する（[スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting)を参照）
-  * 適用されていない場合、[スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting) を参照
+* プロジェクトにBDF`EnvisionRX72N`が適用されていることを確認する
+  * [スマート・コンフィグレータの使い方#ボード設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting)を参照
+  * 適用されていない場合、上記リンク先に対処法が記載
 
 # QE for Displayによるドライバソフトウェア/ミドルソフトウェアの設定
 ## 適用先プロジェクトの設定
@@ -59,15 +78,15 @@
       
       * `リフレッシュレート[Hz]`と`水平周波数[kHz]`がそれぞれ設定可能な値を満たし、かつ、`差分`が`0.0`になるように設定する（以下は例）
         * `PLL回路周波数[MHz]`：`240`
-          * PLL回路周波数をSCの[クロック設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#clock_setting)から確認できる
+          * PLL回路周波数をSCの[クロック設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#clock_setting)と同値に変更する
+            * ★将来改善★ SCのクロック設定から値を自動的に取得するように改善する見込み
         * `パネルクロック周波数[MHz]`：`10.000000`
-          * パネルクロック周波数はPCLKA以下になるように設定する？
-          * PCLKAをSCの[クロック設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#clock_setting)から確認できる
+          * パネルクロック周波数はPCLKA未満の値に設定する
         * `HPW`：`30`
         * `HBP`：`54`
         * `HFP`：`20`
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" width="480px" target="_blank"></a>
-    * QE for Displayを使用する場合、SCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
+    * QE for Displayを使用する場合、`r_glcdc_rx`に関するSCの[コンポーネント設定](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#component_setting)は**不要**
   * LCDコントローラの設定ファイルを**QE for Displayから**生成する
      * `LCD メイン RX (QE)` -> `LCDの表示調整` -> `ファイル出力`を実行
        * デフォルトの出力先は`.\rx72n_envision_kit\src`直下である
@@ -94,7 +113,8 @@
   * `LCD メイン RX (QE)` -> `GUI描画ツールの導入` -> `導入済み`になっていることを確認する
   * emWinの設定を実施する
     * `フレームバッファ2アドレス`：`0x00840000`
-      * RAM領域に配置する
+        * 本稿では[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)からセクション設定を変更しないので、上記の値でよい
+        * ただし、このバッファアドレスがセクションのアドレスと重複している場合は、セクションのアドレスを変更する
     * `GUIで使用する最大メモリサイズ`：`81920`
     * `IICで使用するチャネル`：`6`
     * `DRW2Dの使用`：`使用する`
