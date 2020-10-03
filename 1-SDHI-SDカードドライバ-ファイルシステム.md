@@ -604,6 +604,9 @@ End TFAT sample.
 ```
 
 * マイコン内蔵のCRC演算器を使えばもっと速くなるのでは？　★要検討
+    * SDHI内蔵のCRC演算器を使っていた
+        * が、SDIOドライバ側はソフトウェア処理しているようだ。こちらは改善できるかもしれない。
+            * https://github.com/renesas/rx-driver-package/blob/153ad8704a7b9b368f53546d006d763c83799664/source/r_sdc_sdio_rx/r_sdc_sdio_rx_vx.xx/r_sdc_sdio_rx/src/sdio/r_sdc_sdio_crc.c
 
 ## main()関数
 * 以下の処理を実行する
