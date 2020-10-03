@@ -57,6 +57,7 @@
 1. [[1+Trusted Secure IPドライバ]]
 1. [[1+QSPI+シリアルフラッシュドライバ(Macronix用)]]
 1. [[1+Ether+TCP/IP]]
+1. [[1+Ether+TCP/IP+Webサーバ]]
 1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUIミドルウェア)]]
 ### 新規プロジェクトベース(FreeRTOS(Kernel Only))
