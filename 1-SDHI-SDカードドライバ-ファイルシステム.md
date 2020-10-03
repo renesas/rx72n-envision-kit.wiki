@@ -91,6 +91,8 @@
 #include "r_sdc_sd_rx_config.h"
 #include "r_tfat_driver_rx_config.h"
 
+#define PERFORMANCE_MESUREMENT_DATA_SIZE 1024 * 20 /* 20KB */
+
 typedef enum{
     NO_INITIALIZED = 0,
     IDLE,
@@ -106,10 +108,11 @@ FATFS g_fatfs[TFAT_SDMEM_DRIVE_NUM];
 FIL g_file[TFAT_SDMEM_DRIVE_NUM];
 app_status_t g_app_status = NO_INITIALIZED;
 uint8_t g_oneshot_timer_flg = 0;
-const uint8_t data_to_write[8] =
+const uint8_t data_to_write[PERFORMANCE_MESUREMENT_DATA_SIZE] =
 {
     0x52, 0x65, 0x6E, 0x65, 0x73, 0x61, 0x73, 0x0a,
 }; /* 8 bytes data: Renesas\n */
+uint8_t data_to_read[PERFORMANCE_MESUREMENT_DATA_SIZE];
 
 void main(void);
 static void initialize_sdc_demo (void);
@@ -130,10 +133,22 @@ void set_oneshot_timer_flg (void);
 static void error_trap_r_sdc_sd (uint32_t sdc_sd_card_no);
 void blink_LED(void);
 
+void cmt_1us_callback(void *arg);
+void _1us_timer_reset(void);
+void _1us_timer_stop(void);
+void _1us_timer_start(void);
+uint32_t _1us_timer_get(void);
+
+uint32_t _1us_timer;
+volatile uint32_t _1us_timer_flag;
+
 void main (void)
 {
+	uint32_t cmt_channel;
+
     /* Initialize for this demo program */
     initialize_sdc_demo();
+    R_CMT_CreatePeriodic(1000000, cmt_1us_callback, &cmt_channel);
 
     /* Process tasks by a current status */
     while (1)
@@ -379,6 +394,8 @@ void tfat_sample (void)
     }
     /* Complete file open */
 
+	_1us_timer_reset();
+	_1us_timer_start();
     /* Copy the contents to the newly created file */
     rst = f_write( &g_file[drv_no], (void *) data_to_write, sizeof(data_to_write), &file_rw_cnt);
     if (rst != FR_OK || file_rw_cnt < sizeof(data_to_write))
@@ -386,6 +403,35 @@ void tfat_sample (void)
         printf("TFAT Error: File writing operation.\n");
     }
     /* file write complete */
+	_1us_timer_stop();
+	printf("file write %d bytes takes %d us, throughput = %f Mbps\n", sizeof(data_to_write), _1us_timer_get(), (float)((sizeof(data_to_write) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
+
+    /* Close the file */
+    rst = f_close( &g_file[drv_no]);
+    if (FR_OK != rst)
+    {
+        printf("TFAT Error: File close.\n");
+    }
+
+    /* Create the file to be written */
+    rst = f_open( &g_file[drv_no], path_txt, FA_READ);
+    if (FR_OK != rst)
+    {
+        printf("TFAT Error: File creation and open.\n");
+    }
+    /* Complete file open */
+
+	_1us_timer_reset();
+	_1us_timer_start();
+    /* Read the contents from the file */
+    rst = f_read( &g_file[drv_no], (void *) data_to_read, sizeof(data_to_read), &file_rw_cnt);
+    if (rst != FR_OK || file_rw_cnt < sizeof(data_to_read))
+    {
+        printf("TFAT Error: File reading operation.\n");
+    }
+    /* file write complete */
+	_1us_timer_stop();
+	printf("file read %d bytes takes %d us, throughput = %f Mbps\n", sizeof(data_to_write), _1us_timer_get(), (float)((sizeof(data_to_write) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
 
     /* Close the file */
     rst = f_close( &g_file[drv_no]);
@@ -508,6 +554,34 @@ void blink_LED(void)
     {
         PORT4.PODR.BIT.B0 = 1;
     }
+}
+
+void cmt_1us_callback(void *arg)
+{
+	if(_1us_timer_flag)
+	{
+		_1us_timer++;
+	}
+}
+
+void _1us_timer_reset(void)
+{
+	_1us_timer = 0;
+}
+
+void _1us_timer_stop(void)
+{
+	_1us_timer_flag = 0;
+}
+
+void _1us_timer_start(void)
+{
+	_1us_timer_flag = 1;
+}
+
+uint32_t _1us_timer_get(void)
+{
+	return _1us_timer;
 }
 ```
 ## main()関数
