@@ -603,11 +603,6 @@ End TFAT sample.
 !!! Detach SD card !!!.
 ```
 
-* ユーザ鍵は先述の通り[0123456789abcdef0123456789abcdef]である
-* WindowsアプリのAesCrypterを使用して、cipher[79abc5c23868ad84d388ce61110a6274]をユーザ鍵[0123456789abcdef0123456789abcdef]を用いてplain[00000000000000000000000000000000]に復号する
-    * [AesCrypter](https://www.vector.co.jp/soft/winnt/util/se424956.html)
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
-
 ## main()関数
 * 以下の処理を実行する
   * デモプログラムの初期化```initialize_sdc_demo()```
