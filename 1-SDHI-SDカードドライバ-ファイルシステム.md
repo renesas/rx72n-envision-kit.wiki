@@ -603,6 +603,8 @@ End TFAT sample.
 !!! Detach SD card !!!.
 ```
 
+* マイコン内蔵のCRC演算器を使えばもっと速くなるのでは？　★要検討
+
 ## main()関数
 * 以下の処理を実行する
   * デモプログラムの初期化```initialize_sdc_demo()```
