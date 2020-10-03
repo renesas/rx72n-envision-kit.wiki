@@ -22,6 +22,7 @@
 1. [[Generate new project]]
 1. [[1+SCI_]]
 1. [[1+Ether+TCP/IP_]]
+1. [[1+Ether+TCP/IP+Web Server_]]
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
 1. [[1+Trusted Secure IP Driver]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
