@@ -41,6 +41,9 @@
       * ちなみに、GがRやBに比べて1bit分大きい理由は、緑色が人間の目に最も反応しやすいため
   * RGB565の場合、LCDにデータを出力する端子（LCD信号出力端子）はLCD_DATA15～LCD_DATA0の16bitバス
     > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1.5章 (3)を参照
+    * ただし、回路図とRX72N ハードウェアマニュアルの51.1.5章 (3)を見比べると、<br>
+      * これはGLCDCのB/R入れ替え機能を使用し、色を
+      * 仮にB/R入れ替え機能を使用しない場合、本来意図する
   * その他、パネルクロック出力端子（LCD_CLK）や同期信号出力端子（LCD_TCON3～LCD_TCON0）を使用
     > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1章 表51.2を参照
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" width="480px" target="_blank"></a>
@@ -186,45 +189,58 @@
 ### AppWizardの起動
 * `LCD メイン RX (QE)` -> `GUIの作成` -> `GUI描画ツール起動`を押し、AppWizardを起動する
 * AppWizardの起動後、e2 studioのプロジェクトツリーから`./aw/Resource`と`./aw/Source`が作成されることを確認する
-### GUIオブジェクトの画面設計
+### 画面設計
 * AppWizardの画面設計の基本的な流れは以下のとおり
-  1. `Add objects`ペインから配置したいオブジェクトを選択する
-  2. `Hierarchc tree`ペインに選択したオブジェクトが追加されたことを確認する
-  3. `Hierarchc tree`ペインでオブジェクトの階層を変更する
-  4. `Hierarchc tree`ペインでオブジェクトの位置や大きさを変更する
-  5. `Properties`ペインでオブジェクトのプロパティを変更する
-  6. `Interactions`ペインでオブジェクトのイベントを登録する
-  7. 1.~6. を繰り返す
-  8. `File` -> `Export & Save`を実行
-     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  1. `Resource`(`Text`, `Fonts`, `Images`, `Variables`)を登録する
+  2. GUIオブジェクトを配置/設定する
+     1. `Add objects`ペインから配置したいオブジェクトを選択する
+     2. `Hierarchc tree`ペインに選択したオブジェクトが追加されたことを確認する
+     3. `Hierarchc tree`ペインでオブジェクトの階層を変更する
+     4. `Hierarchc tree`ペインでオブジェクトの位置や大きさを変更する
+     5. `Properties`ペインでオブジェクトのプロパティを変更する
+  3. `Interactions`ペインでオブジェクトのイベント及びイベントハンドラ（Slot）を登録する
+  4.  `File` -> `Export & Save`を実行し、ソースコードを出力する
+     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/_design_flow.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/_design_flow.png" width="480px" target="_blank"></a>
 * `Hierarchc tree`のトップにはオブジェクト`Screen`を必ず配置すること
-#### `Screen` オブジェクト
+
+#### `Resource` 登録
+##### <a name="text_definition"></a>`Text` リソース
+* [Text リソースの登録方法](#text_resource)に従って`ID_TEXT_LED_SWITCH_TXT`と`ID_TEXT_OFF_TXT`を作成する
+  * `Id`："ID_TEXT_LED_SWITCH_TXT"、`English`："LED Switch"
+  * `Id`："ID_TEXT_OFF_TXT"、`English`："OFF"
+
+#### GUIオブジェクト配置/設定
+##### `Screen` オブジェクト
 * まず最初にオブジェクト`Screen`を配置する
   * `Add objects` -> `Screen`を選択する
   * `Hierarchc tree`のトップにオブジェクト`Screen`が追加されたことを確認する
   * `Editor`にオブジェクト`Screen`が追加されたことを確認する
-  * `Properties`は特に変更する必要はない
+  * `Properties`を変更する
+    * `Id`："ID_SCREEN_00"
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
-#### `Box` オブジェクト
+
+##### `Box` オブジェクト
 * 背景用にオブジェクト`Box`を画面一杯に配置する
   * `Add objects` -> `Box`を選択する
-  * `Hierarchc tree`でオブジェクト`Screen`の下にオブジェクト`Box`が追加されたことを確認する
+  * `Hierarchc tree`で`ID_SCREEN_00`の下にオブジェクト`Box`が追加されたことを確認する
   * `Editor`にオブジェクト`Box`が追加されたことを確認する
     * サイズは変更しない（フルサイズとする）
-  * `Properties` -> `Set color`で長方形のエリアを押し、色選択画面を表示する
-  * 背景にしたい色を選択する（RGBA = (75, 75, 75, 255)）-> `OK`
+  * `Properties`を変更する
+    * `Id`："ID_BOX_00"
+    * `Set color`で長方形のエリアを押し、色選択画面を表示する -> <br>背景にしたい色を選択する（RGBA = (75, 75, 75, 255)）-> `OK`
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
-#### `Switch` オブジェクト
+
+##### `Switch` オブジェクト
 * LEDのスイッチ用にオブジェクト`Switch`を配置する
   * `Add objects` -> `Switch`を選択する
-  * `Hierarchc tree`でオブジェクト`Box`の下にオブジェクト`Switch`が追加されたことを確認する
+  * `Hierarchc tree`で`ID_BOX_00`の下にオブジェクト`Switch`が追加されたことを確認する
   * `Editor`にオブジェクト`Switch`が追加されたことを確認する
   * `Editor`上のオブジェクト`Switch`の大きさを変更する
     * `Properties` -> `Size`：`150`, `50`
   * `Editor`上のオブジェクト`Switch`をドラッグアンドドロップし、画面の真ん中に移動させる
     * `Properties` -> `Position`：`165`, `111`
   * `Properties`を変更する
-    * `Id`：`ID_SWITCH_0`
+    * `Id`："ID_SWITCH_00"
     * `Set Bitmaps` -> `BG-Left`： `Left_80x30.png` -> `Select`
     * `Set Bitmaps` -> `BG-Right`： `Right_80x30.png` -> `Select`
     * `Set Bitmaps` -> `BG-Disabled`： `Disabled_80x30.png` -> `Select`
@@ -233,116 +249,216 @@
     * `Set Bitmaps` -> `Thumb-Disabled`： `Disabled_80x30.png` -> `Select`
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
-#### `Text` オブジェクト
-* スイッチの用途を示す文字列用のオブジェクト`Text`を配置する
+##### `Text` オブジェクト
+* スイッチの用途を示す文字用のオブジェクト`Text`を配置する
   * `Add objects` -> `Text`を選択する
-  * `Hierarchc tree`でオブジェクト`Switch`の下にオブジェクト`Text`が追加されたことを確認する
+  * `Hierarchc tree`で`ID_SWITCH_00`の下にオブジェクト`Text`が追加されたことを確認する
   * `Editor`にオブジェクト`Text`が追加されたことを確認する
   * `Editor`上のオブジェクト`Text`の大きさを変更する
     * `Properties` -> `Size`：`150`, `32`
   * `Editor`上のオブジェクト`Text`をドラッグアンドドロップし、<br>オブジェクト`ID_SWITCH_00`の真上に移動させる
     * `Properties` -> `Position`：`165`, `79`
   * `Properties`を変更する
-    * `Id`：`ID_TEXT_LED_WITCH`
-    * `Set text color`： RGBA = (255, 255, 255, 255) -> `OK`
-    * `Set text` ：`ID_TEXT_LED_SWITCH_TXT` -> `Select`
-      * [Text定義](#text_definition)で新しく`ID_TEXT_LED_SWITCH_TXT`を作成する
-        * `Id`："ID_TEXT_LED_SWITCH_TXT"、`English`："LED Switch"
+    * `Id`："ID_TEXT_LED_SWITCH"
     * `Set text alignment`：Center
     * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+* スイッチ状態に合わせてLED状態を示す文字用のオブジェクト`Text`を配置する
+  * `Add objects` -> `Text`を選択する
+  * `Hierarchc tree`で`ID_TEXT_LED_SWITCH`の下にオブジェクト`Text`が追加されたことを確認する
+  * `Editor`にオブジェクト`Text`が追加されたことを確認する
+  * `Editor`上のオブジェクト`Text`の大きさを変更する
+    * `Properties` -> `Size`：`150`, `32`
+  * `Editor`上のオブジェクト`Text`をドラッグアンドドロップし、<br>オブジェクト`ID_SWITCH_00`の真下に移動させる
+    * `Properties` -> `Position`：`165`, `79`
+  * `Properties`を変更する
+    * `Id`："ID_TEXT_LED_STATE"
+    * `Set text alignment`：Center
+    * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+* LEDの初期状態を示す文字用のオブジェクト`Text`を配置する
+  * `Hierarchc tree`の`ID_TEXT_LED_STATE`を右クリックし、`Copy`を選択する
+  * `Hierarchc tree`で右クリックし、`Paste`を選択する
+  * `Hierarchc tree`で`ID_TEXT_LED_STATE`の下にオブジェクト`ID_TEXT_LED_COPY`が追加されたことを確認する
+  * `Properties`を変更する
+    * `Id`："ID_TEXT_LED_STATE_INIT"
+    * `Set text`：`ID_TEXT_OFF_TXT` -> `Select`
+    * `Set text color`：RGBA = (80, 80, 80, 255) -> `OK`
+    * `Set background color`：RGBA = (255, 255, 255, 255) -> `OK`
+    * 他のプロパティは`ID_TEXT_LED_STATE`と同じ
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
 #### イベント登録
-* スイッチ状態に合わせてLED状態を表示させるためのイベントを登録する
-  * 最初にLED状態を表示させるための`Text` オブジェクトを配置する
-    * `Properties` -> `Id`："ID_TEXT_LED_STATE"
-    * `Properties` -> `Position`：`165`, `166`
-    * `Properties` -> `Size`：`150`, `32`
-    * `Set text alignment`：Center
-    * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
-* スイッチの状態変化イベントを登録する
+* スイッチ状態に合わせてLED状態の文字を表示させるためのイベントを登録する
   * `Interactions` -> `+`を押す
     * `Emitter`(イベント発生元)：`ID_SWITCH_00`
     * `Signal`(イベント種類)：`VALUE_CHANGED`(値の変化のイベント)
-    * `Job`(イベント発生によって連動するタスク)：`SETTEXT`(テキストの設定を実行)
+    * `Job`(イベント発生によって連動するタスク)：`SETVIS`(オブジェクトの表示/非表示を設定)
     * `Receiver`(連動するタスクの宛先)：`ID_TEXT_LED_STATE`
   * ポップアップされる`Set interaction parameters`ウィンドウ -> `Use custom defined value`を押す
-  * 
-
-(工事中)
-
-#### <a name="text_definition"></a>Text定義
-* 初回のみ言語を追加する
-  * `New language` -> "English"を入力 -> `OK`
-* Text定義を追加する
-  * `Add text`を押すと、新規にText定義が追加される
-  * 新規に追加されたText定義を押す -> `Id`を任意の識別文字に変更する -> <br>`English`項（`New language`で作成した項目）で定義したい文字列を入力する
-* `Applay`でText定義を更新する
+    * `Set visibility`：`On`
+    * `Slot`：`ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE__APPW_JOB_SETVIS`
+    * `Edit code`：AppWizard設定と出力されるソースコードは連動できるため、AppWizardの[ソースコード出力](#code_generation_appwizard)後に[編集](#code)する
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+* 初期値のスイッチ状態の文字を非表示させるためのイベントを登録する
+  * `Interactions` -> `+`を押す
+    * `Emitter`(イベント発生元)：`ID_SWITCH_00`
+    * `Signal`(イベント種類)：`VALUE_CHANGED`(値の変化のイベント)
+    * `Job`(イベント発生によって連動するタスク)：`SETVIS`(オブジェクトの表示/非表示を設定)
+    * `Receiver`(連動するタスクの宛先)：`ID_TEXT_LED_STATE_INIT`
+  * ポップアップされる`Set interaction parameters`ウィンドウ -> `Use custom defined value`を押す
+    * `Set visibility`：`Off`
+    * `Slot`：`ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE_INIT__APPW_JOB_SETVIS`
+    * `Edit code`：編集しない
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
 #### GUIオブジェクトのプレビュー
 * `Editor`ペインの再生マークを押し、配置したオブジェクトのプレビューができる
+  * 本稿では以下の状況をプレビューできればよい
+    * 初期状態で、画面真ん中にスイッチのトグルが左側にある
+    * 初期状態で、スイッチの真上に白色で"LED Switch"の表示がある
+    * 初期状態で、スイッチの真上に白色で"LED Switch"の文字表示がある
+    * 初期状態で、スイッチの真下に白色の四角があり、その中に灰色で"OFF"の文字表示がある
+    * スイッチをクリックすると、スイッチのトグルが右側に移動し、<br>スイッチ真下の四角と文字表示が消える
+      * トグル移動後、スイッチ真下の四角と文字表示（`ID_TEXT_LED_STATE_INIT`）が消えるのは意図どおりの動作
+      * トグル移動後、`ID_TEXT_LED_STATE`はスイッチ真下に表示されているはずだが、文字表示はユーザソースコードで変化させるため、見た目上は何もない
+    * スイッチをさらにクリックすると、スイッチのトグルが左側に移動する
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
-#### GUIオブジェクトのソースコード出力
+#### <a name="code_generation_appwizard"></a>GUIオブジェクトのソースコード出力
 * `File` -> `Export & Save`を実行する
-* `./aw/Source`にソースが出力されたことを確認する
-
+* `./aw/Source`配下にソースコード（特に注目すべきは以下）が出力されたことを確認する
+  * Resource.h：AppWizardの`Resource`(Text, Fonts, Images, Variables)に関わる
+  * ID_SCREEN_00.h：オブジェクト`ID_SCREEN_00`とその中に配置されたオブジェクトに関わる
+  * ID_SCREEN_00_Slots.c：オブジェクト`ID_SCREEN_00`とその中に配置されたオブジェクトのSlotに関わる
+  * APPW_MainTask.c：AppWizardで作成したGUIオブジェクトの初期化/実行に関わる
 
 # <a name="code"></a>ユーザアプリケーション部のコーディング
 (工事中)
 ## ソースコード全体
-* ```rx72n_envision_kit.c```のソースコード全体を以下に記載する（説明は後述）
+* `rx72n_envision_kit.c`のソースコード全体を以下に記載する（説明は後述）
 ```rx72n_envision_kit.c
-#include "platform.h"
-#include "r_smc_entry.h"
-#include "Pin.h"
 #include "GUI.h"
-#include "r_emwin_rx_config.h"
-#include "Generated/Resource.h"
 
 void main(void);
-void touch_detection(void);
 
 void main (void)
 {
-    APPW_X_Setup();
-    APPW_Init(APPW_PROJECT_PATH);
-    APPW_CreateRoot(APPW_INITIAL_SCREEN, WM_HBKWIN);
-    while (1)
-    {
-        while (GUI_Exec1())
-        {
-            APPW_Exec();
-        }
-        APPW_Exec();
-        GUI_Delay(5);
-    }
+    /* The follow function is generated by the AppWizard. */
+    MainTask();
+}
+```
+* `ID_SCREEN_00_Slots.c`のソースコード全体を以下に記載する（説明は後述）
+```ID_SCREEN_00_Slots.c
+#include "Application.h"
+#include "../Generated/Resource.h"
+#include "../Generated/ID_SCREEN_00.h"
+
+/*********************************************************************
+*
+*       Public code
+*
+**********************************************************************
+*/
+/*********************************************************************
+*
+*       cbID_SCREEN_00
+*/
+void cbID_SCREEN_00(WM_MESSAGE * pMsg) {
+  GUI_USE_PARA(pMsg);
 }
 
-void touch_detection(void)
-{
-    int32_t touch_result = 0;
-    GUI_PID_STATE p_state;
-    static uint8_t touch_value = 0;
+/*********************************************************************
+*
+*       ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE__APPW_JOB_SETVIS
+*/
+void ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE__APPW_JOB_SETVIS(APPW_ACTION_ITEM * pAction, WM_HWIN hScreen, WM_MESSAGE * pMsg, int * pResult) {
+    GUI_USE_PARA(pAction);
+    GUI_USE_PARA(hScreen);
+    GUI_USE_PARA(pMsg);
+    GUI_USE_PARA(pResult);
 
-    touch_result = GUI_TOUCH_GetState(&p_state);
-    if(1 == touch_result)
+    int result = 0;
+    /* Returns the state of a SWITCH widget. */
+    result = SWITCH_GetState(pMsg->hWinSrc);
+    if(SWITCH_STATE_RIGHT == result)
     {
-        touch_value ^= 0x01;
+        process_switch_on(pMsg->hWin);
     }
-
-    if(0 == touch_value)
+    else if(SWITCH_STATE_LEFT == result)
     {
-        GUI_Clear();
-        GUI_DispString("OFF");
-        GUI_Delay(100);
+        process_switch_off(pMsg->hWin);
     }
     else
     {
-        GUI_Clear();
-        GUI_SetColor(GUI_ORANGE);
-        GUI_DispString("ON");
-        GUI_Delay(100);
+        process_switch_error(pMsg->hWin);
     }
+}
+
+/*********************************************************************
+*
+*       ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE_INIT__APPW_JOB_SETVIS
+*/
+void ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE_INIT__APPW_JOB_SETVIS(APPW_ACTION_ITEM * pAction, WM_HWIN hScreen, WM_MESSAGE * pMsg, int * pResult) {
+  GUI_USE_PARA(pAction);
+  GUI_USE_PARA(hScreen);
+  GUI_USE_PARA(pMsg);
+  GUI_USE_PARA(pResult);
+}
+```
+
+* `Application.h`のソースコード全体を以下に記載する（説明は後述）
+```Application.h
+#ifndef APPLICATION_H
+#define APPLICATION_H
+/* Custom code by Renesas */
+#include "platform.h"
+#include "AppWizard.h"
+
+void process_switch_on(WM_HWIN hDisplayedText);
+void process_switch_off(WM_HWIN hDisplayedText);
+void process_switch_error(WM_HWIN hDisplayedText);
+void led_on(void);
+void led_off(void);
+#endif  // RESOURCE_H
+```
+
+* `Application.c`のソースコード全体を以下に記載する（説明は後述）
+```Application.c
+#include "Application.h"
+
+void process_switch_on(WM_HWIN hDisplayedText)
+{
+    TEXT_SetText(hDisplayedText, "ON");
+    TEXT_SetBkColor(hDisplayedText, GUI_WHITE);
+    TEXT_SetTextColor(hDisplayedText, GUI_BLUE);
+    led_on();
+}
+
+void process_switch_off(WM_HWIN hDisplayedText)
+{
+    TEXT_SetText(hDisplayedText, "OFF");
+    TEXT_SetBkColor(hDisplayedText, GUI_WHITE);
+    TEXT_SetTextColor(hDisplayedText, GUI_GRAY);
+    led_off();
+}
+
+void process_switch_error(WM_HWIN hDisplayedText)
+{
+    TEXT_SetText(hDisplayedText, "ERROR");
+    TEXT_SetBkColor(hDisplayedText, GUI_WHITE);
+    TEXT_SetTextColor(hDisplayedText, GUI_RED);
+    led_off();
+}
+
+void led_on(void)
+{
+    PORT4.PODR.BIT.B0 = 0;
+}
+
+void led_off(void)
+{
+    PORT4.PODR.BIT.B0 = 1;
 }
 ```
 ## main()関数
@@ -353,3 +469,54 @@ void touch_detection(void)
 
 
 # <a name="additional"></a>追加情報
+
+## AppWizardについて
+* AppWizardを使用するにあたっての勘所を以下に記載する
+### AppWizard概要
+* AppWizardとは、emWinに搭載されているGUIオブジェクトのユーザ実装を支援するWindowsアプリケーション
+* GUIオブジェクトの設置や設定、イベントの登録、動作のシミュレーション、さらにソースコード生成を画面を見ながら実施できる
+### GUIオブジェクトについて
+* AppWizard V1.06a_6.14aにて利用できるemWinのGUIオブジェクトは以下のとおり（括弧内は非公式な日本語説明）
+  * Screen（全オブジェクトの親となるスクリーン）
+  * Box（矩形）
+  * Button（ボタン）
+  * Image（画像）
+  * Text（テキスト表示）
+  * Slider（スライダーバー）
+  * Rotary（丸型のコントロールノブ）
+  * Switch（二値をもつトグルスイッチ）
+  * Edit（テキスト入力欄）
+  * Window（ウィンドウ画面）
+  * QRCode（QRコード）
+  * Gauge（半弧型の進捗ゲージ）
+  * Keyboard（キーボード）
+### AppWizard Tips
+#### GUIオブジェクト同士の相対配置
+* GUIオブジェクト同士は位置関係を記憶可能（Excelの図形グループ化機能に似ている）
+* 方法は以下のとおり
+  1. 関連付けたいGUIオブジェクトの一方を選択する
+  2. GUIオブジェクトの四辺に現れる9つの□（サイズ調整用の印）のうち、いずれかを右クリックしたままドラッグし、赤線または緑線を表示させる
+  3. 関連付けたいもう一方のGUIオブジェクト付近までドラッグし、緑線になったら右クリックを離す
+  4. 関連付けを解除する場合は、配置オプション<a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/_allign_option.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/_allign_option.png" width="35px" target="_blank"></a>のいずれかを選択する
+
+#### GUI_USE_PARAマクロ
+* Slotルーチン関数のパラメータ未使用を原因とするコンパイラの警告を防ぐ目的で使用される
+  * Slotルーチン内でSlotルーチン関数の全パラメータが常に使用されるとは限らないが、<br>このマクロを用いることで擬似的にパラメータを使用する
+
+#### GUIオブジェクトのサイズ最適化
+* GUIオブジェクトを右クリックし`Set size to content`を選択することで、オブジェクトの内容に応じてサイズを自動調整する
+
+#### <a name="text_resource"></a>`Text` リソースの登録方法
+* 初回のみ`language`（言語）を追加する
+  * `New language` -> "English"を入力 -> `OK`
+* Text定義を追加する
+  * `Add text`を押すと、新規にText定義が追加される
+  * 新規に追加されたText定義を押す -> `Id`を任意の識別文字に変更する -> <br>`English`項（`New language`で作成した項目）で定義したい文字列を入力する
+* `Applay`でText定義を更新する
+
+#### イベントハンドラ(Slot)と出力されたSlot関数の編集
+* Slotと実際に出力されたソースファイル中のSlot関数は編集内容がリンクしている
+* しかし、以下のケースでリンクが切れ、**編集内容が反映されない**ことがあるので注意が必要
+  * Slotまたはソースファイル中のSlot関数のどちらか一方を削除する
+  * AppWizardの`Interactions`ペインで`Receiver`などを変更する
+  * その他のケースもありそう
