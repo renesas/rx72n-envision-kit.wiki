@@ -335,7 +335,6 @@
   * APPW_MainTask.c：AppWizardで作成したGUIオブジェクトの初期化/実行に関わる
 
 # <a name="code"></a>ユーザアプリケーション部のコーディング
-(工事中)
 ## ソースコード全体
 * `rx72n_envision_kit.c`のソースコード全体を以下に記載する（説明は後述）
 ```rx72n_envision_kit.c
