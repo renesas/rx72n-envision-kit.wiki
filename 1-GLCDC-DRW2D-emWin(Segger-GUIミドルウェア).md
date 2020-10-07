@@ -463,7 +463,38 @@ void led_off(void)
 }
 ```
 ## main()関数
-* 以下の処理を実行する
+* `MainTask()`関数を実行する
+  * `MainTask()`関数はemWinとAppWizardの初期化やメイン処理を実行する
+  * `MainTask()`関数はAppWizardの[ソースコード出力](#code_generation_appwizard)によって自動生成される
+
+## ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE__APPW_JOB_SETVIS()関数
+* スイッチ`ID_SWITCH_00`のトグル切り替えをトリガとしてテキスト`ID_TEXT_LED_STATE`へ作用する時のイベントハンドラ
+* 切り替えた時のトグル状態に応じて処理を振り分けている
+  * トグルが右側に切り替わったときはスイッチオンとして処理をする
+  * トグルが左側に切り替わったときはスイッチオフとして処理をする
+  * 上記以外のトグル状態のときはエラーとして処理をする
+
+## process_switch_on()関数
+* テキスト`ID_TEXT_LED_STATE`の文字表示を"ON"に変更する（`TEXT_SetText()`）
+* テキスト`ID_TEXT_LED_STATE`の背景色を白色に変更する（`TEXT_SetBkColor()`）
+* テキスト`ID_TEXT_LED_STATE`の文字色を青色に変更する（`TEXT_SetTextColor()`）
+* LEDを点灯する（`led_on()`）
+
+## process_switch_off()関数
+* テキスト`ID_TEXT_LED_STATE`の文字表示を"OFF"に変更する（`TEXT_SetText()`）
+* テキスト`ID_TEXT_LED_STATE`の背景色を白色に変更する（`TEXT_SetBkColor()`）
+* テキスト`ID_TEXT_LED_STATE`の文字色を灰色に変更する（`TEXT_SetTextColor()`）
+* LEDを消灯する（`led_off()`）
+
+## process_switch_error()関数
+* テキスト`ID_TEXT_LED_STATE`の文字表示を"ERROR"に変更する（`TEXT_SetText()`）
+* テキスト`ID_TEXT_LED_STATE`の背景色を白色に変更する（`TEXT_SetBkColor()`）
+* テキスト`ID_TEXT_LED_STATE`の文字色を赤色に変更する（`TEXT_SetTextColor()`）
+* LEDを消灯する（`led_off()`）
+
+## led_on()、led_off()関数
+* それぞれLEDを点灯/消灯する
+* LEDを制御するポートはP40（[LED回路図](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29)）
 
 ***
 
