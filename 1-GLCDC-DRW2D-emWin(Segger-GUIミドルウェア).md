@@ -200,7 +200,7 @@
      5. `Properties`ペインでオブジェクトのプロパティを変更する
   3. `Interactions`ペインでオブジェクトのイベント及びイベントハンドラ（Slot）を登録する
   4.  `File` -> `Export & Save`を実行し、ソースコードを出力する
-     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/_design_flow.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/_design_flow.png" width="480px" target="_blank"></a>
+     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/097_appwizard_flow.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/097_appwizard_flow.png" width="480px" target="_blank"></a>
 * `Hierarchc tree`のトップにはオブジェクト`Screen`を必ず配置すること
 
 #### `Resource` 登録
@@ -217,7 +217,7 @@
   * `Editor`にオブジェクト`Screen`が追加されたことを確認する
   * `Properties`を変更する
     * `Id`："ID_SCREEN_00"
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/098_appwizard_screen.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/098_appwizard_screen.png" width="480px" target="_blank"></a>
 
 ##### `Box` オブジェクト
 * 背景用にオブジェクト`Box`を画面一杯に配置する
@@ -228,7 +228,7 @@
   * `Properties`を変更する
     * `Id`："ID_BOX_00"
     * `Set color`で長方形のエリアを押し、色選択画面を表示する -> <br>背景にしたい色を選択する（RGBA = (75, 75, 75, 255)）-> `OK`
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/099_appwizard_box.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/099_appwizard_box.png" width="480px" target="_blank"></a>
 
 ##### `Switch` オブジェクト
 * LEDのスイッチ用にオブジェクト`Switch`を配置する
@@ -247,7 +247,7 @@
     * `Set Bitmaps` -> `Thumb-Left`： `ThumbLeft_80x30.png` -> `Select`
     * `Set Bitmaps` -> `Thumb-Right`： `ThumbRight_80x30.png` -> `Select`
     * `Set Bitmaps` -> `Thumb-Disabled`： `Disabled_80x30.png` -> `Select`
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/100_appwizard_switch.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/100_appwizard_switch.png" width="480px" target="_blank"></a>
 
 ##### `Text` オブジェクト
 * スイッチの用途を示す文字用のオブジェクト`Text`を配置する
@@ -260,9 +260,10 @@
     * `Properties` -> `Position`：`165`, `79`
   * `Properties`を変更する
     * `Id`："ID_TEXT_LED_SWITCH"
+    * `Set text color`：RGBA = (255, 255, 255, 255) -> `OK`
     * `Set text alignment`：Center
     * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/101_appwizard_text1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/101_appwizard_text1.png" width="480px" target="_blank"></a>
 * スイッチ状態に合わせてLED状態を示す文字用のオブジェクト`Text`を配置する
   * `Add objects` -> `Text`を選択する
   * `Hierarchc tree`で`ID_TEXT_LED_SWITCH`の下にオブジェクト`Text`が追加されたことを確認する
@@ -275,7 +276,7 @@
     * `Id`："ID_TEXT_LED_STATE"
     * `Set text alignment`：Center
     * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/102_appwizard_text2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/102_appwizard_text2.png" width="480px" target="_blank"></a>
 * LEDの初期状態を示す文字用のオブジェクト`Text`を配置する
   * `Hierarchc tree`の`ID_TEXT_LED_STATE`を右クリックし、`Copy`を選択する
   * `Hierarchc tree`で右クリックし、`Paste`を選択する
@@ -286,7 +287,7 @@
     * `Set text color`：RGBA = (80, 80, 80, 255) -> `OK`
     * `Set background color`：RGBA = (255, 255, 255, 255) -> `OK`
     * 他のプロパティは`ID_TEXT_LED_STATE`と同じ
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/103_appwizard_text3.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/103_appwizard_text3.png" width="480px" target="_blank"></a>
 
 #### イベント登録
 * スイッチ状態に合わせてLED状態の文字を表示させるためのイベントを登録する
@@ -299,7 +300,7 @@
     * `Set visibility`：`On`
     * `Slot`：`ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE__APPW_JOB_SETVIS`
     * `Edit code`：AppWizard設定と出力されるソースコードは連動できるため、AppWizardの[ソースコード出力](#code_generation_appwizard)後に[編集](#code)する
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/104_appwizard_interaction1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/104_appwizard_interaction1.png" width="480px" target="_blank"></a>
 * 初期値のスイッチ状態の文字を非表示させるためのイベントを登録する
   * `Interactions` -> `+`を押す
     * `Emitter`(イベント発生元)：`ID_SWITCH_00`
@@ -310,7 +311,7 @@
     * `Set visibility`：`Off`
     * `Slot`：`ID_SCREEN_00__ID_SWITCH_00__WM_NOTIFICATION_VALUE_CHANGED__ID_TEXT_LED_STATE_INIT__APPW_JOB_SETVIS`
     * `Edit code`：編集しない
-  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+  * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/105_appwizard_interaction2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/105_appwizard_interaction2.png" width="480px" target="_blank"></a>
 
 #### GUIオブジェクトのプレビュー
 * `Editor`ペインの再生マークを押し、配置したオブジェクトのプレビューができる
@@ -323,7 +324,7 @@
       * トグル移動後、スイッチ真下の四角と文字表示（`ID_TEXT_LED_STATE_INIT`）が消えるのは意図どおりの動作
       * トグル移動後、`ID_TEXT_LED_STATE`はスイッチ真下に表示されているはずだが、文字表示はユーザソースコードで変化させるため、見た目上は何もない
     * スイッチをさらにクリックすると、スイッチのトグルが左側に移動する
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/106_appwizard_preview.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/106_appwizard_preview.png" width="480px" target="_blank"></a>
 
 #### <a name="code_generation_appwizard"></a>GUIオブジェクトのソースコード出力
 * `File` -> `Export & Save`を実行する
@@ -497,7 +498,7 @@ void led_off(void)
   1. 関連付けたいGUIオブジェクトの一方を選択する
   2. GUIオブジェクトの四辺に現れる9つの□（サイズ調整用の印）のうち、いずれかを右クリックしたままドラッグし、赤線または緑線を表示させる
   3. 関連付けたいもう一方のGUIオブジェクト付近までドラッグし、緑線になったら右クリックを離す
-  4. 関連付けを解除する場合は、配置オプション<a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/_allign_option.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/_allign_option.png" width="35px" target="_blank"></a>のいずれかを選択する
+  4. 関連付けを解除する場合は、配置オプション<a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/107_allign_option.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/107_allign_option.png" width="35px" target="_blank"></a>のいずれかを選択する
 
 #### GUI_USE_PARAマクロ
 * Slotルーチン関数のパラメータ未使用を原因とするコンパイラの警告を防ぐ目的で使用される
