@@ -4,7 +4,7 @@
     * USBケーブル(USB Micro-B --- USB Type A) × 1 本
     * Windows PC × 1 台
         * Windows PC にインストールするツール
-            * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+            * [e2 studio 2020-10](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02以降
 
 # e2 studio を起動し、新規プロジェクトを作成する
@@ -19,10 +19,8 @@
                     * Target Board -> EnvisionRX72N
                         * EnvisionRX72Nが選択できる場合：ターゲット・デバイスが自動選択される
                         * EnvisionRX72Nが選択できない場合：ターゲット・デバイスが自動選択されない。
-                            * この場合、Customを選びプロジェクト作成後に[RX72N Envision Kit の ボードコンフィグレーションファイル(BDF)をインストール](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(FreeRTOS)#rx72n-envision-kit-%E3%81%AE-%E3%83%9C%E3%83%BC%E3%83%89%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%ABbdf%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)を実施
-
-                            * Device Settings -> ターゲット・デバイス -> ...ボタン -> RX700 -> RX72N -> RX72N - 144pin -> R5F572NNHxFB (ファームウェアアップデートも試そうと考えている場合は、R5F572NNHxFB_DUALを選択)
-                            * ★将来改善★ プロジェクト新規作成時もBDFインストールができるようにする
+                            * この場合、Download Additional Boards を選び、EnvisionRX72Nをダウンロード
+                            * プロジェクト新規作成時もBDFインストールができるようにする
                 * Configuration -> Hardware Debug 構成を生成 -> E2 Lite (RX) -> 次へ
                     * スマート・コンフィグレータを使用する にチェック -> 終了
 
