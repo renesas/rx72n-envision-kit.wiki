@@ -60,6 +60,7 @@
 1. [[1+Ether+TCP/IP+Webサーバ]]
 1. [[1+SDHI+SDカードドライバ+ファイルシステム]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUIミドルウェア)]]
+1. [[1+SSI+音声再生録音]]
 ### 新規プロジェクトベース(FreeRTOS(Kernel Only))
 1. [[新規プロジェクト作成方法(FreeRTOS)]]
 1. [[queueの活用 printデバッグのシリアライズ]]
