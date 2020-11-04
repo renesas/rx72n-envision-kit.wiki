@@ -12,6 +12,6 @@
 * プリミティブなメカニズムや性能は以下ページ参照
     * https://github.com/renesas/rx72n-envision-kit/wiki/1-Trusted-Secure-IP%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90#trusted-secure-ip%E3%83%89%E3%83%A9%E3%82%A4%E3%83%90-%E9%8D%B5%E7%AE%A1%E7%90%86%E3%81%AE%E6%A6%82%E5%BF%B5
 * また、100MHz級のMCUだと、TLS通信をソフトウェア処理させた場合は数Mbpsが限界だが、Trusted Secure IPを使えば40Mbpsまで加速できることを確認済み
-  * チューニングを更に実施し改善を目指す
+  * チューニングを実施し更なる改善を目指す
 
 # 以下工事中
