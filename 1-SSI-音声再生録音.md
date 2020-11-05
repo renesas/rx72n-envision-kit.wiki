@@ -85,6 +85,9 @@
 ## 動作確認
 
 
+### Audacityの活用
+* [Audacityの使用方法](https://github.com/renesas/rx72n-envision-kit/wiki/Audacity%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)を参照
+
 ***
 
 # 追加情報
