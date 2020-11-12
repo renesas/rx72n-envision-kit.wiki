@@ -42,7 +42,7 @@
   * EEPROMには音声出力のためのD2 Audio初期設定データが保存されている
   * RX72N Envision Kitの電源ON時に、EEPROMからD2 Audio初期設定データがD2 Audioに読み出され、その設定データがD2 Audioに書き込まれる
 * D2 AudioはI2Cを介してMCUと接続されて**いない**（つまり、D2 Audioを動的に操作できない）
-  * D2 Audioを動的に操作するためにはD2 Audio - MCU間のI2C通信が必要なため、<br>空いているPmodコネクタ端子（）とD2 Audio SCAMP Header（SCL (T5), SDA (T6)）を[ICクリップ](https://akizukidenshi.com/catalog/g/gC-12358/)などでバイパスしI2C通信を行う
+  * D2 Audioを動的に操作するためにはD2 Audio - MCU間のI2C通信が必要なため、<br>空いているPmodコネクタ端子（）とD2 Audio SCAMP Header（SCL (T5), SDA (T6)）を[ICクリップ](https://www.amazon.co.jp/テイシン電機-TLA101-テイシン-ICテストリード小/dp/B00HLBEMQE/ref=pd_sbs_21_7?_encoding=UTF8&pd_rd_i=B00HLBEMQE&pd_rd_r=65239b22-3d25-44ba-9f3e-d66d89d6dfab&pd_rd_w=XM1vq&pd_rd_wg=9pmjz&pf_rd_p=4acc31d7-eae8-4ee9-8e37-275fb9bc20c2&pf_rd_r=YV9P560NFN22QYA5MF3X&psc=1&refRID=YV9P560NFN22QYA5MF3X)などでバイパスしI2C通信を行う
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
 ## MEMSマイク
