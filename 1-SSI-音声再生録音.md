@@ -46,7 +46,7 @@
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/.png" width="480px" target="_blank"></a>
 
 ## MEMSマイク
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/108_72n_envision_kit_mems_mic.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/108_72n_envision_kit_mems_mic.png" width="480px" target="_blank"></a>
+ <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/108_72n_envision_kit_mems_mic.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/108_72n_envision_kit_mems_mic.png" width="480px" target="_blank"></a>
 * MEMSマイクはIISEを介してMCUと接続されている
   * 音声データがIISEを介してMEMSマイクからMCUに伝送される
 
