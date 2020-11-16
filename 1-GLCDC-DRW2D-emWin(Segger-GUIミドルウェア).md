@@ -271,7 +271,7 @@
   * `Editor`上のオブジェクト`Text`の大きさを変更する
     * `Properties` -> `Size`：`150`, `32`
   * `Editor`上のオブジェクト`Text`をドラッグアンドドロップし、<br>オブジェクト`ID_SWITCH_00`の真下に移動させる
-    * `Properties` -> `Position`：`165`, `79`
+    * `Properties` -> `Position`：`165`, `159`
   * `Properties`を変更する
     * `Id`："ID_TEXT_LED_STATE"
     * `Set text alignment`：Center
