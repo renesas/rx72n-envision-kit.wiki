@@ -20,11 +20,11 @@
     * A string of "Name of thing" for your RX72N Envision Kit has been obtained.
         * Example: rx72n_envision_kit
     *Have obtained files for certificate/public key/private key for "thing" for your RX72N Envision Kit to access AWS
-* Complete each prerequisit of [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) 
+* Complete each prerequisit of [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) 
     * Mainly introduces points to note about actual operation for each item as of June 14, 2020
 
 # Keyword
-* [Update by FreeRTOS  wireless](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) has the following keywords.
+* [Update by FreeRTOS  wireless](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) has the following keywords.
 * There are a name required to be input for keyword and a value specified for each account. 
 * It's helpful, if you paste keywords on text editor and list the name and value as you proceed the steps 
 * As the code for access policy especially explains these keywords as synonym, you need to rewrite it by yourself before aplying policy.
@@ -44,28 +44,28 @@ IAM user code signing operation access policy：rx72n-envision-kit-iam-code-sign
 # How to look up AWS account ID
 *A sequence which is indicated on the bottom left of the  [IAM console](https://console.aws.amazon.com/iam/home) screen is an account ID of AWS
 
-# Each prerequisite of [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/freertos-ota-dev.html) 
-* [Create an Amazon S3 bucket to store your update](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/dg-ota-bucket.html)
+# Each prerequisite of [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) 
+* [Create an Amazon S3 bucket to store your update](https://docs.aws.amazon.com/freertos/latest/userguide/dg-ota-bucket.html)
     * 5.Regarding "Select [Next (on to the next)]  and accept the access permission of default.", there is no specific setting item.
-* [Create an OTA Update service role](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-service-role.html)
+* [Create an OTA Update service role](https://docs.aws.amazon.com/freertos/latest/userguide/create-service-role.html)
     * 7.Before "Select [Next: Tags (Next steps: Tags)] ", "[Next: Access Control (Next steps: access restriction)] " seems to be necessary, but any setting is not necessary at this point.
-* [Create an OTA user policy](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html)
+* [Create an OTA user policy](https://docs.aws.amazon.com/freertos/latest/userguide/create-ota-user-policy.html)
     * IAM user needs to be registered beforehand
         *In  [IAM console](https://console.aws.amazon.com/iam/home) select "user" and press "add user" button
         * IAM user name is rx72n-envision-kit.
         * Select "Access by program" as access type.
         * You may select default for other items.
         * After this follow [Create an OTA user policy](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) 
-* [Create a code-signing certificate](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert.html)
+* [Create a code-signing certificate](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert.html)
     * As Renesas is now obtaining the certificate including OTA with RX65N, it does not appear on the  introductory articles and setting items on AWS as AWS official.
-    * Follow the items of [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert-other.html) to create a code-signing certificate and register on AWS Certificate Manager.
+    * Follow the items of [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert-other.html) to create a code-signing certificate and register on AWS Certificate Manager.
         * [Create a code-signing certificate](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
             * [link](https://github.com/renesas/rx72n-envision-kit/tree/master/sample_keys) provides samples which have been created for RX72N Envision Kit.
-        * [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-code-sign-cert-other.html) introduces a command line as a method to register a certificate on AWS Certificate Manager,but it can be imported from the AWS IoT Core screen, accordingly, no operation is neede at this point.
+        * [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert-other.html) introduces a command line as a method to register a certificate on AWS Certificate Manager,but it can be imported from the AWS IoT Core screen, accordingly, no operation is neede at this point.
             * For reference: [AWS Certificate Manager](https://ap-northeast-1.console.aws.amazon.com/acm/home?region=ap-northeast-1) 
-* [Grant access to code signing for AWS IoT](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/code-sign-policy.html)
+* [Grant access to code signing for AWS IoT](https://docs.aws.amazon.com/freertos/latest/userguide/code-sign-policy.html)
     * No special notes
-* [Download FreeRTOS with the OTA library](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/ota-download-freertos.html)
+* [Download FreeRTOS with the OTA library](https://docs.aws.amazon.com/freertos/latest/userguide/ota-download-freertos.html)
     * The below is about the case in which AWS certificate has been obtained, but RX72N Envision Kit has not obtained the AWS certificate yet, accordingly follow the below steps 
 
 # Firm update steps by OTA
