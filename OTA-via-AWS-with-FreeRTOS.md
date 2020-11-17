@@ -139,7 +139,7 @@ stored data into dataflash correctly.
 ## Input IoT end point
 * Enter "dataflash write aws mqttbrokerendpoint <mqtt_broker_endpoint> " and press  enter key
 * <mqtt_broker_endpoint> can be checked later below.
-    * [Check AWS IoT endpoint](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#aws-iot%E3%81%AE%E3%82%A8%E3%83%B3%E3%83%89%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B)
+    * [Check AWS IoT endpoint](https://github.com/renesas/amazon-freertos/wiki/Register-device-to-AWS-IoT#check-aws-iot-endpoints)
 * Check that "stored data into dataflash correctly" is displayed.
 ```
 $ dataflash write aws mqttbrokerendpoint a25xxxxxxxxxxxx-ats.iot.ap-northeast-1.amazonaws.com
@@ -148,7 +148,7 @@ stored data into dataflash correctly.
 ## Input the name of "thing"
 * Enter "dataflash write aws iotthingname <iot_thing_name>" and press enter key.
 * <iot_thing_name>  is the name of "thing" created below.
-    * [Register device "thing" on AWS IoT](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B#%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%83%A2%E3%83%8E%E3%82%92aws-iot%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)
+    * [Register device "thing" on AWS IoT](https://github.com/renesas/amazon-freertos/wiki/Register-device-to-AWS-IoT#register-your-device-thing-with-aws-iot)
 * Check that "stored data into dataflash correctly." is displayed.
 ```
 $ dataflash write aws iotthingname rx72n_envision_kit
