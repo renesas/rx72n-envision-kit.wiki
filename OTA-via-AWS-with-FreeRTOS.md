@@ -6,9 +6,9 @@
     * [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) × 1 
     * Windows PC × 1 unit
         * Tool which is installed in Windows PC 
-            * [e2 studio 2020-04](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+            * [e2 studio 2020-04](https://www.renesas.com/us/en/products/software-tools/tools/ide/e2studio.html)
                 * First boot sometimes takes time.
-            * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 or later
+            * [CC-RX](https://www.renesas.com/us/en/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.01 or later
             * Operation has been confirmed with [Tera Term](https://osdn.net/projects/ttssh2/) 4.105
                 *Turn off [High-speed file transfer with serial connection](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) 
                     * Tera Term -> Setting -> Read setting -> Open TERATERM.INI  with text editor -> Change setting -> Save -> Reboot Tera Term
