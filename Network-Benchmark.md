@@ -4,7 +4,7 @@
     * USB cable (USB Micro-B --- USB Type A) × 2 
     * Windows PC × 1 unit
         *Tools installed in Windows PC 
-            * [jperf-2.0.0](https://ja.osdn.net/projects/sfnet_iperf/downloads/jperf/jperf%202.0.0/jperf-2.0.0.zip/)
+            * [jperf-2.0.0](https://osdn.net/projects/sfnet_iperf/downloads/jperf/jperf%202.0.0/jperf-2.0.0.zip/)
     * LAN cable × 2 
     * router × 1 unit (which operates as DHCP server)
 
