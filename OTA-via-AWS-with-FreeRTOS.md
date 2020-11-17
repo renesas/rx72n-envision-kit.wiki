@@ -24,7 +24,7 @@
     * Mainly introduces points to note about actual operation for each item as of June 14, 2020
 
 # Keyword
-* [Update by FreeRTOS  wireless](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) has the following keywords.
+* [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) has the following keywords.
 * There are a name required to be input for keyword and a value specified for each account. 
 * It's helpful, if you paste keywords on text editor and list the name and value as you proceed the steps 
 * As the code for access policy especially explains these keywords as synonym, you need to rewrite it by yourself before aplying policy.
