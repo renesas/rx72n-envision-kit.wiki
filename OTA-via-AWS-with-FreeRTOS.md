@@ -55,7 +55,7 @@ IAM user code signing operation access policy：rx72n-envision-kit-iam-code-sign
         * IAM user name is rx72n-envision-kit.
         * Select "Access by program" as access type.
         * You may select default for other items.
-        * After this follow [Create an OTA user policy](https://docs.aws.amazon.com/ja_jp/freertos/latest/userguide/create-ota-user-policy.html) 
+        * After this follow [Create an OTA user policy](https://docs.aws.amazon.com/freertos/latest/userguide/create-ota-user-policy.html) 
 * [Create a code-signing certificate](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert.html)
     * As Renesas is now obtaining the certificate including OTA with RX65N, it does not appear on the  introductory articles and setting items on AWS as AWS official.
     * Follow the items of [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert-other.html) to create a code-signing certificate and register on AWS Certificate Manager.
