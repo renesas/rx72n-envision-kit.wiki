@@ -81,7 +81,7 @@ IAM user code signing operation access policy：rx72n-envision-kit-iam-code-sign
 * When checking operation, the progress(Amazon FreeRTOS log) of OTA is outputted from USB connector
     *  It is preferable to connect [USB-Serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)  and monitor with Tera Term.
         * Refer to the following for the connection method of CN6 and CN8 and Tere Term setting.
-            * [Boot benchmark demo](https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95)
+            * [Boot benchmark demo](https://github.com/renesas/rx72n-envision-kit/wiki/Confirm-factory-image-behavior#benchmark-demo)
 
 # Method to input parameters in step 3 and public key for application in step 6
 * Procede to step 19 of "step summary" of Renesas Amazon FreeRTOS wik OTA explanation page, [Method to check actual machine](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) （Source code rewriting in step 3 and step 6 is not necessary）
