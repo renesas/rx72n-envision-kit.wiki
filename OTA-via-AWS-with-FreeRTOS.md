@@ -14,7 +14,7 @@
                     * Tera Term -> Setting -> Read setting -> Open TERATERM.INI  with text editor -> Change setting -> Save -> Reboot Tera Term
 
 # Prerequisite
-* FreeRTOS tutorial [Register device on AWS IoT](https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B)  must be completed
+* FreeRTOS tutorial [Register device on AWS IoT](https://github.com/renesas/amazon-freertos/wiki/Register-device-to-AWS-IoT)  must be completed
     * A string of IoT endpoint of your AWS account has been obtained.
         * Example: a164xxxxxxxxxx-ats.iot.ap-northeast-1.amazonaws.com
     * A string of "Name of thing" for your RX72N Envision Kit has been obtained.
