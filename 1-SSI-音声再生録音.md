@@ -18,10 +18,12 @@
       * e2 studio 2020-07以降
         * 初回起動時に時間がかかることがある
           * CC-RX V3.02以降
-  * アンプ付きのスピーカ or 8Ωのスピーカ × 1 個
+  * スピーカ、ヘッドフォン、イヤホンのいずれか × 1 個
+    * アンプ付きを推奨（参考：[RX72N Envision Kit マニュアル](https://www.renesas.com/doc/products/mpumcu/doc/rx_family/001/r20ut4788jj0100-rx72n.pdf?key=c3e0927448cedaa6fa41636c92e39bac) 5.15.1章）
 * 参考
   * [SSI モジュールを使用するPCM データ転送サンプルプログラム Firmware Integration Technology（R01AN2825）](https://www.renesas.com/software/D4800301.html)
     * 本稿は上記サンプルプログラム「rx72n_example_ssi_rx」のアレンジ版である
+  * [RX72N Envision Kit マニュアル](https://www.renesas.com/doc/products/mpumcu/doc/rx_family/001/r20ut4788jj0100-rx72n.pdf?key=c3e0927448cedaa6fa41636c92e39bac)
   * D2 Audio マニュアル
     * データシート：[d2-41051-151.pdf](https://www.renesas.com/products/audio-video/audio/digital-sound-processors/device/D2-41051.html#documents)
     * APIレジスタ仕様書：[r32an0004eu-d2-4-d2-4p.pdf](https://www.renesas.com/products/audio-video/audio/digital-sound-processors/device/D2-41051.html#documents)
