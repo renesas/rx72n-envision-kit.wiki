@@ -2,7 +2,7 @@
 * RX family has a model which installs security IP called Trusted Secure IP
 * RX72N Envision Kit adopts the model.
 * Trusted Secure IP is a cipher circuit in plain words.
-* A cipher circuit often refers to those which perform high-speed operation of cryptographic algorithm sufh as AES, RSA, SHA and elliptic curve.
+* A cipher circuit often refers to those which perform high-speed operation of cryptographic algorithm such as AES, RSA, SHA and elliptic curve.
 * Trusted secure IP does not only have the above mentioned feature but also have a function to securely guard the key data for cryptographic operation inside the circuit.
     * When retaining the key data in the nonvolatile memory, Trusted secure IP has a machanism to encode and pick it out of the circuit
 * Furthermore, Trusted Secure IP has a flexible design to support various cipher use modes 
