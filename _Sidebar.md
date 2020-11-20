@@ -19,8 +19,8 @@
 1. [[How to use Tracealyzer]]
 1. [[Design memo]]
 1. [[Trouble Shooting]]
-### new project base（bare metal）
-1. [[Generate new project]]
+### new project base (bare metal)
+1. [[Generate new project (bare metal)]]
 1. [[1+SCI_]]
 1. [[1+Ether+TCP/IP_]]
 1. [[1+QSPI+Serial flash driver (for Macronix)]]
