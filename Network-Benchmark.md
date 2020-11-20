@@ -29,7 +29,7 @@
             * $ dataflash write tcpsendperformanceserveripaddress 192.168.1.6
         * Register port number (When port number of PC is 5001)
             * $ dataflash write tcpsendperformanceserverportnumber 5001
-    * Press Run Iperf! button on the uper right of jperf 
+    * Press Run Iperf! button on the upper right of jperf 
 
 # Performance evaluation
 * TCP receipt: about 76Mbps / CPU load rate about 40% 
