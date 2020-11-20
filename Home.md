@@ -41,16 +41,20 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[Custom firmware]]
 1. [[How to use Tracealyzer]]
 1. [[Trouble Shooting]]
-### new project base
+### new project base（bare metal）
 1. [[Generate new project]]
 1. [[1+SCI_]]
 1. [[1+Ether+TCP/IP_]]
+1. [[1+QSPI+Serial flash driver (for Macronix)]]
 1. [[1+Ether+TCP/IP+Web Server_]]
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
 1. [[1+Trusted Secure IP Driver]]
-1. [[1+QSPI+Serial Flash Driver(for Macronix)]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
-
+### new project base (FreeRTOS(Kernel Only))
+1. [[Generate new project (FreeRTOS(Kernel Only))]]
+1. [[Serialization of Print debugging utilizing queue]]
+### new project base (FreeRTOS(with IoT Libaries))
+1. [[Generate new project (FreeRTOS(with IoT Libaries))]]
 # Table of firmware for update
 * How to write firmware = [[Update firmware from SD card]]
 
