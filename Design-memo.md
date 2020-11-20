@@ -7,7 +7,7 @@
 
 # System design
 * RX72N basic information
-    * Link to data sheet and hardware mannual
+    * Link to data sheet and hardware manual
 * RX72N Envision Kit  basic information
     * System block diagram
     * Link to circuit diagram
