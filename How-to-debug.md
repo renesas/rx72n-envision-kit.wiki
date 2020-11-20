@@ -43,13 +43,13 @@ git checkout 07469396d612f805ab158b5dae99a4d1bcea2aed
 * Finish button
 
 # preparation
-* Turn off SW1-2 of RX72N Envision Kit (at the botom of the board)
+* Turn off SW1-2 of RX72N Envision Kit (at the bottom of the board)
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/017_board_sw1.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/017_board_sw1.jpg" width="480px" target="_blank"></a>
 
 * Connect CN8(USB Micro-B) to the USB port (PC etc.) with USB cable.
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/009_board_serial_terminal2.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/009_board_serial_terminal2.jpg" width="480px" target="_blank"></a>
         * Boot Teraterm on Windows PC and select the COM port (COMx: RSK USB Serial Port(COMx)) and connect it.
-            * Setting -> Perform the following setting with serial poart 
+            * Setting -> Perform the following setting with serial port 
                 * baud rate: 115200 bps
                 * Data: 8 bit
                 * Parity: none
@@ -73,7 +73,7 @@ git checkout 07469396d612f805ab158b5dae99a4d1bcea2aed
     * Press resume button (on the upper part of the screen)
     * Check that main() function is displayed.
     * Press resume button (on the upper part of the screen)
-    * If the following log is outputted on teraterm, it has succeeded.
+    * If the following log is outputted on Teraterm, it has succeeded.
         * The same indication appears on the liquid crystal display.
 ```
 -------------------------------------------------
@@ -116,9 +116,9 @@ send "userprog.rsu" via UART.
     * Save userprog.rsu on desktop
 
 # Download aws_demos via boot loader (CN8(SCI2)).
-* teraterm -> File -> Transfer file -> Option -> Check "binary"
+* Teraterm -> File -> Transfer file -> Option -> Check "binary"
 * Specify userprog.rsu on desktop
-* After the following log is transmitted to teraterm and liquid crystal display, check that aws_demos (benchmark) boots
+* After the following log is transmitted to Teraterm and liquid crystal display, check that aws_demos (benchmark) boots
 
 ```
 ========== install user program phase ==========
@@ -238,15 +238,15 @@ jump to user program
 ```
 
 # Download aws_demos via boot loader(CN6(SCI7)) with high-speed.
-* In the case of CN8(SCI2),  as the speed is limitted by RL78/G1C chip on the communication route, it is set to 115200 bps which is low speed. Accordingly, it takes two minites to download firmware of 2MB. 
+* In the case of CN8(SCI2),  as the speed is limited by RL78/G1C chip on the communication route, it is set to 115200 bps which is low speed. Accordingly, it takes two minutes to download firmware of 2MB. 
 * In the case of CN6(SCI7), as FTDI chip on the communication route supports 912600 bps, which enables high-speed setting, download of 2MB firmware takes just 20 seconds.              
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/013_board_network.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/013_board_network.jpg" width="480px" target="_blank"></a>
         * (Ignore the red frame on the right side. Change the picture later.)
         * Connect [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) to CN6.
-            * As CN6 is 12pin and [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) is 6pin, be careful to insert to the correct position and direction. Put toghether 1, typing near CN6 on the board and 1, typing on [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)
+            * As CN6 is 12pin and [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) is 6pin, be careful to insert to the correct position and direction. Put together 1, typing near CN6 on the board and 1, typing on [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)
         * Connect USB cable to [USB-serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) and connect the USB port of communication counterpart (PC, etc.) using the USB cable.
             * Boot Teraterm on Windows PC and select COM port (COMx: USB Serial Port(COMx)) to connect
-                * Seting -> Perform the following setting with serial port.
+                * Setting -> Perform the following setting with serial port.
                     * Baud rate: 912600bps
                     * Data: 8 bit
                     * Parity: none
