@@ -1,7 +1,6 @@
 # Introduction
 
 * This section describes the design philosophy of RX72N Envision Kit initial firmware and the information necessary to customize initial firmware enabling users to conduct their original experimentation. 
-* 
 
 # A person who are writing a memo
 *  hiroki.ishiguro.fv@renesas.com
