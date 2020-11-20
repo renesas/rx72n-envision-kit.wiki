@@ -79,10 +79,10 @@
 * Initial firmware
     * Sports game has been installed in the execute area.
     * Benchmark has been installed in the temporary area.
-    * Both benchmark and sports game have a bank swap function, enaling to boot the both areas
-    * Bootloader takes on the responsibility of integrity check mechanism after updating as well as bank swap for restoration in the case of installing flaudulent firmware or when necessary.
+    * Both benchmark and sports game have a bank swap function, enabling to boot the both areas
+    * Bootloader takes on the responsibility of integrity check mechanism after updating as well as bank swap for restoration in the case of installing fraudulent firmware or when necessary.
 * Firmware after updating
     * A user application of any version has been installed in the execute area.
     * Temporary area is a blank state.
     * A user application of any version has an update function. Install the new user application in the temporary area when updating.
-    * Bootloader takes on the responsibility of integrity check mechanism after updating as well as bank swap for restoration in the case of installing flaudulent firmware or when necessary.
+    * Bootloader takes on the responsibility of integrity check mechanism after updating as well as bank swap for restoration in the case of installing fraudulent firmware or when necessary.
