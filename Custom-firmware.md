@@ -51,6 +51,6 @@
 
 # Write
 * Write MOT file
-    * Refer to [[How to return to initial firmware]]
+    * Refer to [[Revert to factory image]]
 * Write RSU file (the data created by Initial Firm) and debug.
     * Refer to [[How to debug]]
