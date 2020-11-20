@@ -28,8 +28,14 @@
 1. [[1+SDHI+SD Card Driver+Filesystem_]]
 1. [[1+Trusted Secure IP Driver]]
 1. [[1+GLCDC+DRW2D+emWin(Segger GUI Middleware)]]
+### new project base(FreeRTOS(Kernel Only))
+1. [[Generate new project(FreeRTOS(Kernel Only))]]
+1. [[Serialization of Print debugging utilizing queue]]
+### new project base(FreeRTOS(with IoT Libaries))
+1. [[Generate new project(FreeRTOS(with IoT Libaries))]]
 ### development tool
 1. [[How to use the Smart Configurator]]
+1. [[How to use the Audacity]]
 
 ***
 ## ホーム
