@@ -20,14 +20,14 @@
     * A string of "Name of thing" for your RX72N Envision Kit has been obtained.
         * Example: rx72n_envision_kit
     *Have obtained files for certificate/public key/private key for "thing" for your RX72N Envision Kit to access AWS
-* Complete each prerequisit of [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) 
+* Complete each prerequisite of [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) 
     * Mainly introduces points to note about actual operation for each item as of June 14, 2020
 
 # Keyword
 * [FreeRTOS Over-the-Air Updates](https://docs.aws.amazon.com/freertos/latest/userguide/freertos-ota-dev.html) has the following keywords.
 * There are a name required to be input for keyword and a value specified for each account. 
 * It's helpful, if you paste keywords on text editor and list the name and value as you proceed the steps 
-* As the code for access policy especially explains these keywords as synonym, you need to rewrite it by yourself before aplying policy.
+* As the code for access policy especially explains these keywords as synonym, you need to rewrite it by yourself before applying policy.
 * This article defines names and values for keywords as follows.
 * If each item requests to input name, it's preferable to input the name which is defined here.
 ```
@@ -61,7 +61,7 @@ IAM user code signing operation access policy：rx72n-envision-kit-iam-code-sign
     * Follow the items of [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert-other.html) to create a code-signing certificate and register on AWS Certificate Manager.
         * [Create a code-signing certificate](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#openssl%E3%81%A7%E3%81%AEecdsasha256%E7%94%A8%E3%81%AE%E9%8D%B5%E3%83%9A%E3%82%A2%E7%94%9F%E6%88%90%E6%96%B9%E6%B3%95)
             * [link](https://github.com/renesas/rx72n-envision-kit/tree/master/sample_keys) provides samples which have been created for RX72N Envision Kit.
-        * [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert-other.html) introduces a command line as a method to register a certificate on AWS Certificate Manager,but it can be imported from the AWS IoT Core screen, accordingly, no operation is neede at this point.
+        * [Creating a code-signing certificate for custom hardware](https://docs.aws.amazon.com/freertos/latest/userguide/ota-code-sign-cert-other.html) introduces a command line as a method to register a certificate on AWS Certificate Manager,but it can be imported from the AWS IoT Core screen, accordingly, no operation is needed at this point.
             * For reference: [AWS Certificate Manager](https://ap-northeast-1.console.aws.amazon.com/acm/home?region=ap-northeast-1) 
 * [Grant access to code signing for AWS IoT](https://docs.aws.amazon.com/freertos/latest/userguide/code-sign-policy.html)
     * No special notes
@@ -75,16 +75,16 @@ IAM user code signing operation access policy：rx72n-envision-kit-iam-code-sign
         * Read user_application as aws_demos.
         * Public key for bootloader in step 5 has already been embedded in source code.
         * Parameters mentioned in step 3 and public key for application in step 6 need to be input via UART as for RX72N Envision Kit.
-        * Parameters inputted via UART are stored in data flush and will not disapear even if the power supply of RX72N Envision Kit is turn off.
-        * In adition, as the previous condition is maintained after firmware update, adjustment is not needed everytime compile is performed.
-* Parameters can be imputted from the USB connector of CN8
+        * Parameters inputted via UART are stored in data flush and will not disappear even if the power supply of RX72N Envision Kit is turn off.
+        * In addition, as the previous condition is maintained after firmware update, adjustment is not needed every time compile is performed.
+* Parameters can be inputted from the USB connector of CN8
 * When checking operation, the progress(Amazon FreeRTOS log) of OTA is outputted from USB connector
     *  It is preferable to connect [USB-Serial conversion PMOD module](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/)  and monitor with Tera Term.
-        * Refer to the following for the connection method of CN6 and CN8 and Tere Term setting.
+        * Refer to the following for the connection method of CN6 and CN8 and Tera Term setting.
             * [Boot benchmark demo](https://github.com/renesas/rx72n-envision-kit/wiki/Confirm-factory-image-behavior#benchmark-demo)
 
 # Method to input parameters in step 3 and public key for application in step 6
-* Procede to step 19 of "step summary" of Renesas Amazon FreeRTOS wik OTA explanation page, [Method to check actual machine](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) （Source code rewriting in step 3 and step 6 is not necessary）
+* Proceed to step 19 of "step summary" of Renesas Amazon FreeRTOS wik OTA explanation page, [Method to check actual machine](https://github.com/renesas/amazon-freertos/wiki/OTA%E3%81%AE%E6%B4%BB%E7%94%A8#%E5%AE%9F%E6%A9%9F%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95) （Source code rewriting in step 3 and step 6 is not necessary）
 * Check communication with CN8 with Tera Term (In default state, "RX72N Envision Kit" and prompt appear after boot loader log and becomes input state)
 ## Input client secret key
 *Enter "dataflash write aws clientprivatekey" and press enter key
@@ -106,7 +106,7 @@ stored data into dataflash correctly.
 ## Input client certificate
 * Enter "dataflash write aws clientcertificate" press enter key
 * Shift to waiting for input
-* Input client certificate: Open client certificate（3axxxxxxxx-certificate.pem.crt） created with AWS IoT Core with text editor and copy and paste it onTera Term
+* Input client certificate: Open client certificate（3axxxxxxxx-certificate.pem.crt） created with AWS IoT Core with text editor and copy and paste it on Tera Term
 * Check that "stored data into dataflash correctly." is displayed.
 ```
 RX72N Envision Kit
@@ -179,9 +179,9 @@ completed erasing all flash.
 # Points to note
 * "Client certificate" and "client secret key" stored in data flash is equivalent to "ID" and "Password" of user authentication.
 * As "client certificate" and "client secret key" are placed in data flash as plaintext in this system, they are easily read out with dataflash read command from the outside.
-* If an attacker abuses this and illegally log into the AWS account and a large amount of commnication occurs, the AWS account might receive a large amount of charge.
+* If an attacker abuses this and illegally log into the AWS account and a large amount of communication occurs, the AWS account might receive a large amount of charge.
 * Accordingly, if embedding into a demo set and displaying at exhibition, it's preferable to delete the function of dataflash read command. 
-* Moreover, if installing into mass produced products,apllying memory protection is recomended
+* Moreover, if installing into mass produced products,apllying memory protection is recommended
     * Otherwise, MCU could be removed from the products sold in the market, and set into a ROM writer to directly read out data flash from the ROM writer.
 * There might be an attacker who read out memory contents physically by using dedicated equipment even if memory protection is applied.
 *Accordingly, it is preferable to store especially "client secret key" in data flash by encoding it with Trusted Secure IP with RX family
