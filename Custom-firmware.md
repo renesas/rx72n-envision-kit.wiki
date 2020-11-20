@@ -3,7 +3,7 @@
     * RX72N Envision Kit × 1 unit
     * USB cable (USB Micro-B --- USB Type A) × 2 
     * Windows PC × 1 unit
-        * Tools to be installes in Windows PC 
+        * Tools to be installed in Windows PC 
             * [e2 studio 2020-04](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
                 * Initial boot sometimes takes time
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02 or later
@@ -26,7 +26,7 @@
     1. Create 1 sheet of MOT file for mass production by combining Bootloader, user application (for execute area) and user application(for temporary area).
     1. Create RSU file (original) for the time of mass production and operation by converting any user application binary.
         * MOT file is a hexadecimally expressed text. RSU file is a binary one. As the file size containing  2MB data for 1 side of RX72N bank, MOT file is 4MB and RSU file is 2MB.
-            * When assuming  especially automatic firmware distribution via the internet, the usage fee of  data distribution server such as AWS(Amazon Web Services) is a pay-as-you-go billing system, distrubuted data needs to be compressed as much as possible.
+            * When assuming  especially automatic firmware distribution via the internet, the usage fee of  data distribution server such as AWS(Amazon Web Services) is a pay-as-you-go billing system, distributed data needs to be compressed as much as possible.
 
 # Customize firmware
 * All you have to do is to change a source code and execute compile and build.
@@ -51,6 +51,6 @@
 
 # Write
 * Write MOT file
-    * Refer to [[How to return to initial firware]]
+    * Refer to [[How to return to initial firmware]]
 * Write RSU file (the data created by Initial Firm) and debug.
     * Refer to [[How to debug]]
