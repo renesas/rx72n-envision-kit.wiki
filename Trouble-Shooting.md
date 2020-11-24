@@ -13,7 +13,7 @@
 ## Countermeasure 2
 * Change the compiler version installed by the user to V301
 
-# If user application is installed from bootloader, varification result will be NG.
+# If user application is installed from bootloader, verification result will be NG.
 ## Cause
 * Version of Tera Term is not appropriate
 * The setting of Tera Term is insufficient.
