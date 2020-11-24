@@ -8,7 +8,7 @@
 # System design
 * RX72N basic information
     * Link to data sheet and hardware manual
-* RX72N Envision Kit  basic information
+* RX72N Envision Kit basic information
     * System block diagram
     * Link to circuit diagram
 * About the mechanism of Bootloader/firmware update which are the basic part of the system.
