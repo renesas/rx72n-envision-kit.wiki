@@ -25,14 +25,14 @@
 # Read the board configuration file(BDF) of RX72N Envision Kit.
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/045_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/045_e2_studio_sc.png" width="480px" target="_blank"></a>
 
-# Perform clock setting with Smart Configuratpr according to RX72N Envision Kit. 
+# Perform clock setting with Smart Configurator according to RX72N Envision Kit. 
 * ★Future improvement★ This is expected to be unnecessary in e2 studio 2020-xx (future version) in tandem with BDF, but is required for e2 studio 2020-07 or earlier.
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/022_e2_studio_sc1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/022_e2_studio_sc1.png" width="480px" target="_blank"></a>
     * Press "Clock" tab on the bottom of Smart Configurator screen.
         * Main clock -> Frequency -> Change to 16 (MHz) 
         * PLL circuit -> Change multiplying ratio to x15.0 
         * PPLL circuit -> Change division ratio to x1/2, and multiplying ratio to x25.0.
-            * Check that FlashIF clock and sytem clock, etc., are automatically changed, working together with the above change.
+            * Check that FlashIF clock and system clock, etc., are automatically changed, working together with the above change.
     * When "code generation" button on the upper right of Smart Configurator screen is pressed, skeleton program according to the content set by Smart Configurator is outputted.
     * Project on the upper part of e2 studio screen -> Execute all builds and check that an error is not displayed on console
 
@@ -47,7 +47,7 @@
         * Basic setting -> C/C++ -> Renesas -> Smart・Configurator -> Component -> Display all FIT modules
     * When pressing "code generation" button on the upper right of Smart Configurator screen, skeleton program is outputted according to the content set by Smart Configurator.
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/047_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/047_e2_studio_sc.png" width="480px" target="_blank"></a>
-    * Project on top of e2 studio screen  -> Execute all builds and check that an error is not displayed on console.
+    * Project on top of e2 studio screen -> Execute all builds and check that an error is not displayed on console.
 
 ## Check CMT component manual
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/024_e2_studio_sc3.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/024_e2_studio_sc3.png" width="480px" target="_blank"></a>
@@ -109,7 +109,7 @@ void cmt_callback(void *arg)
 * Turn off SW1-2 of RX72N Envision Kit (on the lower part of the board)
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/017_board_sw1.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/017_board_sw1.jpg" width="480px" target="_blank"></a>
 * Next, download the firmware which build is performed on in RX72N and execute.
-    * Check that rx72n_envision_kit HardwareDebug is selected with Configuration pull down menu on the top of e2 studio screen.
+    * Check that rx72n_envision_kit Hardware Debug is selected with Configuration pull down menu on the top of e2 studio screen.
     * Press the gear icon on the right
         * Check that Debugger -> Debug hardware -> E2 Lite(RX) is selected.
         * Debugger -> Connection Settings
@@ -127,9 +127,9 @@ void cmt_callback(void *arg)
 * Check that blue LED(around the center of the board/lower right of RX72N) turn on and off in 0.1 second cycle.
 
 # What is [Smart Configurator](https://www.renesas.com/products/software-tools/tools/solution-toolkit/smart-configurator.html)？
-* Since RX72N is a general-purpuse MCU, the multiplying/dividend ratio of clock source and internal PLL circuit can be set flexibly.
+* Since RX72N is a general-purpose MCU, the multiplying/dividend ratio of clock source and internal PLL circuit can be set flexibly.
 * In timer system and communication system represented by CMT and SCI respectively, the setting value to itself needs to be adjusted by software according to the clock speed of clock signal wired to itself.
-* Originaly, the users need to perform the coding of this software by referring to MCU manual. However, setting items range so widely that we have prepared the mechanism to support this with tools such as Smart Configurator.
+* Originally, the users need to perform the coding of this software by referring to MCU manual. However, setting items range so widely that we have prepared the mechanism to support this with tools such as Smart Configurator.
 * Without worrying about what MHz the clock source is or how the internal PLL setting is like, the users (especially application designer) can instruct from software to hardware on API level, such as "baud rate is 115200bps". Accordingly, software development efficiency is improved.
 * In addition, designers with full knowledge of RX family products perform development and maintenance (continuous bug fix) of the driver software for RX family-mounted circuit, such as CMT, SCI, Ether, USB and SDHI with API design in “FIT module” format for major RX group  and distribute FIT module packaged by one as “RX Driver Package”.
 * Accordingly, without worrying about detailed hardware difference among RX family products or hardware errata information, the users can concentrate on application development.
