@@ -9,8 +9,8 @@
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02 or later
 
 # Prerequisite
-* [[How to generate new project]] must be completed.
-    * In this section, implement by adding the code of how to access Macronix serial flash to LED 0.1 second cycle blinking program which was generated in [[How to generate new project]]
+* [[new project base (bare metal)]] must be completed.
+    * In this section, implement by adding the code of how to access Macronix serial flash to LED 0.1 second cycle blinking program which was generated in [[new project base (bare metal)]]
 
 # Check circuit
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/027_board_serial_flash.png" width="480px" target="_blank"></a>
