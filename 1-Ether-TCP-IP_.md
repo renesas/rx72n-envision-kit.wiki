@@ -1,354 +1,189 @@
 # Things to prepare
 * Indispensable
     * RX72N Envision Kit × 1 unit
-    * USB cable (USB Micro-B --- USB Type A) × 1 
+    * USB cable (USB Micro-B --- USB Type A) × 2 
+    * LAN cable x 2 
+    * Router which can be connected to the internet (Support Ethernet connection) x 1 unit
     * Windows PC × 1 unit
         * Tools to be installed in Windows PC 
             * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02 or later
+            * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105 or later
 
 # Prerequisite
 * [[Generate new project (bare metal)]] must be completed.
-    *  In this section, implement by adding the code of TSIP(Trusted Secure IP) to LED 0.1 second cycle blinking program which was generated in [[Generate new project (bare metal)]] 
+* [[1+SCI_]] must be completed.
+    * In this section, implements by adding TCP/IP stack ([TCP/IP M3S-T4-Tiny for embedded](https://www.renesas.com/products/software-tools/software-os-middleware-driver/protocol-stack/m3s-t4-tiny-for-rx.html)) to LED 0.1 second cycle blinking program created in [[Generate new project (bare metal)]] and log display mechanism created [[1+SCI_]].
 
-# Trusted Secure IP features
-* High-speed cryptographic operation
-    * Reference: [Benchmark by wolfSSL](https://www.wolfssl.com/renesas-rx72n-envision-kit-supported/)
-* Capable of embedding cryptographic functions with advanced security into mass-produced products at low cost.
-* Capable of executing cryptographic algorithm of the global standard such as AES.
-* Supports AES-GCM algorithm which is common in smart meter's required specifications
-* Provides functions to securely perform firmware update
-* Can be controlled easily by RX MCUs or device drivers for RE or RZ.
+# Features of TCP/IP M3S-T4-Tiny for the embedded
+* Lightweight TCP/IP protocol stack which runs on the OS-less environment
+    * Runs with around 20KB ROM, around several KB RAM and one timer
+* [The writer](https://github.com/HirokiIshiguro) developed from scratch
+* The development started in 2003.
+* Commonly called "T4"
+* Supported R8C, H8, M16C, SH2A and so on in the past, and RX as of 2020.
+* The source code is stored in the following webpage. (It is like a spaghetti code now due to repeated rebuilding, so I want to rebuild it, but have not had no opportunity to do so.)
+    * https://github.com/renesas/rx-driver-package/tree/master/source/r_t4_rx/r_t4_rx_vx.xx/r_t4_rx/make_lib
+* Installed in many mass-produced products centering on RX family
+* If using OS environment, we recommend using TCP/IP stack provided by OS vendors such as [FreeRTOS by AWS](https://aws.amazon.com/freertos/) and so on.
+    * Now, FreeRTOS includes not only the kernel of the real time OS, but also various protocols, which are required to AWS connection including TCP/IP stack, SSL and MQTT.
+    * Patch is provided appropriately for the latest vulnerability, too. See the following webpage.
+        * https://aws.amazon.com/freertos/security-updates/
+* This TCP/IP traces the vulnerability and provide the patch as much as possible, but can not trace with as large scale as AWS.
+    * Accordingly, we recommend that the system which uses this TCP/IP should be limited on LAN communication without connecting to the internet.
 
-# Concept of Trusted Secure IP driver key control
-* Trusted secure IP has a feature of not treating user key data as plaintext on the system (on RX72N) and on source code.
-* User key is encrypted with provisioning key.
-* Provisioning key is encrypted with HRK(Hidden Root Key).
-* HRK is protected inside Renesas Device Lifecycle Management (DLM) Server and Trusted Secure IP.
-* A user key encrypted by provisioning key is encrypted by HRK which is protected inside Trusted Secure IP with install API (User key + random number component + chip unique ID) . Through the process it is made into key generation information.
-    * Since the key generation information is encrypted, this can protect user key consists of plaintext from various threats including leaks of source code or firmware and memory dump which utilizes software malfunction.
-    * Also, the user key generation information includes the following data which is required as key data attribute.
-        * ①Data to check falsification (MAC value)
-        * ②Data which is based on the chip unique ID to prevent dead copy
-        * ③Data based on the random number value to prevent replay attack
-        * ④Attribute data to limit the usage purpose
-    * The attribute information mentioned above is checked when various APIs are inputted, and if abnormality is detected, the key generation information can not be accepted in various API.
-    * The key generation information is expressed as KeyIndex in English and on source code.
-    * The concrete instance of install API is R_TSIP_GenerateAes128KeyIndex().
-    * In mass production, to increase the safety of the system, it is preferable to bring into the market after removing the encrypted provisioning key which is an input value of install API.
-    * The following is the concept of the above mentioned key control.
-
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/049_tsip_system_block.png" width="480px" target="_blank"></a>
-
-* Trusted Secure IP driver which can be downloaded from website is a binary version and includes a sample provisioning key which has been encrypted with Device Lifecycle Management (DLM) Server.
-    * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key
-        *Accordingly, all Trusted Secure IP drivers are the same provisioning keys for binary version users.
-            * This is a risk that user key of plaintext could be leaked, since the user key encrypted in User Factory could be decrypted. 
-                * Accordingly, if you consider mass produced products, it is recommended that you use your own provisioning key, using the source code version of Trusted Secure IP driver and Device Lifecycle Management (DLM) Server.
-* Refer to the website of Trusted Secure IP driver for how to obtain the source code version of Trusted Secure IP driver.
-    * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
-    * By the way, since the commercial encryption exception rule is applied to the Trusted Secure IP-mounted device, the binary version is provided from the website. Accordingly, there is no special reason for security installation.
-    * The source code version is provided after transaction examination is conducted to consumers individually.
+# How to connect
+```
+RX72N ENvision Kit ----(LAN cable)---Router which can be connected to the internet
+ |(USB(ECN1, CN8))                        |
+PC---------------(LAN cable)------------+
+```
 
 # Check circuit
-* When checking Trusted Secure IP operation, a circuit on the board is not especially required.
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/063_board_ether.png" width="480px" target="_blank"></a>
+    * EtherC/EDMAC is connected with [Media Independ Interface(MII)](https://ja.wikipedia.org/wiki/Media-independent_interface#:~:text=media%2Dindependent%20interface%EF%BC%88MII%E3%80%81,%E3%81%9F%E6%A8%99%E6%BA%96%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%95%E3%82%A7%E3%83%BC%E3%82%B9%E3%81%A7%E3%81%82%E3%82%8B%E3%80%82) which combines  8 data signal lines of ET0_ETXD0-3(transmit), ET0_ERXD0-3(receipt), two transfer clock of transmit and receipt, ET0_TX_CLK and ET0_RX_CLK each and control signal such as ET0_TX_EN, as shown in the above circuit, PC4/ET0_TX_CLK~PC3/ET-INTn.
+    * The signal of MII is connected to PHY chip (KSZ8041NL)
+    * Other than the signal stipulated by MII, the following is connected.
+        * P56/CLKOUT25M: A clock which is provided from RX72N to PHY chip. 25MHz is supplied.
+            * In MII, 25MHz is transfer clock and transfer 4 bit per 1 clock by four data lines for transmit and receipt each, or realizes 100Mbps.
+    * The communication with PHY chip is conducted with clock synchronous serial communication by two lines of MDC/MDIO
+        * PHY chip has PHY address like I2C communication.
+        * PHY address is confirmed according to the pin state when PHY chip is reset.
+        * On the circuit diagram, PHYAD0="floating", PHYAD1="floating"、PHYAD2="floating"
+            * Although it seems to be pulled up/down on the circuit diagram, but it is DNA and unconnected.
+            * Default value is retained within PHY chip, and PHYAD[2:0] = "001"
+            * Also, Inside PHY chip, fixed at PHYAD3="L" and PHYAD4="L", accordingly, PHYAD[4:3] = "00"
+                * That is to say, PHY address is PHYAD[4:0] = "00001".
+        * [PHY chip(KSZ8041NL) datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/00002245B.pdf)
+            * Refer to 2.2 STRAP-IN OPTION ? KSZ8041NL 
 
-# Set Trusted Secure IP driver with Smart Configurator
-## Download Trusted Secure IP driver.
-* Trusted Secure IP driver has not become a standard component of RX Driver Package yet
-* Download manually from the following URL ★will be included in RX Driver Package in the future★
-    * https://www.renesas.com/products/software-tools/software-os-middleware-driver/security-crypto/trusted-secure-ip-driver.html
-        * Can be downloaded from download button
-
-## Install Trusted Secure IP driver software
-* Unfreeze the download package (ZIP file) and copy the following two files.
-    * \r20an0548jjxxxx-lib-rx-tsip-security\FITModules\r_tsip_rx_v1.09_lib.zip
-    * \r20an0548jjxxxx-lib-rx-tsip-security\FITModules\r_tsip_rx_v1.09_lib.xml
-* Paste the above two files on FIT module install folder of e2 studio administration.
-    * Refer to the following explanation for the paste destination.
-        * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E7%94%BB%E9%9D%A2%E5%87%A6%E7%90%86%E7%B3%BB%E3%81%AEfit%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB
-
+# Set EtherC/EDMAC driver software and TCP/IP with Smart Configurator
 ## Add component
-* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/048_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/048_e2_studio_sc.png" width="480px" target="_blank"></a>
-    * Add component as shown in the above picture
-        * r_tsip_rx 
-    * Generate code
-
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/064_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/064_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * Add T4 component as shown above.
+        * r_t4_rx (Described in the above screenshot)
+    * The following component which is dependent is automatically registered.
+        * r_ether_rx, r_sys_time_rx, r_t4_driver_rx
 ## Set component
-### r_tsip_rx
-* TSIP driver (binary version) which can be downloaded from the website does not have an item which can be configured. 
+### r_t4_rx
+* Setting is not necessary.
+    * The main setting items include the following 
+        * ON/OFF of DHCP
+        * Fixed IP address when DHCP is OFF
+        * Setting of communication-endpoint (Commonly known as "socket")
+            * Six communication-endpoints of TCP are defined by default
+            * The value of default setting needs to hold the receive window of 1460 bytes by communication-endpoint and ram is required to support this.
+            * It's preferable to define the minimum amount required for communication at the same time.
 
-## Encrypt user key with Renesas Secure Flash Programmer
-* Boot the following exe file.
-    * \r20an0548jjxxxx-lib-rx-tsip-security\tool\renesas_secure_flash_programmer\Renesas Secure Flash Programmer\bin\Debug
-        * Renesas Secure Flash Programmer.exe
-* Perform the following setting.
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/050_tsip.png" width="480px" target="_blank"></a>
-        * Select Key Wrap tab
-            * Select [RX72M] in MCU -> Select MCU ★Will fix so that [RX72N] can be selected in the future★
-            * Input [0123456789abcdef0123456789abcdef] in Key Setting -> Key Data  (any value of 128bit）
-                * Check that the input value is registered on the table by pressing register button.
-                * Any number of the key data can be registered.
-                * Key data of not only AES but also RSA and ECC and so on can be registered. 
-            * Specify the file path of plaintext provisioning key to provisioning key -> provisioning key File Path
-                * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key\sample.key
-            * Specify the file path of the provisioning key of cipher text to provisioning key -> encrypted provisioning key File Path
-                * \r20an0548jjxxxx-lib-rx-tsip-security\FITDemos\rx72m_rx72n_rx66n_key\sample_enc.key
-            * Press Generate Key Files button
-                * C language source file of the encrypted user key (key_data.c, key_data.h) is outputted.
-                * When opening the C language source file of an encrypted user key with text editor, you can see the user key value [0123456789abcdef0123456789abcdef] does not exist anywhere.
+### r_ether_rx
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/065_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/065_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * Change PHY address from "0" to "1" 
+    *  "The register bus of PHY0/1 for ETHER0/1" from "Use ETHER1" to "Use ETHER0".
+    * Change "The link status is detected" from "Used" to "Unused" 
+        * A circuit which connects ET_LINKSTA pin and the link state output signal of PHY chip enables to catch the change of link state as interrupt.
+        * Change of link state means the insertion and removal of LAN cable which rarely requires immediate processing. Accordingly, in many cases ET_LINKSTA pin is not used.
+        * When setting this to "Unused", shifts to the implementation (10ms cycle polling) of regularly asking link state to PHY chip with MDC/MIDO.
+                 * This 10ms cycle control is performed with the following code of r_t4_driver.c.
+                * https://github.com/renesas/rx-driver-package/blob/ebfbb6d89e6d4229a5ce524128499c9fe6b41377/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L484
 
-## Register C language source file of encrypted user key on Project
-* Open the project file storage with project explorer 
-    * Right-click the project name on the project explorer to select System Explorer
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/051_e2_studio.png" width="480px" target="_blank"></a>
-    * Paste the C language source file (key_data.c, key_data.h) of the user key encrypted in [src] folder in the opened explorer 
+### r_sys_time_rx
+* None
 
-## Register Trusted Secure IP driver binary on project
-* This setting★is expected to be unnecessary in the future version.★
-* Right-click the project name on the project explorer to select property
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
-        * Specify Trusted Secure IP driver binary to linker.
-            * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/053_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/053_e2_studio.png" width="480px" target="_blank"></a>
+### r_t4_driver_rx
+* None
 
-## Register section setting on data flash which will be key data storage for Trusted Secure IP driver and so on.
-* This setting★is expected to be unnecessary in the future version.★
-* Right-click the project name on the project explorer to select property
-    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/052_e2_studio.png" width="480px" target="_blank"></a>
-        * Specify the section setting on data flash which will be the key data storage to linker.
-            * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/054_e2_studio.png" width="480px" target="_blank"></a>
-            * Register C_FIRMWARE_UPDATE_CONTROL_BLOCK*  at an address of 0x00100000 
+## Pin setting
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" width="480px" target="_blank"></a>
+    * Since RX72N MCU assigns multi functions to one pin, you need to perform the setting of which function to be used with software.
+    * Perform the pin setting on Smart Configurator to generate the code as shown in the above picture.
+    * By reading Board Configuration File (BDF), "pin setting " on Smart Configurator is automated.
 
-## Coding of main() function (Check AES128 operation)
-*Add code to rx72n_envision_kit.c as described below.
-* This code transfer printf() output to Renesas Debug Virtual Console.
+## Set TeraTerm
+* [Refeence](https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95)
+    * Refer to the item of "Connect CN8(USB Micro-B) and  the USB port (PC, etc.) which is the communication destination with USB cable".
+    * Refer to the item of "Boot Teraterm on Windows PC and select COM port (COMx: RSK USB Serial Port(COMx)) to connect."
+
+## Change section setting
+* When performing build operation, an error occurs to show B section overlapping in which another variable is assigned to the Ether related section "B_ETHERNET_BUFFERS" and so on.
+* It's preferable to assign the following 3 sections to the extensive RAM area in 0x00800000.
+    * B_ETHERNET_BUFFERS_1
+    * B_RX_DESC_1
+    * B_TX_DESC_1
+* On the e2 studio project explorer
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/067_e2_studio_sc.png" width="480px" target="_blank"></a>
+* <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/068_e2_studio_sc.png" width="480px" target="_blank"></a>
+
+## Coding of main() function
+* Add the codes to rx72n_envision_kit.c as shown below.
+* Fullfill to the step of booting TCP/IP with this code.
+* When TCP/IP boots normally, displays the information of IP address and so on which was obtained by DHCP on TeraTerm side.
+* By inputting "ping 192.168.1.207" for the IP address with command orompt from the PC, you can see there is a response.
 
 ```rx72n_envision_kit.c
 #include <stdio.h>
 
 #include "r_smc_entry.h"
-#include "r_tsip_rx_if.h"
-#include "key_data.h"
+#include "platform.h"
 #include "r_cmt_rx_if.h"
+#include "r_sci_rx_if.h"
+#include "r_t4_itcpip.h"
+#include "r_t4_rx_config.h"
+
+#include "Pin.h"
+#include "r_sci_rx_pinset.h"
+#include "r_ether_rx_pinset.h"
+
+#define DEBUG_PRINT 1
 
 void main(void);
 void cmt_callback(void *arg);
+void sci_callback(void *arg);
+void my_sw_charput_function(char *data);
+char my_sw_charget_function(void);
 
-uint8_t plain[R_TSIP_AES_BLOCK_BYTE_SIZE];
-uint8_t cipher[R_TSIP_AES_BLOCK_BYTE_SIZE];
+static sci_hdl_t sci_handle;
+static UB guc_event[T4_CFG_SYSTEM_CHANNEL_NUMBER];
+static DHCP* gpt_dhcp[T4_CFG_SYSTEM_CHANNEL_NUMBER];
 
-void main(void)
-{
-	uint32_t channel;
-
-	tsip_aes_key_index_t tsip_aes_key_index;
-	tsip_aes_handle_t tsip_aes_handle;
-	uint32_t cipher_length;
-	int i;
-
-	R_CMT_CreatePeriodic(10, cmt_callback, &channel);
-
-	R_TSIP_Open(NULL, NULL);
-	R_TSIP_GenerateAes128KeyIndex(
-			(uint8_t *)g_user_key_block_data.encrypted_provisioning_key,
-			(uint8_t *)g_user_key_block_data.iv,
-			(uint8_t *)g_user_key_block_data.encrypted_user_aes128_key,
-			&tsip_aes_key_index);
-
-	R_TSIP_Aes128EcbEncryptInit(&tsip_aes_handle, &tsip_aes_key_index);
-	R_TSIP_Aes128EcbEncryptUpdate(&tsip_aes_handle, plain, cipher, sizeof(plain));
-	R_TSIP_Aes128EcbEncryptFinal(&tsip_aes_handle, cipher, &cipher_length);
-
-	printf("plain: ");
-	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
-	{
-		printf("%02x", plain[i]);
-	}
-	printf("\n");
-
-	printf("cipher: ");
-	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
-	{
-		printf("%02x", cipher[i]);
-	}
-	printf("\n");
-
-	while(1);
-}
-
-void cmt_callback(void *arg)
-{
-	if(PORT4.PIDR.BIT.B0 == 1)
-	{
-		PORT4.PODR.BIT.B0 = 0;
-	}
-	else
-	{
-		PORT4.PODR.BIT.B0 = 1;
-	}
-}
-```
-
-## Check operation
-* Build
-    * The warning of Duplicate Symbol is issued in large amount. Ignore it. ★Expected to be improved in the future version.★
-    * The library version always consumes the maximum capacity (about 130KB) of TSIP driver. ★The source code version enables configuration. (might be improved if devising a good way during library generation (Under consideration))★
-* Download
-    * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D
-* Open Renesas Debug Virtual Console on e2 studio which is the printf() destination beforehand.
-    * Renesas view -> Debug -> Renesas Debug Virtual Console
-* Execute
-    * It is outputted in Renesas Debug Virtual Console as below.
-```
-plain: 00000000000000000000000000000000
-cipher: 79abc5c23868ad84d388ce61110a6274
-```
-
-*User key is [0123456789abcdef0123456789abcdef] as mentioned above.
-* By using AesCrypter of Windows application, decrypt cipher[79abc5c23868ad84d388ce61110a6274] to plain[00000000000000000000000000000000] using user key [0123456789abcdef0123456789abcdef].
-    * [AesCrypter](https://www.vector.co.jp/soft/winnt/util/se424956.html)
-        * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/055_aes.png" width="480px" target="_blank"></a>
-
-## Coding of main() function (Check major API performance)
-* Measure the capacity of AES128, SHA256, random number generation, RSA1024 key generation, RSA2048 key generation, ECC P-256 key generation, and output the execution results to Renesas Debug Virtual Console.
-```rx72n_envision_kit.c
-#include <stdio.h>
-
-#include "r_smc_entry.h"
-#include "r_tsip_rx_if.h"
-#include "key_data.h"
-#include "r_cmt_rx_if.h"
-
-#define GENERATE_RSA_KEY_NUMBER 10
-#define GENERATE_ECC_KEY_NUMBER 10
-
-void main(void);
-void cmt_callback(void *arg);
-void cmt_1us_callback(void *arg);
-void _1us_timer_reset(void);
-void _1us_timer_stop(void);
-void _1us_timer_start(void);
-uint32_t _1us_timer_get(void);
-
-uint8_t plain[R_TSIP_AES_BLOCK_BYTE_SIZE * 1024];
-uint8_t cipher[R_TSIP_AES_BLOCK_BYTE_SIZE * 1024];
-uint32_t _1us_timer;
-volatile uint32_t _1us_timer_flag;
+static UW tcpudp_work[14800];
 
 void main(void)
 {
-	uint32_t cmt_channel1, cmt_channel2;
+    uint32_t cmt_channel;
+    R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
+    sci_cfg_t   my_sci_config;
+    int32_t size;
 
-	tsip_aes_key_index_t tsip_aes_key_index;
-	tsip_aes_handle_t tsip_aes_handle;
-	uint32_t cipher_length;
-	int i;
+    /* Set up the configuration data structure for asynchronous (UART) operation. */
+    my_sci_config.async.baud_rate    = 115200;
+    my_sci_config.async.clk_src      = SCI_CLK_INT;
+    my_sci_config.async.data_size    = SCI_DATA_8BIT;
+    my_sci_config.async.parity_en    = SCI_PARITY_OFF;
+    my_sci_config.async.parity_type  = SCI_EVEN_PARITY;
+    my_sci_config.async.stop_bits    = SCI_STOPBITS_1;
+    my_sci_config.async.int_priority = 15; /* disable 0 - low 1 - 15 high */
 
-	tsip_sha_md5_handle_t tsip_sha_md5_handle;
-	uint8_t digest[R_TSIP_SHA256_HASH_LENGTH_BYTE_SIZE];
-	uint32_t digest_length;
-	uint32_t random;
-	uint32_t tmp;
-	tsip_rsa1024_key_pair_index_t tsip_rsa1024_key_pair_index;
-	tsip_rsa2048_key_pair_index_t tsip_rsa2048_key_pair_index;
-	tsip_ecc_key_pair_index_t tsip_ecc_key_pair_index;
+    R_Pins_Create();
+    R_SCI_Open(SCI_CH2, SCI_MODE_ASYNC, &my_sci_config, sci_callback, &sci_handle);
+    R_SCI_PinSet_SCI2();
+    R_ETHER_PinSet_ETHERC0_MII();
 
-	R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel1);
-	R_CMT_CreatePeriodic(1000000, cmt_1us_callback, &cmt_channel2);
+    printf("Hello World\n");
 
-	R_TSIP_Open(NULL, NULL);
-	R_TSIP_GenerateAes128KeyIndex(
-			(uint8_t *)g_user_key_block_data.encrypted_provisioning_key,
-			(uint8_t *)g_user_key_block_data.iv,
-			(uint8_t *)g_user_key_block_data.encrypted_user_aes128_key,
-			&tsip_aes_key_index);
+    R_SYS_TIME_Open();
 
-	R_TSIP_Aes128EcbEncryptInit(&tsip_aes_handle, &tsip_aes_key_index);
-	R_TSIP_Aes128EcbEncryptUpdate(&tsip_aes_handle, plain, cipher, sizeof(plain));
-	R_TSIP_Aes128EcbEncryptFinal(&tsip_aes_handle, cipher, &cipher_length);
+    /* start LAN controller */
+    lan_open();
 
-	printf("plain: ");
-	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
-	{
-		printf("%02x", plain[i]);
-	}
-	printf("\n");
+    /* initialize TCP/IP */
+    size = tcpudp_get_ramsize();
+    if (size > (sizeof(tcpudp_work)))
+    {
+        while (1);
+    }
+    tcpudp_open(tcpudp_work);
 
-	printf("cipher: ");
-	for(i = 0; i < R_TSIP_AES_BLOCK_BYTE_SIZE; i++)
-	{
-		printf("%02x", cipher[i]);
-	}
-	printf("\n");
-
-	_1us_timer_reset();
-	_1us_timer_start();
-	R_TSIP_Aes128EcbEncryptInit(&tsip_aes_handle, &tsip_aes_key_index);
-	R_TSIP_Aes128EcbEncryptUpdate(&tsip_aes_handle, plain, cipher, sizeof(plain));
-	R_TSIP_Aes128EcbEncryptFinal(&tsip_aes_handle, cipher, &cipher_length);
-	_1us_timer_stop();
-	printf("AES128 encrypt %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
-
-	_1us_timer_reset();
-	_1us_timer_start();
-	R_TSIP_Sha256Init(&tsip_sha_md5_handle);
-	R_TSIP_Sha256Update(&tsip_sha_md5_handle, plain, sizeof(plain));
-	R_TSIP_Sha256Final(&tsip_sha_md5_handle, digest, &digest_length);
-	_1us_timer_stop();
-	printf("SHA256 hash %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
-
-	_1us_timer_reset();
-	_1us_timer_start();
-	for(i = 0; i < sizeof(plain) / 4; i += 4)
-	{
-		R_TSIP_GenerateRandomNumber(&random);
-	}
-	_1us_timer_stop();
-	printf("Generate random %d bytes takes %d us, throughput = %f Mbps\n", sizeof(plain), _1us_timer_get(), (float)((sizeof(plain) * 8) / (float)((float)_1us_timer_get() / (1000000))/1000000));
-
-	tmp = 0;
-	for(i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
-	{
-		_1us_timer_reset();
-		_1us_timer_start();
-		R_TSIP_GenerateRsa1024RandomKeyIndex(&tsip_rsa1024_key_pair_index);
-		_1us_timer_stop();
-		printf("(%2d/%2d): Generate RSA1024 key pair takes %d us\n", i + 1, GENERATE_RSA_KEY_NUMBER, _1us_timer_get());
-		tmp += _1us_timer_get();
-	}
-	printf("---------------------------------------------------------\n");
-	printf("Generate RSA1024 key pair takes %d us as average.\n", tmp / GENERATE_RSA_KEY_NUMBER);
-	printf("---------------------------------------------------------\n");
-
-	tmp = 0;
-	for(i = 0; i < GENERATE_RSA_KEY_NUMBER; i++)
-	{
-		_1us_timer_reset();
-		_1us_timer_start();
-		R_TSIP_GenerateRsa2048RandomKeyIndex(&tsip_rsa2048_key_pair_index);
-		_1us_timer_stop();
-		printf("(%2d/%2d): Generate RSA2048 key pair takes %d us\n", i + 1, GENERATE_RSA_KEY_NUMBER, _1us_timer_get());
-		tmp += _1us_timer_get();
-	}
-	printf("---------------------------------------------------------\n");
-	printf("Generate RSA2048 key pair takes %d us as average.\n", tmp / GENERATE_RSA_KEY_NUMBER);
-	printf("---------------------------------------------------------\n");
-
-	tmp = 0;
-	for(i = 0; i < GENERATE_ECC_KEY_NUMBER; i++)
-	{
-		_1us_timer_reset();
-		_1us_timer_start();
-		R_TSIP_GenerateEccP256RandomKeyIndex(&tsip_ecc_key_pair_index);
-		_1us_timer_stop();
-		printf("(%2d/%2d): Generate ECC P-256 key pair takes %d us\n", i + 1, GENERATE_ECC_KEY_NUMBER, _1us_timer_get());
-		tmp += _1us_timer_get();
-	}
-	printf("---------------------------------------------------------\n");
-	printf("Generate ECC P-256 key pair takes %d us as average.\n", tmp / GENERATE_ECC_KEY_NUMBER);
-	printf("---------------------------------------------------------\n");
-
-	while(1);
+    while(1);
 }
 
 void cmt_callback(void *arg)
@@ -363,80 +198,199 @@ void cmt_callback(void *arg)
 	}
 }
 
-void cmt_1us_callback(void *arg)
+void sci_callback(void *arg)
 {
-	if(_1us_timer_flag)
-	{
-		_1us_timer++;
-	}
+
 }
 
-void _1us_timer_reset(void)
+void my_sw_charput_function(char *data)
 {
-	_1us_timer = 0;
+    uint32_t arg = 0;
+    /* do not call printf()->charput in interrupt context */
+    do
+    {
+        R_SCI_Control(sci_handle, SCI_CMD_TX_Q_BYTES_FREE, (void*)&arg);
+    }
+    while (SCI_CFG_CH2_TX_BUFSIZ != arg);
+    R_SCI_Send(sci_handle, (uint8_t*)&data, 1);
 }
 
-void _1us_timer_stop(void)
+char my_sw_charget_function(void)
 {
-	_1us_timer_flag = 0;
+	return 0;
 }
 
-void _1us_timer_start(void)
+ER system_callback(UB channel, UW eventid, VP param)
 {
-	_1us_timer_flag = 1;
-}
+#if defined(DEBUG_PRINT)
+    uint8_t*    ev_tbl[] =
+    {
+        "ETHER_EV_LINK_OFF",
+        "ETHER_EV_LINK_ON",
+        "ETHER_EV_COLLISION_IP",
+        "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
+        "DHCP_EV_LEASE_IP",
+        "DHCP_EV_LEASE_OVER",
+        "DHCP_EV_INIT",
+        "DHCP_EV_INIT_REBOOT",
+        "DHCP_EV_APIPA",
+        "DHCP_EV_NAK",
+        "DHCP_EV_FATAL_ERROR",
+        "DHCP_EV_PLEASE_RESET"
+    };
+    printf("^^>>>user_cb<<< ch:%d,eventID = %s\n", channel, ev_tbl[eventid]);
+#endif /*#if defined(DEBUG_PRINT)*/
+    guc_event[channel] = eventid;
+    switch(eventid)
+    {
+        case ETHER_EV_LINK_OFF:
+        {
+            /* Do Nothing. */
+        }
+        break;
 
-uint32_t _1us_timer_get(void)
-{
-	return _1us_timer;
+        case ETHER_EV_LINK_ON:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case ETHER_EV_COLLISION_IP:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_LEASE_IP:
+        {
+            /* cast from VP to DHCP* */
+            gpt_dhcp[channel] = (DHCP*)param;
+#if defined(DEBUG_PRINT)
+            printf("DHCP.ipaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->ipaddr[0], gpt_dhcp[channel]->ipaddr[1],
+                   gpt_dhcp[channel]->ipaddr[2], gpt_dhcp[channel]->ipaddr[3]);
+            printf("DHCP.maskaddr[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->maskaddr[0], gpt_dhcp[channel]->maskaddr[1],
+                   gpt_dhcp[channel]->maskaddr[2], gpt_dhcp[channel]->maskaddr[3]);
+            printf("DHCP.gwaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->gwaddr[0], gpt_dhcp[channel]->gwaddr[1],
+                   gpt_dhcp[channel]->gwaddr[2], gpt_dhcp[channel]->gwaddr[3]);
+            printf("DHCP.dnsaddr[4]  %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr[0], gpt_dhcp[channel]->dnsaddr[1],
+                   gpt_dhcp[channel]->dnsaddr[2], gpt_dhcp[channel]->dnsaddr[3]);
+            printf("DHCP.dnsaddr2[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr2[0], gpt_dhcp[channel]->dnsaddr2[1],
+                   gpt_dhcp[channel]->dnsaddr2[2], gpt_dhcp[channel]->dnsaddr2[3]);
+            printf("DHCP.macaddr[6]  %02X:%02X:%02X:%02X:%02X:%02X\n",
+                   gpt_dhcp[channel]->macaddr[0],  gpt_dhcp[channel]->macaddr[1],  gpt_dhcp[channel]->macaddr[2],
+                   gpt_dhcp[channel]->macaddr[3],  gpt_dhcp[channel]->macaddr[4],  gpt_dhcp[channel]->macaddr[5]);
+            printf("DHCP.domain[%d] %s\n", strlen(gpt_dhcp[channel]->domain), gpt_dhcp[channel]->domain);
+            printf("\n");
+#endif /*#if defined(DEBUG_PRINT)*/
+        }
+        break;
+
+        case DHCP_EV_LEASE_OVER:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_INIT:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_INIT_REBOOT:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_APIPA:
+        {
+            /* cast from VP to DHCP* */
+            gpt_dhcp[channel] = (DHCP*)param;
+#if defined(DEBUG_PRINT)
+            printf("DHCP.ipaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->ipaddr[0], gpt_dhcp[channel]->ipaddr[1],
+                   gpt_dhcp[channel]->ipaddr[2], gpt_dhcp[channel]->ipaddr[3]);
+            printf("DHCP.maskaddr[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->maskaddr[0], gpt_dhcp[channel]->maskaddr[1],
+                   gpt_dhcp[channel]->maskaddr[2], gpt_dhcp[channel]->maskaddr[3]);
+            printf("DHCP.gwaddr[4]   %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->gwaddr[0], gpt_dhcp[channel]->gwaddr[1],
+                   gpt_dhcp[channel]->gwaddr[2], gpt_dhcp[channel]->gwaddr[3]);
+            printf("DHCP.dnsaddr[4]  %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr[0], gpt_dhcp[channel]->dnsaddr[1],
+                   gpt_dhcp[channel]->dnsaddr[2], gpt_dhcp[channel]->dnsaddr[3]);
+            printf("DHCP.dnsaddr2[4] %d.%d.%d.%d\n",
+                   gpt_dhcp[channel]->dnsaddr2[0], gpt_dhcp[channel]->dnsaddr2[1],
+                   gpt_dhcp[channel]->dnsaddr2[2], gpt_dhcp[channel]->dnsaddr2[3]);
+            printf("DHCP.macaddr[6]  %02X:%02X:%02X:%02X:%02X:%02X\n",
+                   gpt_dhcp[channel]->macaddr[0],  gpt_dhcp[channel]->macaddr[1],  gpt_dhcp[channel]->macaddr[2],
+                   gpt_dhcp[channel]->macaddr[3],  gpt_dhcp[channel]->macaddr[4],  gpt_dhcp[channel]->macaddr[5]);
+            printf("DHCP.domain[%d] %s\n", strlen(gpt_dhcp[channel]->domain), gpt_dhcp[channel]->domain);
+            printf("\n");
+#endif /*#if defined(DEBUG_PRINT)*/
+        }
+        break;
+
+        case DHCP_EV_NAK:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_FATAL_ERROR:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        case DHCP_EV_PLEASE_RESET:
+        {
+            /* Do Nothing. */
+        }
+        break;
+
+        default:
+        {
+            /* Do Nothing. */
+        }
+        break;
+    }
+    return 0;
 }
 ```
-
-* Output results
-
+## Output result(TeraTerm)
 ```
-plain: 00000000000000000000000000000000
-cipher: 79abc5c23868ad84d388ce61110a6274
-AES128 encrypt 16384 bytes takes 667 us, throughput = 196.509750 Mbps
-SHA256 hash 16384 bytes takes 442 us, throughput = 296.542999 Mbps
-Generate random 16384 bytes takes 5120 us, throughput = 25.600000 Mbps
-( 1/10): Generate RSA1024 key pair takes 540086 us
-( 2/10): Generate RSA1024 key pair takes 334216 us
-( 3/10): Generate RSA1024 key pair takes 768522 us
-( 4/10): Generate RSA1024 key pair takes 264502 us
-( 5/10): Generate RSA1024 key pair takes 1312443 us
-( 6/10): Generate RSA1024 key pair takes 614302 us
-( 7/10): Generate RSA1024 key pair takes 96265 us
-( 8/10): Generate RSA1024 key pair takes 72716 us
-( 9/10): Generate RSA1024 key pair takes 1173135 us
-(10/10): Generate RSA1024 key pair takes 219992 us
----------------------------------------------------------
-Generate RSA1024 key pair takes 539617 us as average.
----------------------------------------------------------
-( 1/10): Generate RSA2048 key pair takes 5514318 us
-( 2/10): Generate RSA2048 key pair takes 8576225 us
-( 3/10): Generate RSA2048 key pair takes 6450949 us
-( 4/10): Generate RSA2048 key pair takes 13272585 us
-( 5/10): Generate RSA2048 key pair takes 5337163 us
-( 6/10): Generate RSA2048 key pair takes 9399025 us
-( 7/10): Generate RSA2048 key pair takes 6139061 us
-( 8/10): Generate RSA2048 key pair takes 5138732 us
-( 9/10): Generate RSA2048 key pair takes 9920193 us
-(10/10): Generate RSA2048 key pair takes 5580538 us
----------------------------------------------------------
-Generate RSA2048 key pair takes 7532878 us as average.
----------------------------------------------------------
-( 1/10): Generate ECC P-256 key pair takes 1305 us
-( 2/10): Generate ECC P-256 key pair takes 1277 us
-( 3/10): Generate ECC P-256 key pair takes 1293 us
-( 4/10): Generate ECC P-256 key pair takes 1298 us
-( 5/10): Generate ECC P-256 key pair takes 1282 us
-( 6/10): Generate ECC P-256 key pair takes 1253 us
-( 7/10): Generate ECC P-256 key pair takes 1303 us
-( 8/10): Generate ECC P-256 key pair takes 1276 us
-( 9/10): Generate ECC P-256 key pair takes 1304 us
-(10/10): Generate ECC P-256 key pair takes 1298 us
----------------------------------------------------------
-Generate ECC P-256 key pair takes 1288 us as average.
----------------------------------------------------------
+Hello World
+^^>>>user_cb<<< ch:0,eventID = ETHER_EV_LINK_ON
+^^>>>user_cb<<< ch:0,eventID = DHCP_EV_INIT
+^^>>>user_cb<<< ch:0,eventID = DHCP_EV_LEASE_IP
+DHCP.ipaddr[4]   192.168.1.207
+DHCP.maskaddr[4] 255.255.255.0
+DHCP.gwaddr[4]   192.168.1.1
+DHCP.dnsaddr[4]  192.168.1.1
+DHCP.dnsaddr2[4] 0.0.0.0
+DHCP.macaddr[6]  74:90:50:00:79:03
+DHCP.domain[0]
+```
+
+## Ping response (Command prompt)
+```
+C:\Users\Shelty>ping 192.168.1.207
+
+Transmit ping to 192.168.1.207 32 byte data:
+Response from 192.168.1.207: Byte number =32 hours <1ms TTL=80
+Response from 192.168.1.207: Byte number =32 hours <1ms TTL=80
+Response from 192.168.1.207 : Byte number =32 hours <1ms TTL=80
+Response from 192.168.1.207 : Byte number =32 hours <1ms TTL=80
+
+ping statistics of 192.168.1.207 :
+    Packet number: Transmit = 4、Receipt = 4、Loss = 0 (0% loss)、
+Estimated time of round trip (millisecond):
+    Minimum = 0ms、Maximum = 0ms、Average = 0ms
 ```
