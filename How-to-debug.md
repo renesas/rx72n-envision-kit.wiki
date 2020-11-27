@@ -14,7 +14,7 @@
 # Prerequisite
 * When you want to add debug or functions of the initial firmware of RX72N Envision Kit.
 * When you want to learn the system of the firmware update
-    * When the system of firmware update is not necessary and the evaluation of the function of single item RX72N is necessary, refer to [[How to create a new project]].
+    * When the system of firmware update is not necessary and the evaluation of the function of single item RX72N is necessary, refer to [[Generate new project (bare metal)]].
 
 # Download a set of source codes
 * Download the latest version of a code
