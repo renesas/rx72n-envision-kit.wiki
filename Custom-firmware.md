@@ -10,7 +10,7 @@
 
 # Prerequisite
 * Complete [[How to debug]] 
-* If simply conventional debug and the evaluation of a separate function of RX72N are needed, refer to [[How to create new project]].
+* If simply conventional debug and the evaluation of a separate function of RX72N are needed, refer to [[Generate new project (bare metal)]].
 
 # Understand the memory map and the operation of the firmware of RX72N Envision Kit
 * Understand the memory map and the operation of the firmware of RX72N Envision Kit by referring to the following  [[Design memo]]
