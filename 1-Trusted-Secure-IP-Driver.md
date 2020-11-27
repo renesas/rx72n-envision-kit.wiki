@@ -66,7 +66,7 @@
     * \r20an0548jjxxxx-lib-rx-tsip-security\FITModules\r_tsip_rx_v1.09_lib.xml
 * Paste the above two files on FIT module install folder of e2 studio administration.
     * Refer to the following explanation for the paste destination.
-        * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E7%94%BB%E9%9D%A2%E5%87%A6%E7%90%86%E7%B3%BB%E3%81%AEfit%E3%83%A2%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB
+        * https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#fit-module-of-screen-processing-block
 
 ## Add component
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/048_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/048_e2_studio_sc.png" width="480px" target="_blank"></a>
