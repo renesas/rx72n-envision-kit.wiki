@@ -111,7 +111,7 @@ void main_task(void *pvParameters)
         * Enter a value with some room for an estimated value. In this example enter 8 (8KB setting value)
         * If executes with insufficient heap, infinite loop occurs with vApplicationMallocFailedHook()
 # Set debugger
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB)#%E3%83%87%E3%83%90%E3%83%83%E3%82%AC%E8%A8%AD%E5%AE%9A)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#debugger-setting)
 
 # Check operation
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB)#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#check-operation)]
