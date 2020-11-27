@@ -110,7 +110,7 @@ void main_task(void *pvParameters)
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/058_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/058_e2_studio_sc.png" width="480px" target="_blank"></a>
         * Enter a value with some room for an estimated value. In this example enter 8 (8KB setting value)
         * If executes with insufficient heap, infinite loop occurs with vApplicationMallocFailedHook()
-# Set debugger
+# Debugger setting
 * [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#debugger-setting)
 
 # Check operation
