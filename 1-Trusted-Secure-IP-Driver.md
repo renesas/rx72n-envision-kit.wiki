@@ -8,8 +8,8 @@
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02 or later
 
 # Prerequisite
-* [[new project base (bare metal)]] must be completed.
-    *  In this section, implement by adding the code of TSIP(Trusted Secure IP) to LED 0.1 second cycle blinking program which was generated in [[new project base (bare metal)]] 
+* [[Generate new project (bare metal)]] must be completed.
+    *  In this section, implement by adding the code of TSIP(Trusted Secure IP) to LED 0.1 second cycle blinking program which was generated in [[Generate new project (bare metal)]] 
 
 # Trusted Secure IP features
 * High-speed cryptographic operation
