@@ -115,7 +115,7 @@
   * Check `LCD main RX (QE)` -> `Install GUI drawing tool` -> `Have been installed`
   * Perform the setting of emWin
     * `Frame buffer 2 address`：`0x00840000`
-        * In this chapter, since the section setting is not changed from [How to generate new project](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95), the above value can be used.
+        * In this chapter, since the section setting is not changed from [[Generate new project (bare metal)]], the above value can be used.
         * However, when this buffer address overlaps the section address, change the section address.
     * `Maximum memory size which is used in GUI`：`81920`
     * `Channel which is used in IIC`：`6`
