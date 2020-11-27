@@ -492,7 +492,7 @@ void led_off(void)
 
 ## led_on()、led_off() function
 * Turn on/off each LED
-* A port to control the LED is P40（[LED circuit diagram](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29)）
+* A port to control the LED is P40（[LED circuit diagram](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#check-the-port-number-of-rx72n-connected-to-led)）
 
 ***
 
