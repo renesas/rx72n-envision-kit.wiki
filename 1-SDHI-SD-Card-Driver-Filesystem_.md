@@ -15,8 +15,8 @@
   * micro SD card (Any of SD, SDHI, or SDXC standard) × 1 
 
 # Prerequisite
- * Complete [How to generate new project](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95).
-   * In this section, implements by adding the code to communicate with micro SD card via FAT file system, TFAT to LED0.1 second cycle blinking program which was created in [How to generate new project](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)
+ * Complete [[Generate new project (bare metal)]]
+   * In this section, implements by adding the code to communicate with micro SD card via FAT file system, TFAT to LED0.1 second cycle blinking program which was created in [[Generate new project (bare metal)]]
   * Use the latest [RX Driver Package](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)(FIT module)
   * Format the micro SD card with FAT32 in advance.
 
