@@ -10,10 +10,10 @@
 
 # Prerequisite
 *  Installed firmware is version v1.0.4 or later.
-    * Method of writing = [[Firm update method with SD card]]
+    * Method of writing = [[Update firmware from SD card]]
 * Operation of command response has been checked
     * Refer to serial terminal demo in the following page
-        * [[Method to check initial firmware operation]]
+        * [[Revert to factory image]]
 
 # Method to execute benchmark
 * Set RX72N Envision Kit to operating state
