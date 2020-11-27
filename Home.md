@@ -53,7 +53,7 @@ Welcome to the rx72n-envision-kit wiki!
 1. [[1+SSI+Audio playback and recording]]
 ### new project base (FreeRTOS(Kernel Only))
 1. [[Generate new project (FreeRTOS(Kernel Only))]]
-1. [[Serialization of Print debugging utilizing queue]]
+1. [[Application of queue Serialization of print debug]]
 ### new project base (FreeRTOS(with IoT Libaries))
 1. [[Generate new project (FreeRTOS(with IoT Libaries))]]
 # Table of firmware for update
