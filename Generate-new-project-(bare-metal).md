@@ -17,7 +17,7 @@
                     * Check "Use smart configurator" -> Exit
 * ★Future improvement★ Will enable to install BDF when generating a new project, too.
 
-# Install a board configuration file of RX72N Envision Kit.
+# Install a board configuration file(BDF) of RX72N Envision Kit.
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/044_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/044_e2_studio_sc.png" width="480px" target="_blank"></a>
     * By reading the board configuration file (BDF), "Pin setting" on Smart Configurator is automated.
         * Component and clock settings are expected to become fully automated in the future. 
