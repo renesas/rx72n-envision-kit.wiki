@@ -194,7 +194,7 @@ void cmt_callback(void *arg)
     * The warning of Duplicate Symbol is issued in large amount. Ignore it. ★Expected to be improved in the future version.★
     * The library version always consumes the maximum capacity (about 130KB) of TSIP driver. ★The source code version enables configuration. (might be improved if devising a good way during library generation (Under consideration))★
 * Download
-    * https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D
+    * https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#debugger-setting
 * Open Renesas Debug Virtual Console on e2 studio which is the printf() destination beforehand.
     * Renesas view -> Debug -> Renesas Debug Virtual Console
 * Execute
