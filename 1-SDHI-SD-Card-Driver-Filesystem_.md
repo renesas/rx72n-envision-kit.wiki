@@ -31,10 +31,10 @@
 # Set driver software/middle software with Smart Configurator (SC)
 ## Check BDF
 * Check that BDF```EnvisionRX72N``` is applied to the project. （Refer to [How to use Smart Configurator#Board setting](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#set-board)）
-  * If it is not applied, refer to [How to use Smart Configurator#board setting](https://github.com/renesas/rx72n-envision-kit/wiki/how to use Smart Configurator#board_setting) 
+  * If it is not applied, refer to [How to use Smart Configurator#board setting](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#set-board) 
 
 ## Add component
-* By referring to [How to use Smart Configurator#Component import](https://github.com/renesas/rx72n-envision-kit/wiki/how to use Smart Configurator#component_import), add the following five components.
+* By referring to [How to use Smart Configurator#Component import](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#add-component), add the following five components.
   * r_sdhi_rx
   * r_sys_time_rx
   * r_sdc_sdmem_rx
