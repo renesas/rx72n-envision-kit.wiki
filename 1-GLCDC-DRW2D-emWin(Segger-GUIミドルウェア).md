@@ -41,9 +41,17 @@
       * ちなみに、GがRやBに比べて1bit分大きい理由は、緑色が人間の目に最も反応しやすいため
   * RGB565の場合、LCDにデータを出力する端子（LCD信号出力端子）はLCD_DATA15～LCD_DATA0の16bitバス
     > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1.5章 (3)を参照
-    * ただし、回路図とRX72N ハードウェアマニュアルの51.1.5章 (3)を見比べると、<br>
-      * これはGLCDCのB/R入れ替え機能を使用し、色を
-      * 仮にB/R入れ替え機能を使用しない場合、本来意図する
+    * LCD信号出力端子のそれぞれが出力する色を事前確認することが必要
+      * GLCDCのB/R入れ替え機能を使用することでピクセル配列順序を切り替えることができる
+        > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1.5章 (3) パラレルRGB(565) フォーマットにおけるLCD信号のビット配置 を参照のこと）
+
+        | LCDのData端子 | R-G-Bのピクセル配列の場合 | B-G-Rのピクセル配列の場合 |
+        | ---- | ---- | ---- |
+        | LCD_DATA_11~LCD_DATA_15 | Rのカラーデータ出力端子 | Bのカラーデータ出力端子 |
+        | LCD_DATA_0~LCD_DATA_4   | Bのカラーデータ出力端子 | Rのカラーデータ出力端子 |
+      * B/R入れ替え機能を必要に応じて使用しない場合、本来意図どおりに発色されないので注意
+        * 例えば、RX65N(2MB) RSK+の場合、RX65N [マニュアル](https://www.renesas.com/document/man/rx65n-group-rx651-group-users-manualhardware)と[RSK+ユーザズマニュアル](https://www.renesas.com/document/man/renesas-starter-kit-rx65n-2mb-users-manual)、[TFTの回路図](https://www.renesas.com/document/man/renesas-starter-kit-rx65n-2mb-cpu-board-schematics)の情報を総合すると、R用のLCD信号出力端子がB用のTFT（HX8257-A）端子に、B用のLCD信号出力端子がR用のTFT端子につながっている（RX72N Envision Kitとは逆）
+          * この時、B/R入れ替え機能を使用しピクセル配列順序を切り替えて、発色を調整する必要がある
   * その他、パネルクロック出力端子（LCD_CLK）や同期信号出力端子（LCD_TCON3～LCD_TCON0）を使用
     > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1章 表51.2を参照
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" width="480px" target="_blank"></a>
