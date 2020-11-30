@@ -22,7 +22,7 @@
                     * Target Board -> EnvisionRX72N
                         * When EnvisionRX72N is selected：Target device is automatically selected
                         * When EnvisionRX72N is not selected：Target device is not automatically selected.
-                            * In this case, after generating a project by selecting Custom, execute [Install Board Configuration File (BDF) of RX72N Envision Kit ](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(FreeRTOS)#rx72n-envision-kit-%E3%81%AE-%E3%83%9C%E3%83%BC%E3%83%89%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%95%E3%82%A1%E3%82%A4%E3%83%ABbdf%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
+                            * In this case, after generating a project by selecting Custom, execute [Install Board Configuration File (BDF) of RX72N Envision Kit ](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28FreeRTOS%28Kernel-Only%29%29#things-to-prepare)
 
                             * Device Settings -> Target device -> ...Button -> RX700 -> RX72N -> RX72N - 144pin -> R5F572NNHxFB (If you intend to try firmware update, select R5F572NNHxFB_DUAL)
                             * ★Future improvement★ If you try Amazon FreeRTOS OTA,  R5F572NNHxFB_DUAL needs to be selected. Fixed by BDF
@@ -37,10 +37,10 @@ PC
 ```
 
 # Set debugger
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB)#%E3%83%87%E3%83%90%E3%83%83%E3%82%AC%E8%A8%AD%E5%AE%9A)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#debugger-setting)
 
 # Set TeraTerm
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/%E5%88%9D%E6%9C%9F%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%A6%E3%82%A7%E3%82%A2%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D%E6%96%B9%E6%B3%95#%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF%E3%83%87%E3%83%A2%E8%B5%B7%E5%8B%95)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Confirm-factory-image-behavior#benchmark-demo)
     * Refer to the item of "Connect CN8(USB Micro-B) and USB port (PC and so on) which is the communication destination using USB"
     * Refer to the item of "Boot Teraterm on Windows PC and select COM port (COMx: RSK USB Serial Port(COMx)) to connect"
 
@@ -100,4 +100,4 @@ ad07 ddf5 ae0d e92d d2af fc43 7be8 d049
 # Check operation(Check AWS connection)
 * To check connection with AWS, you need to embed AWS connection information on the source code and perform setting on AWS side.
 * Refer to the following tutorial
-    * https://github.com/renesas/amazon-freertos/wiki/%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%82%92AWS-IoT%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B
+    * https://github.com/renesas/amazon-freertos/wiki/Register-device-to-AWS-IoT
