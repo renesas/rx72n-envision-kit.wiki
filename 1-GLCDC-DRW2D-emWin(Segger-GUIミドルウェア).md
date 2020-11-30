@@ -43,7 +43,7 @@
     > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1.5章 (3)を参照
     * LCD信号出力端子のそれぞれが出力する色を事前確認することが必要
       * GLCDCのB/R入れ替え機能を使用することでピクセル配列順序を切り替えることができる
-        > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)の51.1.5章 (3) パラレルRGB(565) フォーマットにおけるLCD信号のビット配置 を参照のこと）
+        > RX72N [ハードウェアマニュアル（R01UH0824xxxxxx）](https://www.renesas.com/document/man/rx72n-group-users-manual-hardware)の51.1.5章 (3) パラレルRGB(565) フォーマットにおけるLCD信号のビット配置 を参照のこと）
 
         | LCDのData端子 | R-G-Bのピクセル配列の場合 | B-G-Rのピクセル配列の場合 |
         | ---- | ---- | ---- |
