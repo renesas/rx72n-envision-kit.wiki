@@ -30,7 +30,7 @@
 
 # Set driver software/middle software with Smart Configurator (SC)
 ## Check BDF
-* Check that BDF```EnvisionRX72N``` is applied to the project. （Refer to [How to use Smart Configurator#Board setting](https://github.com/renesas/rx72n-envision-kit/wiki/スマート・コンフィグレータの使用方法#board_setting)）
+* Check that BDF```EnvisionRX72N``` is applied to the project. （Refer to [How to use Smart Configurator#Board setting](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#set-board)）
   * If it is not applied, refer to [How to use Smart Configurator#board setting](https://github.com/renesas/rx72n-envision-kit/wiki/how to use Smart Configurator#board_setting) 
 
 ## Add component
