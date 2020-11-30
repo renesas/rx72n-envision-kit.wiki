@@ -10,7 +10,7 @@
 # Boot e2 studio to generate new project
 * File -> New -> Project
     * Wizard -> C/C++ -> C/C++ Project -> Next
-        * All -> Renesas CC-RX C/C++ Executable Project
+        * All -> Renesas CC-RX C/C++ Executable Projecta
             * Project name = Input rx72n_envision_kit  -> Next
                 * Toolchain Settings
                     * RTOS -> FreeRTOS(Kernel Only)
@@ -25,7 +25,7 @@
                     * Check "use Smart Configurator" -> Exit
 
 # Perform setting with Smart Configurator
-* [Set clock](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#%E3%82%AF%E3%83%AD%E3%83%83%E3%82%AF%E8%A8%AD%E5%AE%9A)
+* [Set clock](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#set-clock)
 
 # By using FreeRTOS task and generating 0.1 second cycle interrupt, turn on and off the LED in 0.1 second cycle.
 ## Register task with Smart Configurator to generate code.
