@@ -1,6 +1,6 @@
 # <a name="purpose"></a>Purpose
 * Give an outline of how to use the open software for voice editing, [Audacity](https://www.audacityteam.org/) for voice editing
-  * As Audacity is used for checking operation of [1+SSI+Voice playback/record](https://github.com/renesas/rx72n-envision-kit/wiki/1-SSI-%E9%9F%B3%E5%A3%B0%E5%86%8D%E7%94%9F%E9%8C%B2%E9%9F%B3), describe the items necessary to check the operation
+  * As Audacity is used for checking operation of [[1+SSI+Audio playback and recording]]
 
 # <a name="summary"></a>The Outline of Audacity
 ## What is Audacity
@@ -18,7 +18,7 @@
   * Omit how to install Audacity
 
 ## <a name="sound_creation"></a>How to create sound
-* Create the sound which is equivalent to the sine wave for testing which is used in [1+SSI+Voice playback/record](https://github.com/renesas/rx72n-envision-kit/wiki/1-SSI-%E9%9F%B3%E5%A3%B0%E5%86%8D%E7%94%9F%E9%8C%B2%E9%9F%B3)
+* Create the sound which is equivalent to the sine wave for testing which is used in [[1+SSI+Audio playback and recording]]
   * Sine wave of 3.0kHz on the left, 1.5kHz on the right
   * Sampling frequency is 48kHz
   * Quantifying bit number is 24bit
@@ -95,3 +95,4 @@
 4. Specify`Encoding` as an option and press `Save`
 5. Enter a value of meta data tag as an option on the edit screen (not necessary to enter anything) and press `OK`. 
 6. Check that WAV file is created
+
