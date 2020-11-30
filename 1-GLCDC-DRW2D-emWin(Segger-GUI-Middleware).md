@@ -33,16 +33,17 @@
 
 # <a name="circuit"></a>Check circuit
 * Check the LCD related circuits as described below.
-## LCD graphic LCD controller (GLCDC)
+## LCD graphic controller (GLCDC)
 * 4.3 inch WQVGA TFT-LCD is installed in RX72N Envision Kit.
   * Output data format is RGB565 format （Paralle,16bit）
     * RGB565 is a format to express colors with the total 16bit(65,536 colors) of 5bit of R/B and 6bit of G.
       * By the way, the reason why G is 1bit larger than R or B is that green is the color which reacts to the human eyes most easily.
   * In the case of RGB565, the pin which outputs data to LCD （LCD signal output pin） is 16bit bus of LCD_DATA15 to LCD_DATA0.
     > Refer to (3) of 51.1.5 of RX72N [Hardware manual（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824)
-    * However, if comparing the circuit diagram with (3) of 51.1.5 of RX72N hardware manual,<br>
-      * これはGLCDCのB/R入れ替え機能を使用し、色をUse a function to switch B/R of GLDC, and color
-      * 仮にB/R入れ替え機能を使用しない場合、本来意図するIf B/R switching function is not used, originally intends
+    * However, the pixel array of GLCDC has two types, R-G-B and B-G-R. By using the function to switch B/R, pixel array ordering can be switched. 
+      * Data pins of LCD （LCD_DATA_11~LCD_DATA_15） function as color data output pin of R in the case of R-G-B pixel array, and as color data output pin of B in the case of B-G-R pixel array.
+      * Data pins of LCD （LCD_DATA_0~LCD_DATA_4）function as color data output pin of B in the case of R-G-B pixel array, and as color data output pin of R in the case of B-G-R pixel array.
+      * Refer to “The bit position of LCD signal in parallel RGB(565) format” in RX72N hardware manual 47.1.5 (3) for details.
   * Also, panel clock output pin （LCD_CLK） and synchronous signal output pin （LCD_TCON3～LCD_TCON0） are used.
     > Refer to table 51.2 of 51.1 of RX72N [Hardware manual（R01UH0824xxxxxx）](https://www.renesas.com/search/keyword-search.html#q=R01UH0824).
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/096_circuit_glcdc.png" width="480px" target="_blank"></a>
