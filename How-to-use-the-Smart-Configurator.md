@@ -77,12 +77,12 @@
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" width="480px" target="_blank"></a>
 #### <a name="recovery_for_missing_fit"></a>How to solve the situation when your intended FIT module is not displayed.
  * ```Select ```basic setting``` in ```Select software component```window, and check ```Display all FIT modules```
- * If your intended FIT module is not displayed by following the above step, check if the module exists in [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#stored_fit_folder)or not.
-     1. Access [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#stored_fit_folder)にアクセスする
+ * If your intended FIT module is not displayed by following the above step, check if the module exists in [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module)or not.
+     1. Access [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module)
      2. Check that the intended FIT module exists in this file path        
      3. If it exists, reboot IDE, while SC is closed, and check again if your intended module exists or not.
      4. If it does not exist, [Obtain](#rdp) your intended FIT module from [RX Driver Package (RDP)](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)
-     5. Copy the FIT module obtained in the above step to [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#stored_fit_folder).
+     5. Copy the FIT module obtained in the above step to [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module).
      6. After closing SC, boot IDE and check again if your intended module is displayed or not. 
 #### <a name="stored_fit_folder"></a>Save destination folder of FIT module
 * FIT module displayed in component adding operation refers to the following folder (Save destination folder of FIT module)
