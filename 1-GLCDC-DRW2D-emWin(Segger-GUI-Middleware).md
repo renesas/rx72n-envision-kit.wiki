@@ -54,7 +54,7 @@
 
 # Check BDF
 * Check that BDF`EnvisionRX72N` is applied to the project
-  * Refer to [How to use Smart Configurator#Board setting](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#board_setting)
+  * Refer to [How to use Smart Configurator#Board setting](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#set-board)
   * If it is not applied, see the above link for how to handle this.
 
 # Set driver software/middle software with QE for Display
@@ -69,10 +69,10 @@
 ## Set LCD controller
 * Describe how to set LCD controller below.
   * Install LCD controller （GLCDC FIT module）into the project with Smart Configurator (SC)
-    * Open SC and [Add component](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#add_component), `r_glcdc_rx`
+    * Open SC and [Add component](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#add-component), `r_glcdc_rx`
       * If an error occurs due to FIT module dependency, the version of FIT modules might not be appropriate.
-        * According to the error content, [Change version](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#change_component_version) of FIT modules.
-    * Execute [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#code_generation) of SC temporarily.
+        * According to the error content, [Change version](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#change-the-version-of-component) of FIT modules.
+    * Execute [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#add-component) of SC temporarily.
   * Check that `LCD main RX (QE)` -> `LCInstall D controller` -> `Has been installed`.
   * Perform the LCD controller setting `LCD main RX (QE)` -> `Adjust LCD display` -> `Adjust display timing`
     * Since an error occurs with default "timing setting", clear the error.
@@ -80,7 +80,7 @@
       
       * Perform the setting in which refresh rate [Hz] and horizontal frequency [kHz]` meet each value which can be set, and `difference` becomes 0.0. (Example is shown below)
         * `PLL circuit frequency[MHz]`：`240`
-          * Change PLL circuit frequency to the same value as [Clock setting](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#clock_setting) of SC.
+          * Change PLL circuit frequency to the same value as [Clock setting](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#set-clock) of SC.
             * ★Future improvement★ Plan to improve to be able to automatically obtain values from the clock setting of SC.
         * `Panel clock frequency [MHz]`：`10.000000`
           * Set panel clock frequency to the value less than PCLKA
@@ -94,14 +94,14 @@
        * Output destination of default is directly under `.\rx72n_envision_kit\src`.
        * By checking `Specify folder` and executing `Output file`, you can select output destination.
        * However, avoid locating it under `.\rx72n_envision_kit\src\smc_gen`.
-         * This is because the outputted file could be deleted by [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#code_generation) of SC.
+         * This is because the outputted file could be deleted by [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#generate-code) of SC.
      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/085_qe_main2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/085_qe_main2.png" width="480px" target="_blank"></a>
 * Refer to `LCD main RX (QE)` -> `Install LCD controller` -> `How to install` for details of installing method.
 
 ## Set GUI drawing tool
 * Describe how to set GUI drawing tool below.
   * Introduce GUI drawing tool （emWin FIT module） into the project using SC.
-    * Open SC and [Add component](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#add_component),`r_emwin_rx`.
+    * Open SC and [Add component](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#add-component),`r_emwin_rx`.
       * FIT module which has dependency with emWin FIT is automatically added to the project by SC function.
         * r_cmt_rx
         * r_dmaca_rx
@@ -110,8 +110,8 @@
         * r_gpio_rx
         * r_sci_iic_rx
       * If an error occurs due to FIT module dependency, the version of FIT modules might not be appropriate.
-        * According to the error content, [Change version](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#change_component_version) of FIT modules.
-    * Execute [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#code_generation) of SC
+        * According to the error content, [Change version](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#change-the-version-of-component) of FIT modules.
+    * Execute [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#generate-code) of SC
   * Check `LCD main RX (QE)` -> `Install GUI drawing tool` -> `Have been installed`
   * Perform the setting of emWin
     * `Frame buffer 2 address`：`0x00840000`
@@ -121,13 +121,13 @@
     * `Channel which is used in IIC`：`6`
     * `Use DRW2D`：`Use`
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/088_qe_emwin.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/088_qe_emwin.png" width="480px" target="_blank"></a>
-    * When using QE for Display, [Set component](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#component_setting) of SC regarding r_emwin_rx **is not required**
+    * When using QE for Display, [Set component](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#add-component) of SC regarding r_emwin_rx **is not required**
   * Generate the emWin setting file from **QE for Display**
      * Execute `LCD main RX (QE)` -> `Initial setting of GUI drawing tool` -> `Output file`
        * The output destination of default is directly under `.\rx72n_envision_kit\src`.
        * By checking `Specify file` and executing `Output file`, the output destination can be selected.
        * However, avoid putting under `.\rx72n_envision_kit\src\smc_gen`.
-         * This is because the outputted file can be deleted by [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#code_generation) of SC.
+         * This is because the outputted file can be deleted by [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#generate-code) of SC.
      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/086_qe_main3.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/086_qe_main3.png" width="480px" target="_blank"></a>
 * Refer to `LCD main RX (QE)` -> `Install GUI drawing tool` -> `how to install` for details of installing method.
 
@@ -167,7 +167,7 @@
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/092_emwin_pin_iic.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/092_emwin_pin_iic.png" width="480px" target="_blank"></a>
 
 ## Generate code
-* After all the settings mentioned above are completed, execute [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How to use Smart Configurator#code_generation) of SC.
+* After all the settings mentioned above are completed, execute [Generate code](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#generate-code) of SC.
 
 # Install GUI object with AppWizard.
 ## <a name="appwizard_install"></a>Install AppWizard
