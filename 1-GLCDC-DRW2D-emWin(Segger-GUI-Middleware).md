@@ -88,7 +88,7 @@
         * `HBP`：`54`
         * `HFP`：`20`
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/087_qe_lcd.png" width="480px" target="_blank"></a>
-    * When using QE for Display, [Set component](https://github.com/renesas/rx72n-envision-kit/wiki/How to use smart Configurator#component_setting) of SC regarding r_glcdc_rx **is not required**
+    * When using QE for Display, [Set component](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#add-component) of SC regarding r_glcdc_rx **is not required**
   * Generate the setting fie of LCD controller from **QE for Display**.
      * Execute `LCD main RX (QE)` -> `Adjust LCD display` -> `Output file`
        * Output destination of default is directly under `.\rx72n_envision_kit\src`.
