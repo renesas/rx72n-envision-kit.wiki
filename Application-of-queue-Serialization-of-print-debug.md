@@ -26,14 +26,14 @@
     * Give semaphore when callback transmission complete notice of SCI, and release wait state.
 
 # Check circuit
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI#%E5%9B%9E%E8%B7%AF%E7%A2%BA%E8%AA%8D)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI_#check-circuit)
 
 # Set SCI driver software with Smart Configurator
 ## Add component
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI#%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E8%BF%BD%E5%8A%A0)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI_#add-component)
 ## Set component
 * r_sci_rx
-    * [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI#r_sci_rx)
+    * [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI_#r_sci_rx)
     * Enable "setting to generate interrupt when transmission completes" as setting not included in the above reference.
         * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/062_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/062_e2_studio_sc.png" width="480px" target="_blank"></a>
 * FreeRTOS_Object
@@ -52,7 +52,7 @@
         * Enter 256 in Item Size.
             * Setting to make up to sixteen queues with 256 character data.
 # Pin setting
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI#%E7%AB%AF%E5%AD%90%E8%A8%AD%E5%AE%9A)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/1-SCI_#pin-setting)
 
 # print_task.c coding
 ```print_task.c
@@ -160,7 +160,7 @@ void task_3(void * pvParameters)
 /* End user code. Do not edit comment generated here */
 ```
 # Adjust heap capacity
-* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E3%83%92%E3%83%BC%E3%83%97%E5%AE%B9%E9%87%8F%E3%82%92%E8%AA%BF%E6%95%B4%E3%81%99%E3%82%8B)
+* [Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28FreeRTOS%28Kernel-Only%29%29#adjust-heap-capacity)
 
 # Check operation
 * Boot Teraterm on Windows PC and select COM port (COMx: RSK USB Serial Port(COMx)) to connect
@@ -176,7 +176,7 @@ void task_3(void * pvParameters)
             * Transmission: CR+LF
         * Local echo
             * Uncheck the box
-* Execution：[Reference](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
+* Execution：[Reference](https://github.com/renesas/rx72n-envision-kit/wiki/Generate-new-project-%28bare-metal%29#check-operation)
 * Check that the following log is outputted every second
 ```
 task_2: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
