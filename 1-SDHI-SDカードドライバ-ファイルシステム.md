@@ -738,3 +738,8 @@ End TFAT sample.
 * 正確な日時を取得する方法として、Simple Network Time Protocol(SNTP)が用いられる
 * SNTPを用いて[NICT Time Server](https://jjy.nict.go.jp/tsp/PubNtp/index.html)から日時を受信する方法は [AWSプロジェクトのデモ](https://github.com/renesas/rx72n-envision-kit/blob/master/vendors/renesas/boards/rx72n-envision-kit/aws_demos/application_code/renesas_code/sntp_task.c)を参照
   * ```sntp_task.c```の```sntp_task()```
+
+# 将来改善項目
+* SDカード検出の関数(R_SDC_SD_GetCardDetection())の実装がユーザ任せになっているため、SDカードドライバ内部で完結したほうがよい
+* 上記★にもあるが、CRC演算器を使えばもっと速くなるかもしれない
+  * ピンポイントでCRC演算器を使った実装をする前にTracealyzerを利用して実行状態のプロファイルを取り適切に最適化を目指す
