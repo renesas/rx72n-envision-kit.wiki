@@ -14,10 +14,11 @@ Welcome to the rx72n-envision-kit wiki!
     * Function for display using DRW2D, GLCDC
     * Function for display using emWin from Segger
 * You can add following demo by using firmware update feature
-    * Now developing following update firmware
+    * Already developed update firmware
         * Confirming Crypto performance of Trusted Secure IP (that can handle advanced key management mechanism) inside of RX72N chip
         * OTA Firmware update performance via Amazon Web Services includes update firmware 
         * Audio solution using D2 Audio chip(Renesas) MEMS mic
+    * Now developing following update firmware
         * Wireless LAN solution using ESP32(Espressif)
         * External storage solution using QSPI serial flash(Macrinix)
 * Please refer to FreeRTOS for Renesas info
