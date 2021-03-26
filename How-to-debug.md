@@ -44,6 +44,12 @@ git checkout 07469396d612f805ab158b5dae99a4d1bcea2aed
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/109_e2_studio_project_import.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/109_e2_studio_project_import.png" width="480px" target="_blank"></a>
 * Finish button
 
+# Confirm compiler setting
+* Please confirm your compiler CCRX is installed like:
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/110_e2_studio_project_build.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/110_e2_studio_project_build.png" width="480px" target="_blank"></a>
+* Please install CCRX if you would not select any version.
+    * https://www.renesas.com/software-tool/cc-compiler-package-rx-family
+
 # preparation
 * Turn off SW1-2 of RX72N Envision Kit (at the bottom of the board)
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/017_board_sw1.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/017_board_sw1.jpg" width="480px" target="_blank"></a>
