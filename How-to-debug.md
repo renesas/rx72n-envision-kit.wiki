@@ -40,6 +40,8 @@ git checkout 07469396d612f805ab158b5dae99a4d1bcea2aed
     * aws_demos
     * rx72n_boot_loader
     * segger_emwin_demos
+* Remove check box like:
+    * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/109_e2_studio_project_import.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/109_e2_studio_project_import.png" width="480px" target="_blank"></a>
 * Finish button
 
 # preparation
