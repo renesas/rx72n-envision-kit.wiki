@@ -19,6 +19,8 @@
 * スマートメータの要求仕様で頻出のAES-GCMアルゴリズムをサポート
 * ファームウェアのアップデートを安全に実行するための機能を提供
 * RXマイコンもしくはRE、RZ用のデバイスドライバにより簡単に制御可能
+* 米国標準技術研究所(NIST)の暗号モジュールの検定に合格できる水準のセキュリティ
+  * https://www.renesas.com/about/press-room/renesas-rx-mcu-becomes-world-s-first-general-purpose-mcu-obtain-cmvp-level-3-certification-under
 
 # Trusted Secure IPドライバ 鍵管理の概念
 * Trusted Secure IPではシステム上(RX72N上)およびソースコード上でユーザ鍵データを平文では扱わない特性を持たせている
