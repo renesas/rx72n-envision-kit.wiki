@@ -19,7 +19,7 @@
 * スマートメータの要求仕様で頻出のAES-GCMアルゴリズムをサポート
 * ファームウェアのアップデートを安全に実行するための機能を提供
 * RXマイコンもしくはRE、RZ用のデバイスドライバにより簡単に制御可能
-* 米国標準技術研究所(NIST)の暗号モジュールの検定に合格できる水準のセキュリティ
+* 米国標準技術研究所(NIST)の暗号モジュールの検定FIPS140-2 CMVP level3に合格できる水準のセキュリティ
   * ニュースリリース
     * https://www.renesas.com/about/press-room/renesas-rx-mcu-becomes-world-s-first-general-purpose-mcu-obtain-cmvp-level-3-certification-under
   * 合格証書
