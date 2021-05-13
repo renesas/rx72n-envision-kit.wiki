@@ -19,7 +19,7 @@
 * Supports AES-GCM algorithm which is common in smart meter's required specifications
 * Provides functions to securely perform firmware update
 * Can be controlled easily by RX MCUs or device drivers for RE or RZ.
-* Can satisfy the NIST: National Institute of Standards and Technology FIPS140-2 Cryptographic Module Validation Program (CMVP) requirements
+* Can satisfy the NIST: National Institute of Standards and Technology FIPS140-2 Cryptographic Module Validation Program (CMVP) level3 requirements
   * News release
     * https://www.renesas.com/about/press-room/renesas-rx-mcu-becomes-world-s-first-general-purpose-mcu-obtain-cmvp-level-3-certification-under
   * Validation result
