@@ -19,6 +19,11 @@
 * Supports AES-GCM algorithm which is common in smart meter's required specifications
 * Provides functions to securely perform firmware update
 * Can be controlled easily by RX MCUs or device drivers for RE or RZ.
+* Can satisfy the NIST: National Institute of Standards and Technology FIPS140-2 Cryptographic Module Validation Program (CMVP) requirements
+  * News release
+    * https://www.renesas.com/about/press-room/renesas-rx-mcu-becomes-world-s-first-general-purpose-mcu-obtain-cmvp-level-3-certification-under
+  * Validation result
+    * https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/3849
 
 # Concept of Trusted Secure IP driver key control
 * Trusted secure IP has a feature of not treating user key data as plaintext on the system (on RX72N) and on source code.
