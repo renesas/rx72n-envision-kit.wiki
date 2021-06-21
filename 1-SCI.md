@@ -121,7 +121,6 @@ void main(void)
     my_sci_config.async.stop_bits    = SCI_STOPBITS_1;
     my_sci_config.async.int_priority = 15; /* disable 0 - low 1 - 15 high */
 
-    R_Pins_Create();
     R_SCI_Open(SCI_CH2, SCI_MODE_ASYNC, &my_sci_config, sci_callback, &sci_handle);
     R_SCI_PinSet_SCI2();
 
@@ -226,7 +225,6 @@ void main(void)
     my_sci_config.async.stop_bits    = SCI_STOPBITS_1;
     my_sci_config.async.int_priority = 15; /* disable 0 - low 1 - 15 high */
 
-    R_Pins_Create();
     R_SCI_Open(SCI_CH2, SCI_MODE_ASYNC, &my_sci_config, sci_callback, &sci_handle);
     R_SCI_PinSet_SCI2();
 
