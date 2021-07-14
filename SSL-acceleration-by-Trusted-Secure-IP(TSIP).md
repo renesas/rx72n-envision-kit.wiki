@@ -14,4 +14,10 @@
 * In addition, when having MCU of 100 MHz class perform software processing of TLS communication, the maximum speed is several Mbps. However, it has been confirmed that by using Trusted Secure IP it can be accelerated to 40 Mbps.
   * Seeking to improve this by performing tuning
 
-# The following is under construction
+# Implementation method
+* We have prepared an application note that describes how to implement TSIP on Mbed TLS.
+  * https://www.renesas.com/software-tool/trusted-secure-ip-driver
+    * Trusted Secure IP driver for RX family (binary version) V1.12 or later includes a manual.
+      * \r20an0548jj0112-lib-rx-tsip-security\reference_documents\en
+        * r01an5880ej0100-rx-tsip.pdf
+          * RX Family Implementing TLS Using TSIP Driver
