@@ -55,4 +55,9 @@
 -->
 
 ## 実装方法
-* 現在、Mbed TLSへのTSIPの実装方法を記したアプリケーションノートを準備中です。
+* 現在、Mbed TLSへのTSIPの実装方法を記したアプリケーションノートを準備完了しました。
+  * https://www.renesas.com/software-tool/trusted-secure-ip-driver
+    * RXファミリ用 Trusted Secure IPドライバ（バイナリ版）V1.12以降に解説書が同梱されています
+      * \r20an0548jj0112-lib-rx-tsip-security\reference_documents\ja
+        * r01an5880jj0100-rx-tsip.pdf
+          * RXファミリ TSIPドライバを用いたTLS実装方法
