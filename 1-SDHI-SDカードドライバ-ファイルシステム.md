@@ -19,6 +19,8 @@
    * 本稿では、[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)で作成したLED0.1秒周期点滅プログラムにFATファイルシステムTFATを介してmicro SDカードと通信するためのコードを追加する形で実装する
   * 最新の[RX Driver Package](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)(FITモジュール)を使用すること
   * 事前にmicro SDカードをFAT32でフォーマットしておくこと
+* SDカードのSimplified Specについてその利用条件を把握しておくこと
+  * https://www.sdcard.org/downloads/pls/
 
 # <a name="circuit_SDHI"></a>回路確認
 * micro SD スロットはSDHI インタフェースを介してMCU と接続される
