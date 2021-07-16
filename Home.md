@@ -79,3 +79,13 @@ Welcome to the rx72n-envision-kit wiki!
 | v0.9.3 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/factory_image/v100_20200214/userprog.mot" download="userprog.mot" >userprog.mot</a> |
 
 * Please save as file with right click
+
+# Standalone Demo Firmware
+* How to write firmware = [[Revert to factory image]]
+  * Please exchange the word from "initial firmware" to "standalone demo firmware" when you read this link.
+
+| Name of demo firmware | Download | document | 
+| ------------- | ------------- | ------------- |
+| RX72N Envision kit を用いた 音声認識・発話および LCD 表示ソリューション | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/standalone_demo_firmware_image/voice_recognition_and_lcd/rx72n_voice_demo.mot" download="rx72n_voice_demo.mot" >rx72n_voice_demo.mot</a> | https://www.renesas.com/document/apn/1521346 | 
+
+* Please save as file with right click
