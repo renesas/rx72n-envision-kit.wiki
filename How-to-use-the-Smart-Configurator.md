@@ -22,6 +22,9 @@
 * In addition, designers with full knowledge of RX family products perform development and maintenance (continuous bug fix) of the driver software for RX family-mounted circuit, such as CMT, SCI, Ether, USB and SDHI with API design in “FIT module” format for major RX group  and distribute FIT module packaged by one as “RX Driver Package”
 * Therefore, users can focus on the application development without worrying about detailed hardware differences in RX family products and hardware errata information.
 
+# Generic document
+* https://www.renesas.com/document/apn/renesas-e-studio-smart-configurator-application-examples-cmt-ad-sci-dma-usb
+
 # <a name="how_to_use"></a>How to use
 ## <a name="creation_sc_project"></a>Create project with SC and boot SC
 ### <a name="creation_sc_project_e2"></a>In the case of e2 studio
