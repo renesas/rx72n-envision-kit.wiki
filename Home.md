@@ -62,6 +62,7 @@ Welcome to the rx72n-envision-kit wiki!
 
 | Firmware version | Download | Changes |
 | ------------- | ------------- | ------------- |
+| v1.0.6 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v106/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Fixed bug on Dataflash handling |
 | v1.0.5 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v105/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Enabled Amazon FreeRTOS system log |
 | v1.0.4 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v104/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Added TCP/IP benchmark |
 | v1.0.3 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v103/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Added dataflash all erase command |
