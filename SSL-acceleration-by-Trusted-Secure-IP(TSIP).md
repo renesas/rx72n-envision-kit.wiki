@@ -23,7 +23,20 @@
 * So TSIP is suitable for IoT device that has some limitation for about H/W resources etc.
 
 # Communication throughput example
-* aaa
+* Throughput is measuered at 1MB data transfer environment with typical cipher suite for SSL/TLS.
+  * TSIP on/off and up/down condition for each cuipher suite.
+  * Communication interface is Ethernet
+  * Average culculateted by 5 times for 1MB data transfer
+* 20 Mbps over throughput is confirmed by using TSIP
+  * It satisfies the use case that needs mass data transfer use case like OTA, movie transfer.
+  * SSL/TLS communication has bottoleneck that is block cipher and hash but TSIP can handle these algorithm with high-speed.
+* This result is measuerd on RX65N@120MHz
+
+|Cipher Suite|Block Cipher|Mbed TLS|Mbed TLS w/ TSIP|
+|---|---|---:|---:|
+|TLS_RSA_WITH_AES_128_CBC_SHA|128bit AES-CBC|Up: **6.4**Mbps <br> Down: **6.6**Mbps|Up: **25.0**Mbps <br> Down: **28.3**Mbps|
+|TLS_RSA_WITH_AES_256_CBC_SHA|256bit AES-CBC|Up: **5.5**Mbps <br> Down: **5.6**Mbps|Up: **24.2**Mbps <br> Down: **27.2**Mbps|
+|TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256|128bit AES-GCM|Up: **3.7**Mbps <br> Down: **3.8**Mbps|Up: **22.4**Mbps <br> Down: **29.5**Mbps|
 
 # Implementation method
 * We have prepared an application note that describes how to implement TSIP on Mbed TLS.
