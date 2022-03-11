@@ -11,8 +11,19 @@
             * This maintains the system in a safe condition, because even in a state in which memory dump can be executed from outside the chip due to software malfunction, only encoded "premaster secret" and "session key" exist on the memory.
 * Refer to the following page for a primitive mechanism and performance
     * https://github.com/renesas/rx72n-envision-kit/wiki/1-Trusted-Secure-IP-Driver#concept-of-trusted-secure-ip-driver-key-control
-* In addition, when having MCU of 100 MHz class perform software processing of TLS communication, the maximum speed is several Mbps. However, it has been confirmed that by using Trusted Secure IP it can be accelerated to 40 Mbps.
-  * Seeking to improve this by performing tuning
+
+# Combination with Mbed TLS
+* FreeRTOS with IoT Libraries (https://github.com/aws/amazon-freertos) uses 3rd party crypto library called Mbed TLS (https://tls.Mbed.org/).
+  * Mbed TLS is Open Source library can realize SSL/TLS encrypted communication, this license is managed by Arm.
+  * SSL/TLS is very famous as today, that can protect from interception, detect the falsificatoin and spoofing.
+  * SSL/TLS is used for AWS IoT connection.
+* No customized Mbed TLS can be used but customized Mbed TLS for TSIP has many merit.
+  * TSIP can accelarate the encryption/decryption, so reducing the time for SSL/TLS handshake and communication throughput.
+  * TSIP does not handle plain key so can protect user key from any threat.
+* So TSIP is suitable for IoT device that has some limitation for about H/W resources etc.
+
+# Communication throughput example
+* aaa
 
 # Implementation method
 * We have prepared an application note that describes how to implement TSIP on Mbed TLS.
