@@ -740,3 +740,8 @@ End TFAT sample.
 * Simple Network Time Protocol (SNTP) is used as a method to obtain the correct date.
 * Refer to [AWS project demo](https://github.com/renesas/rx72n-envision-kit/blob/master/vendors/renesas/boards/rx72n-envision-kit/aws_demos/application_code/renesas_code/sntp_task.c) for how to obtain date from [NICT Time Server](https://jjy.nict.go.jp/tsp/PubNtp/index.html) using SNTP.
   * ```sntp_task()```of```sntp_task.c```
+
+# Note
+* R_CMT_CreatePeriodic() 1st argument unit is Hz, this argument upper limit is different for each MCUs
+* So please adjusting by changing 1000000 -> 100000 (unit 1us -> 10us) for porting from this page's sample code to RX65N board etc.
+ 
