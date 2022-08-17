@@ -107,6 +107,7 @@ stored data into dataflash correctly.
 * Enter "dataflash write aws clientcertificate" press enter key
 * Shift to waiting for input
 * Input client certificate: Open client certificate（3axxxxxxxx-certificate.pem.crt） created with AWS IoT Core with text editor and copy and paste it on Tera Term
+  * NOTICE: Return code is only "LF".
 * Check that "stored data into dataflash correctly." is displayed.
 ```
 RX72N Envision Kit
@@ -124,6 +125,7 @@ stored data into dataflash correctly.
 * Enter "dataflash write aws codesignercertificate" and press "enter key"
 * Shift to waiting for input
 * Input certificate of public key to inspect code: Open （secp256r1.crt）in sample keyring of RX72N Envision Kit with text editor  and copy and paste on Tera Term.
+  * NOTICE: Return code is only "LF".
 *Check that "stored data into dataflash correctly" is displayed.
 ```
 $ dataflash write aws codesignercertificate
@@ -149,6 +151,7 @@ stored data into dataflash correctly.
 * Enter "dataflash write aws iotthingname <iot_thing_name>" and press enter key.
 * <iot_thing_name>  is the name of "thing" created below.
     * [Register device "thing" on AWS IoT](https://github.com/renesas/amazon-freertos/wiki/Register-device-to-AWS-IoT#register-your-device-thing-with-aws-iot)
+  * NOTICE: Return code is only "LF".
 * Check that "stored data into dataflash correctly." is displayed.
 ```
 $ dataflash write aws iotthingname rx72n_envision_kit
