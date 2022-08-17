@@ -90,6 +90,7 @@ IAMユーザコード署名オペレーションアクセスポリシー：rx72n
 * dataflash write aws clientprivatekeyと入力し、エンターキー
 * 入力待ちとなる
 * クライアント秘密鍵を入力: AWS IoT Core が生成したクライアント秘密鍵（3axxxxxxxx-private.pem.key）をテキストエディタで開きTera Termにコピー&ペースト
+  * 注意: 改行コードは "LF" のみである
 * stored data into dataflash correctly. と表示されればOK
 ```
 $ RX72N Envision Kit
@@ -107,6 +108,7 @@ stored data into dataflash correctly.
 * dataflash write aws clientcertificateと入力し、エンターキー
 * 入力待ちとなる
 * クライアント証明書を入力: AWS IoT Core が生成したクライアント証明書（3axxxxxxxx-certificate.pem.crt）をテキストエディタで開きTera Termにコピー&ペースト
+  * 注意: 改行コードは "LF" のみである
 * stored data into dataflash correctly. と表示されればOK
 ```
 RX72N Envision Kit
@@ -124,6 +126,7 @@ stored data into dataflash correctly.
 * dataflash write aws codesignercertificateと入力し、エンターキー
 * 入力待ちとなる
 * コード検証用公開鍵の証明書を入力: RX72N Envision Kitのサンプル鍵束にある（secp256r1.crt）をテキストエディタで開きTera Termにコピー&ペースト
+  * 注意: 改行コードは "LF" のみである
 * stored data into dataflash correctly. と表示されればOK
 ```
 $ dataflash write aws codesignercertificate
