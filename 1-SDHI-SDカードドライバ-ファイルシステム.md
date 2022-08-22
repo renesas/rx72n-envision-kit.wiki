@@ -51,7 +51,7 @@
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.png" width="480px" target="_blank"></a>
 * SDHI関連の端子を使用する設定にする
   * CLK, CMD, CD, WP, D0, D1, D2, D3端子を使用
-    > [補足] RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
+    * :point_right: [補足] RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
   
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.png" width="480px" target="_blank"></a>
 ### r_sys_time_rx
@@ -63,7 +63,7 @@
 ### r_tfat_driver_rx
 * TFAT driver I/F関連の設定を施す
   * SDカードに使用するドライブ数：1、SDカードに使用するドライブ：Drive 0
-      > [補足] TFATは、SDカード/USBメモリ/eMMCカード/Serial Flashメモリを最大10個まで同時接続できる（[参考](#TFAT_multi_connection)）
+    * :point_right: [補足] TFATは、SDカード/USBメモリ/eMMCカード/Serial Flashメモリを最大10個まで同時接続できる（[参考](#TFAT_multi_connection)）
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.png" width="480px" target="_blank"></a>
 ### r_tfat_rx
 * 無し
@@ -74,7 +74,7 @@
 ## 端子設定
 * RX72N マイコンは、1個の端子に複数機能が割り当たっているため、どの機能を使用するかの設定をソフトウェアにより施す必要がある
 * RX72N Envision KitのBDFを使用している場合、すでに端子を設定済みであるため、作業不要
-  > [補足] ただし、RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
+  * :point_right: [補足] ただし、RX72N Envision KIt にはWP端子が実装されていないが、使用する設定を行う
 
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" width="480px" target="_blank"></a>
 ## コード生成
@@ -621,7 +621,7 @@ End TFAT sample.
   * SDHI電源供給用端子の初期化```r_sdc_sdmem_demo_power_init()```
   * r_sdc_sdmem_rxの初期化
   * SDカード挿抜状態確認要求のための関数```set_status_sdc_detection()```を<br>周期実行ハンドラに登録```R_SYS_TIME_RegisterPeriodicCallback()```
-    > [補足] ```R_SYS_TIME_RegisterPeriodicCallback()```には最大30個の関数ポインタを登録可能
+    * :point_right: [補足] ```R_SYS_TIME_RegisterPeriodicCallback()```には最大30個の関数ポインタを登録可能
   * その他の初期化処理
 ## card_detection()関数
 * 以下の処理を実行する（ステータスが```REQUEST_SDC_DETECTION_TASK```時に実行される）
@@ -668,8 +668,7 @@ End TFAT sample.
   * eMMCカード
   * Serial Flashメモリ
 * USBメモリを接続するためには以下を変更する
-  > [補足]デモプロジェクト（ターゲットボードはRenesas Starter Kit+ for RX72M）を以下からダウンロードできる<br>
-    [オープンソースFAT ファイルシステム M3S-TFAT-Tiny モジュールFirmware Integration Technology](https://www.renesas.com/software/D4800306.html)
+  * :point_right: [補足] デモプロジェクト（ターゲットボードはRenesas Starter Kit+ for RX72M）を以下からダウンロードできる<br>[オープンソースFAT ファイルシステム M3S-TFAT-Tiny モジュールFirmware Integration Technology](https://www.renesas.com/software-tool/fat-file-system-m3s-tfat-tiny-rx-family)
     * TFAT driver FITのコンポーネント設定
       * ```Number of USB drivers```：```1```以上```10```以下（同時接続したいUSBメモリの数）
       * ```Memory Drive x```：```USB```
