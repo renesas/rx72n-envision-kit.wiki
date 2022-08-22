@@ -668,7 +668,7 @@ End TFAT sample.
   * eMMC card
   * Serial Flash memory
 * Change the following to connect the USB memory
-* :point_right: [Supplement] Demo project（Target board:Renesas Starter Kit+ for RX72M） can be downloaded from the webpage below <br>
+  * :point_right: [Supplement] Demo project（Target board:Renesas Starter Kit+ for RX72M） can be downloaded from the webpage below <br>
     [Open source FAT File system M3S-TFAT-Tiny module Firmware Integration Technology](https://www.renesas.com/software-tool/fat-file-system-m3s-tfat-tiny-rx-family)
     * Set TFAT driver FIT component
       * ```Number of USB drivers```：```1``` - ```10```（The number of USB memories which you want to connect at the same time）
