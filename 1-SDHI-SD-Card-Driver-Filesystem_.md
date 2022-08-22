@@ -671,7 +671,7 @@ End TFAT sample.
 * :point_right: [Supplement] Demo project（Target board:Renesas Starter Kit+ for RX72M） can be downloaded from the webpage below <br>
     [Open source FAT File system M3S-TFAT-Tiny module Firmware Integration Technology](https://www.renesas.com/software-tool/fat-file-system-m3s-tfat-tiny-rx-family)
     * Set TFAT driver FIT component
-      * ```Number of USB drivers```：```1```以上```10```以下（The number of USB memories which you want to connect at the same time）
+      * ```Number of USB drivers```：```1``` - ```10```（The number of USB memories which you want to connect at the same time）
       * ```Memory Drive x```：```USB```
       * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/075_setting_tfat_driver_usb.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/075_setting_tfat_driver_usb.png" width="480px" target="_blank"></a>
     * Set USB basic FIT component
@@ -687,20 +687,20 @@ End TFAT sample.
       * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/078_setting_pin_usb.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/078_setting_pin_usb.png" width="480px" target="_blank"></a>
 * Change the following to connect the eMMC card
     * Set TFAT driver FIT component
-      * ```Number of MMC drivers```：```1```以上```10```以下（The number of eMMC cards which you want to connect at the same time）
+      * ```Number of MMC drivers```：```1``` - ```10```（The number of eMMC cards which you want to connect at the same time）
       * ```Memory Drive x```：```MMC```
   * (Under construction)
 * Change the following to connect the Serial Flash memory
     * Set TFAT driver FIT component
-      * ```Number of Serial FLASH drivers```：```1```以上```10```以下（The number of Serial Flash memories which you want to connect at the same time)
+      * ```Number of Serial FLASH drivers```：```1``` - ```10```（The number of Serial Flash memories which you want to connect at the same time)
       * ```Memory Drive x```：```Serial FLASH```
   * (Under construction)
 * TFAT can connect one to 10 media (software specifications) such as SD card, USB memory and eMMC card at the same time.
   * Change the following to connect at the same time
     * TFAT FITの```ffconf.h```
-      * ```FF_VOLUMES```：```1```以上```10```以下（The number which you want to connect at the same time）
+      * ```FF_VOLUMES```：```1``` - ```10```（The number which you want to connect at the same time）
     * Set TFAT driver FIT component
-      * ```Number of xxx drivers```：```1```以上```10```以下（The number of storage media which you want to connect at the same time）
+      * ```Number of xxx drivers```：```1``` - ```10```（The number of storage media which you want to connect at the same time）
       * ```Memory Drive x```：```USB```、```SD memory card```、```MMC```、```USB mini```, or```Serial FLASH```
         （Storage media which are linked to drives）
       * The following is a setting example to connect two USBs and one SD card at the same time
