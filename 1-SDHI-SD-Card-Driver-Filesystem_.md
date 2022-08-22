@@ -51,7 +51,7 @@
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/070_setting_sdhi1.png" width="480px" target="_blank"></a>
 * Perform Setting to use SDHI related pins
   * Use CLK, CMD, CD, WP, D0, D1, D2, D3 pins
-    > [Supplement] Although WP pin is not installed in RX72N Envision Kit, perform the setting to use it.
+    * :point_right: [Supplement] Although WP pin is not installed in RX72N Envision Kit, perform the setting to use it.
   
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/071_setting_sdhi2.png" width="480px" target="_blank"></a>
 ### r_sys_time_rx
@@ -63,7 +63,7 @@
 ### r_tfat_driver_rx
 * Perform setting of TFAT driver I/F related
   * The number of drive which is used for SD card：1, The driver which is used for SD card：Drive 0
-      > [Supplement] TFAT can connect up to10 media such as SD card/USB memory/eMMC card/Serial Flash memory（[Reference](#TFAT_multi_connection)）
+    * :point_right: [Supplement] TFAT can connect up to10 media such as SD card/USB memory/eMMC card/Serial Flash memory（[Reference](#TFAT_multi_connection)）
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/073_setting_tfat_driver_sdc.png" width="480px" target="_blank"></a>
 ### r_tfat_rx
 * None
@@ -74,7 +74,7 @@
 ## Pin setting
 * Since RX72 MUC assigns multiple functions to one pin, you have to perform the setting of which function to be used with software.
 * When using BDF of RX72N Envision Kit, the setting has been already performed. You don't need to perform it.
-  > [Supplement] However, although WP pin is not installed in RX72N Envision Kit, perform the setting to use it.
+  * :point_right: [Supplement] However, although WP pin is not installed in RX72N Envision Kit, perform the setting to use it.
 
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/074_setting_pin_sdhi.png" width="480px" target="_blank"></a>
 ## Generate code
@@ -621,7 +621,7 @@ End TFAT sample.
   * Initialize SDHI power supplying pin ```r_sdc_sdmem_demo_power_init()```
   * Initialize r_sdc_sdmem_rx
   * Register the function to require SD card insertion and removal status check ```set_status_sdc_detection()``` on <br>Cycle Execution Handler ```R_SYS_TIME_RegisterPeriodicCallback()```.
-    > [Supplement] Up to 30 function pointers can be registered in ```R_SYS_TIME_RegisterPeriodicCallback()```
+    * :point_right: [Supplement] Up to 30 function pointers can be registered in ```R_SYS_TIME_RegisterPeriodicCallback()```
   * Another initialization processing
 ## card_detection() function
 * Execute the following processing（Executed during ```REQUEST_SDC_DETECTION_TASK``` status）
@@ -668,8 +668,8 @@ End TFAT sample.
   * eMMC card
   * Serial Flash memory
 * Change the following to connect the USB memory
-  > [Supplement] Demo project（Target board:Renesas Starter Kit+ for RX72M） can be downloaded from the webpage below <br>
-    [Open source FAT File system M3S-TFAT-Tiny module Firmware Integration Technology](https://www.renesas.com/software/D4800306.html)
+* :point_right: [Supplement] Demo project（Target board:Renesas Starter Kit+ for RX72M） can be downloaded from the webpage below <br>
+    [Open source FAT File system M3S-TFAT-Tiny module Firmware Integration Technology](https://www.renesas.com/software-tool/fat-file-system-m3s-tfat-tiny-rx-family)
     * Set TFAT driver FIT component
       * ```Number of USB drivers```：```1```以上```10```以下（The number of USB memories which you want to connect at the same time）
       * ```Memory Drive x```：```USB```
