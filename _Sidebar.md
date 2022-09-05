@@ -4,7 +4,7 @@
 1. [[Confirm factory image behavior]]
 1. [[Update firmware from SD card]]
 1. [[Revert to factory image]]
-# Additional
+# Functions that is available with updated F/W
 1. [[OTA via AWS with FreeRTOS]]
 1. [[Network Benchmark]]
 1. [[D2 audio]]
@@ -45,7 +45,7 @@
 1. [[初期ファームウェア動作確認方法]]
 1. [[SDカードを用いたファームアップデート方法]]
 1. [[初期ファームウェアに戻す方法]]
-# 追加情報
+# F/W更新で利用可能な機能
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
 1. [[ネットワークベンチマーク]]
 1. [[D2オーディオ活用]]
