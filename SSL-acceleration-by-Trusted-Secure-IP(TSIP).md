@@ -1,6 +1,7 @@
 # introduction
 * This page's contents are not implemented in F/W.
 * In future F/W can realize demo behavior and TLS communication benchmark, etc.
+* Not implemented into RX72N Envision Kit F/W, but unit function has been developed like:
 
 # outline
 * RX family has a model which installs security IP called Trusted Secure IP
