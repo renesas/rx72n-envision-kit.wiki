@@ -11,6 +11,7 @@
 1. [[MEMS mic]]
 1. [[ESP32]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
+# Command list
 1. [[Command list]]
 # For Developer
 ### initial firmware base
@@ -52,6 +53,7 @@
 1. [[MEMSマイク活用]]
 1. [[ESP32活用]]
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
+# コマンドリスト
 1. [[コマンドリスト]]
 # 開発者向け
 ### 初期ファームウェアベース
