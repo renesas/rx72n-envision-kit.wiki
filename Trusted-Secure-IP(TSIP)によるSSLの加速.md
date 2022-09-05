@@ -1,3 +1,7 @@
+# はじめに
+* 本項は未実装
+* 将来更新F/Wにて実現しデモ動作、TLS通信性能ベンチマーク等が可能なようにする
+
 # Trusted Secure IP(TSIP)の概要
 * RXファミリは Trusted Secure IP というセキュリティIPを搭載しているモデルがある
 * RX72N Envision Kit はそのモデルを採用している
