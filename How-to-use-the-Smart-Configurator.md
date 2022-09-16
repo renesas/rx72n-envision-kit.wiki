@@ -78,8 +78,8 @@
 3. Select component （FIT or CG）you want to add in the added window<br>（Can select several components by clicking while pressing Ctrl key）
 4. Check that the component which you added in the above step is displayed on ```Component``` pane on the left of SC screen.
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/069_setting_component.png" width="480px" target="_blank"></a>
-#### <a name="recovery_for_missing_fit"></a>How to solve the situation when your intended FIT module is not displayed.
- * ```Select ```basic setting``` in ```Select software component```window, and check ```Display all FIT modules```
+#### <a name="recovery_for_missing_fit"></a>How to solve the situation when your intended FIT module is not displayed
+ * Select ```basic setting``` in ```Select software component``` window, and check ```Display all FIT modules```
  * If your intended FIT module is not displayed by following the above step, check if the module exists in [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module)or not.
      1. Access [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module)
      2. Check that the intended FIT module exists in this file path        
@@ -105,7 +105,7 @@ Official document：[Firmware Integration Technology (FIT)](https://www.renesas.
 * [RX Driver Package (RDP)](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html) is a free package including BSP for RX MCUs, driver and middleware.
 * The above software is provided as [FIT module](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/fit.html).
 * The version of included FIT module varies with that of RDP.
-  * By clicking ```previous version information``` of  [bottom of the page](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html),you can refer to a link destination of the previous versions of RDP.
+  * By clicking ```previous version information``` of  [bottom of the page](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html), you can refer to a link destination of the previous versions of RDP.
   * To have Smart Configurator recognize the FIT module included in the previous RDP versions, you need to operate manually ⇒ [Save destination folder of #FIT module ](Save destination folder of #FIT module)
 * You can download RDP from SC（Note: only the latest version）
   1. ```Add component``` -> ```Download other software```
