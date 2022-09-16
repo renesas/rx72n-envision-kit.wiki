@@ -84,9 +84,12 @@
      1. Access [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module)
      2. Check that the intended FIT module exists in this file path        
      3. If it exists, reboot IDE, while SC is closed, and check again if your intended module exists or not.
-     4. If it does not exist, [Obtain](#rdp) your intended FIT module from [RX Driver Package (RDP)](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)
-     5. Copy the FIT module obtained in the above step to [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module).
-     6. After closing SC, boot IDE and check again if your intended module is displayed or not. 
+     4. If it does not exist, [import FIT module manually](#fit_import_manually)
+#### <a name="fit_import_manually"></a>How to import FIT module manually
+Official document：[Firmware Integration Technology (FIT)](https://www.renesas.com/us/en/software-tool/fit) -> [RX Family Manually Importing Firmware Integration Technology Modules](https://www.renesas.com/us/en/document/apn/rx-family-manually-importing-firmware-integration-technology-modules?language=en&r=485911)
+1. [Obtain](#rdp) your intended FIT module from [RX Driver Package (RDP)](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html)
+2. Copy the FIT module obtained in the above step to [Save destination folder of FIT module](https://github.com/renesas/rx72n-envision-kit/wiki/How-to-use-the-Smart-Configurator#save-destination-folder-of-fit-module).
+3. After closing SC, boot IDE and check again if your intended module is displayed or not. 
 #### <a name="stored_fit_folder"></a>Save destination folder of FIT module
 * FIT module displayed in component adding operation refers to the following folder (Save destination folder of FIT module)
   * The file path which is set in ```Add component``` -> ```Basic setting``` -> ```Module Download``` -> ```Location (RX)```
@@ -102,7 +105,7 @@
 * [RX Driver Package (RDP)](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html) is a free package including BSP for RX MCUs, driver and middleware.
 * The above software is provided as [FIT module](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/fit.html).
 * The version of included FIT module varies with that of RDP.
-  * By clicking ```previous version information``` of  [Center of the page](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html),you can refer to a link destination of the previous versions of RDP.
+  * By clicking ```previous version information``` of  [bottom of the page](https://www.renesas.com/products/software-tools/software-os-middleware-driver/software-package/rx-driver-package.html),you can refer to a link destination of the previous versions of RDP.
   * To have Smart Configurator recognize the FIT module included in the previous RDP versions, you need to operate manually ⇒ [Save destination folder of #FIT module ](Save destination folder of #FIT module)
 * You can download RDP from SC（Note: only the latest version）
   1. ```Add component``` -> ```Download other software```
