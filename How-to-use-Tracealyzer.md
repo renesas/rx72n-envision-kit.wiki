@@ -27,6 +27,7 @@
 # Example of setting for RX72N Envision Kit
 * dataflash write tracealyzerserveripaddress 192.168.1.210
 * dataflash write tracealyzerserverportnumber 12000
+* ![image](https://user-images.githubusercontent.com/37968119/190856509-adf63d75-8192-4ed9-9d32-3896893d85ab.png)
 
 # Example of setting for PC
 * ![image](https://user-images.githubusercontent.com/37968119/190856426-04e876d5-0030-4a14-a48f-4116cd94df31.png)
