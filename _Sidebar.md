@@ -7,11 +7,11 @@
 # Functions that is available with updated F/W
 1. [[OTA via AWS with FreeRTOS]]
 1. [[Network Benchmark]]
+1. [[How to use Tracealyzer]]
 1. [[D2 audio]]
 1. [[MEMS mic]]
 1. [[ESP32]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
-1. [[How to use Tracealyzer]]
 # Command list
 1. [[Command list]]
 # For Developer
@@ -49,11 +49,11 @@
 # F/W更新で利用可能な機能
 1. [[AWSとFreeRTOSを用いたOTAによるファームアップデート方法]]
 1. [[ネットワークベンチマーク]]
+1. [[Tracealyzer使用方法]]
 1. [[D2オーディオ活用]]
 1. [[MEMSマイク活用]]
 1. [[ESP32活用]]
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
-1. [[Tracealyzer使用方法]]
 # コマンドリスト
 1. [[コマンドリスト]]
 # 開発者向け
