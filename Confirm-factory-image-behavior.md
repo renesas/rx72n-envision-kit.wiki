@@ -52,6 +52,7 @@
         * Please refer to [[Update firmware from SD card]] for more details
         * Push [next] button
 * Serial terminal demo (followings are options)
+    * This demo display does not exist in later firmware version v2.0.0. But serial terminal alive in background.
     * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/008_board_serial_terminal.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/008_board_serial_terminal.jpg" width="480px" target="_blank"></a>
         * Connect CN8(USB Micro-B) to USB port(PC, etc) using USB cable
             * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/009_board_serial_terminal2.jpg" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/009_board_serial_terminal2.jpg" width="480px" target="_blank"></a>
