@@ -62,6 +62,7 @@ Welcome to the rx72n-envision-kit wiki!
 
 | Firmware version | Download | Changes |
 | ------------- | ------------- | ------------- |
+| v2.0.0 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v200/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Updated Amazon FreeRTOS to 202203.00<br>(2)Added Tracealyzer lib<br>(3)Exchange SNTP client lib to AWS one<br>(4)Update emWin lib supports AppWizard project |
 | v1.0.6 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v106/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Fixed bug on Dataflash handling |
 | v1.0.5 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v105/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Enabled Amazon FreeRTOS system log |
 | v1.0.4 | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/updata/v104/userprog.rsu" download="userprog.rsu" >userprog.rsu</a> | (1)Added TCP/IP benchmark |
