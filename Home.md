@@ -31,6 +31,7 @@ Welcome to the rx72n-envision-kit wiki!
 # Additional
 1. [[OTA via AWS with FreeRTOS]]
 1. [[Network Benchmark]]
+1. [[How to use Tracealyzer]]
 1. [[D2 audio]]
 1. [[MEMS mic]]
 1. [[ESP32]]
@@ -40,7 +41,6 @@ Welcome to the rx72n-envision-kit wiki!
 ### initial firmware base
 1. [[How to debug]]
 1. [[Custom firmware]]
-1. [[How to use Tracealyzer]]
 1. [[Trouble Shooting]]
 ### new project base (bare metal)
 1. [[Generate new project (bare metal)]]
