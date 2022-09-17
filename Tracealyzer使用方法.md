@@ -23,9 +23,12 @@
 * RX72N Envision KitはTracealyzerデータの出力先のPCと通信するため、PCのIPアドレスとポート番号を知る必要がある
   * コマンドレスポンスによりこれらの設定値をRX72N Envision Kitに書き込むことができる
 
-# 設定コマンド例
+# 設定例(RX72N Envision Kit)
 * dataflash write tracealyzerserveripaddress 192.168.1.210
 * dataflash write tracealyzerserverportnumber 12000
+
+# 設定例(PC)
+* ![image](https://user-images.githubusercontent.com/37968119/190856426-04e876d5-0030-4a14-a48f-4116cd94df31.png)
 
 # 動作している様子
 * ![image](https://user-images.githubusercontent.com/37968119/190855728-53eb5c33-51c3-4d99-89f1-4b8fd3d59e39.png)
