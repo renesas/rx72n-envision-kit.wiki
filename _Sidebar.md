@@ -11,13 +11,13 @@
 1. [[MEMS mic]]
 1. [[ESP32]]
 1. [[SSL acceleration by Trusted Secure IP(TSIP)]]
+1. [[How to use Tracealyzer]]
 # Command list
 1. [[Command list]]
 # For Developer
 ### initial firmware base
 1. [[How to debug]]
 1. [[Custom firmware]]
-1. [[How to use Tracealyzer]]
 1. [[Design memo]]
 1. [[Trouble Shooting]]
 ### new project base (bare metal)
@@ -53,13 +53,13 @@
 1. [[MEMSマイク活用]]
 1. [[ESP32活用]]
 1. [[Trusted Secure IP(TSIP)によるSSLの加速]]
+1. [[Tracealyzer使用方法]]
 # コマンドリスト
 1. [[コマンドリスト]]
 # 開発者向け
 ### 初期ファームウェアベース
 1. [[デバッグ方法]]
 1. [[ファームウェアをカスタムする方法]]
-1. [[Tracealyzer使用方法]]
 1. [[設計メモ]] 
 1. [[トラブルシューティング]]
 ### 新規プロジェクトベース(ベアメタル)
