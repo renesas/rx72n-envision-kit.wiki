@@ -24,9 +24,12 @@
   * RX72N Envision Kit need to know PC IP address and port number to communicate with PC
     * We can input these setting value by using command response.
 
-# Example of setting commands
+# Example of setting for RX72N Envision Kit
 * dataflash write tracealyzerserveripaddress 192.168.1.210
 * dataflash write tracealyzerserverportnumber 12000
+
+# Example of setting for PC
+* ![image](https://user-images.githubusercontent.com/37968119/190856426-04e876d5-0030-4a14-a48f-4116cd94df31.png)
 
 # Execution behavior example
 * ![image](https://user-images.githubusercontent.com/37968119/190855728-53eb5c33-51c3-4d99-89f1-4b8fd3d59e39.png)
