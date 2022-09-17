@@ -13,7 +13,7 @@
     * Method of writing = [[Update firmware from SD card]]
 * Operation of command response has been checked
     * Refer to serial terminal demo in the following page
-        * [[Revert to factory image]]
+        * [[Confirm factory image behavior]]
 
 # Method to execute benchmark
 * Set RX72N Envision Kit to operating state
