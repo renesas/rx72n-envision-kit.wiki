@@ -13,7 +13,7 @@
     * Method of writing = [[Update firmware from SD card]]
 * Operation of command response has been checked
     * Refer to serial terminal demo in the following page
-        * [[Revert to factory image]]
+        * [[Confirm factory image behavior]]
 
 # Execution Behavior
 * Tracealyzer stores internal information of Realtime OS on RAM, output them by using UART, Ethernet, etc to outside of device and PC can receive them and PC can visualize this internal information.
