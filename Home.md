@@ -88,8 +88,9 @@ Welcome to the rx72n-envision-kit wiki!
   * Please exchange the word from "initial firmware" to "standalone demo firmware" when you read this link.
 
 | Name of demo firmware | Download | document | 
-| ------------- | ------------- | ------------- |
-| Voice recognition / speech and LCD solution using RX72N Envision kit | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/standalone_demo_firmware_image/voice_recognition_and_lcd/rx72n_voice_demo.mot" download="rx72n_voice_demo.mot" >rx72n_voice_demo.mot</a> | now proceeding upload process | 
+| Voice recognition / speech and LCD solution using RX72N Envision kit | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/standalone_demo_firmware_image/voice_recognition_and_lcd/rx72n_voice_demo.mot" download="rx72n_voice_demo.mot" >rx72n_voice_demo.mot</a> | [link](https://www.renesas.com/document/scd/voice-recognition-speech-and-lcd-solution-using-rx72n-envision-kit-rev100-sample-code?language=ja&r=1169186) | 
+| Using Quick-Connect IoT to Send Sensor Information to Amazon Web
+Services from RX72N Envision Kit Running FreeRTOS | Please download right side link and build it and write generated mot file | [link](https://www.renesas.com/document/scd/rx72n-group-using-quick-connect-iot-send-sensor-information-amazon-web-services-rx72n-envision-kit?language=ja&r=1169186)  | 
 
 * Please save as file with right click
 * Other sample code for RX72N Envision Kit exists on "document" table on following product page.
