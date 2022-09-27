@@ -92,3 +92,6 @@ Welcome to the rx72n-envision-kit wiki!
 | Voice recognition / speech and LCD solution using RX72N Envision kit | <a href="https://raw.githubusercontent.com/renesas/rx72n-envision-kit/master/bin/standalone_demo_firmware_image/voice_recognition_and_lcd/rx72n_voice_demo.mot" download="rx72n_voice_demo.mot" >rx72n_voice_demo.mot</a> | now proceeding upload process | 
 
 * Please save as file with right click
+* Other sample code for RX72N Envision Kit exists on "document" table on following product page.
+  * https://www.renesas.com/products/microcontrollers-microprocessors/rx-32-bit-performance-efficiency-mcus/rx72n-envision-kit-rx72n-envision-kit
+
