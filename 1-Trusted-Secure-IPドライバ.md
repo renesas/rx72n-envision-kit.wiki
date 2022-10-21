@@ -14,6 +14,8 @@
 # Trusted Secure IPの特長
 * 高速な暗号演算
     * 参考: [wolfSSL社によるベンチマーク](https://www.wolfssl.com/renesas-rx72n-envision-kit-supported/)
+* 低消費を実現できるシステム最適
+    * 参考: [スイス大学によるベンチマーク](https://digitalcollection.zhaw.ch/handle/11475/25777)
 * 高度なセキュリティ性を有する暗号機能を低コストで量産製品に組み込み可能
 * AES等の世界標準暗号アルゴリズムを高速に実行可能
 * スマートメータの要求仕様で頻出のAES-GCMアルゴリズムをサポート
