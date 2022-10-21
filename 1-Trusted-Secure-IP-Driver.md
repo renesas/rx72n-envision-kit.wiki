@@ -14,6 +14,8 @@
 # Trusted Secure IP features
 * High-speed cryptographic operation
     * Reference: [Benchmark by wolfSSL](https://www.wolfssl.com/renesas-rx72n-envision-kit-supported/)
+* Low-power consumption system
+    * Reference: [Benchmark by Zurich University](https://digitalcollection.zhaw.ch/handle/11475/25777)
 * Capable of embedding cryptographic functions with advanced security into mass-produced products at low cost.
 * Capable of executing cryptographic algorithm of the global standard such as AES.
 * Supports AES-GCM algorithm which is common in smart meter's required specifications
