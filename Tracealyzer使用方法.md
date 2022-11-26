@@ -34,3 +34,7 @@
 # 動作している様子
 * ![image](https://user-images.githubusercontent.com/37968119/190855728-53eb5c33-51c3-4d99-89f1-4b8fd3d59e39.png)
 
+# 参考
+* 本ページではRX72N Envision Kitのファームウェアに実装済のTracealyzerのライブラリ[Tracealyzer Recorder](https://github.com/percepio/TraceRecorderSource)の実装方法の説明を省略し、使用方法のみ解説している
+* 実装方法については以下で解説を行っている
+  * [[Tracealyzer Recorderの実装方法]]
