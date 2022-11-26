@@ -35,3 +35,8 @@
 # Execution behavior example
 * ![image](https://user-images.githubusercontent.com/37968119/190855728-53eb5c33-51c3-4d99-89f1-4b8fd3d59e39.png)
 
+# Reference
+* This page introduce only how to use, and this page omit introducing how to implement Tracealyzer Library: [Tracealyzer Recorder](https://github.com/percepio/TraceRecorderSource) that is implemented in RX72N Envision Kit firmware.
+* For how to implementation, please refer to following page.
+  * [[How to implement Tracealyzer Recorder]]
+
