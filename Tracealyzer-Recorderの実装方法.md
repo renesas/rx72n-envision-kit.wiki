@@ -12,7 +12,7 @@
 # 前提条件
 * [[Tracealyzer使用方法]] を完了すること
 * [[新規プロジェクト作成方法(FreeRTOS)]] を完了すること
-    * 本稿では、[[新規プロジェクト作成方法(FreeRTOS)]]で作成したLED0.1秒周期点滅プログラムに[Tracealyzer Recorder](Tracealyzer Recorder)を実装し[Tracealyzer](https://percepio.com/tracealyzer/)によるFreeRTOS内部動作状態のモニタを実現する
+    * 本稿では、[[新規プロジェクト作成方法(FreeRTOS)]]で作成したLED0.1秒周期点滅プログラムに[Tracealyzer Recorder](https://github.com/percepio/TraceRecorderSource)を実装し[Tracealyzer](https://percepio.com/tracealyzer/)によるFreeRTOS内部動作状態のモニタを実現する
     * なお、本稿の内容はRX72N Envision Kitを題材に解説しているが、RXファミリ全般で応用可能であり、モニタデータを出力する機能の端子設定等のボード依存の設定を[スマートコンフィグレータで設定変更](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)することで、任意のRXファミリのボードを題材とした解説としても利用可能である
 
 # 前提知識
