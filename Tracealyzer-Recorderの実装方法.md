@@ -23,10 +23,9 @@
 * モニタデータは 20-200 KB/s (160 - 1600 kbps) のレートで生成されると記載がある
   * 実際にいくつかのケースでどのくらいのレートが必要になるかを例示する
     * [RX72N@240MHzでFreeRTOSで0.1秒周期でLEDを点滅させるプログラム](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29)を実行した場合: 28.9 KB/s = 231.2 Kbps
-      * ![image](https://user-images.githubusercontent.com/37968119/204113118-bd12f48c-c9e2-4294-8991-924a0b3b3d81.png)
+      * ![image](https://user-images.githubusercontent.com/37968119/204113698-6731326c-ef8b-4882-b25c-cb0c379f078c.png)
     * [RX72N@240MHzでFreeRTOSで20個程度のタスクを並列で実行し画面表示機能を含むIoT装置的なシステムを実現するプログラム](https://github.com/renesas/rx72n-envision-kit/releases/tag/v2.0.0) : 224.8 KB/s = 1798.4 Kbps
-      * 
-![image](https://user-images.githubusercontent.com/37968119/204113298-c194cbe9-4599-4c30-ba1f-fb90ec2b0d05.png)
+      * ![image](https://user-images.githubusercontent.com/37968119/204113298-c194cbe9-4599-4c30-ba1f-fb90ec2b0d05.png)
 * 本稿で利用するモニタ用の通信路はUART(900 Kbps設定)なので、上記のうちこの数値を超える例の場合はUARTではモニタデータを出力しきれない
   * この場合、Tracealyzer画面上では `missed event` が検出され、モニタデータが欠落した状態となり、モニタ結果の正確さが損なわれる
   * よって、`missed event` が検出された際には、通信速度に余裕がある通信路に変更することを推奨する
