@@ -33,5 +33,5 @@
   * よって、`missed event` が検出された際には、通信速度に余裕がある通信路に変更することを推奨する
     * ネットワークスタックと高速な通信路(例えばEthernet)を利用するシステムの場合(例: [[新規プロジェクト作成方法(FreeRTOS(with IoT Libraries))]]) はこの問題が解消される
       * このケースの場合、ネットワークスタックと高速な通信路(例えばEthernet)を利用した[[複雑なシステムのTracealyzer Recorder実装方法]] 参照
-* なお、RX72N Envision Kitに標準で搭載されるUSBシリアル変換チップはボーレート上限が 115200 bps であるため、モニタデータの最小レートである20 KB/s (160 Kbps)を満たすことができないため、使えない
+* なお、RX72N Envision Kitに標準で搭載されるUSBシリアル変換チップはボーレート上限が 115200 bps であり、モニタデータの最小レートである20 KB/s (160 Kbps)を満たすことができないため、使えない
   * よって、高速な [USB-シリアル変換 PMODモジュール](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) をボード上のPMODコネクタに増設して利用することとする
