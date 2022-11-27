@@ -45,23 +45,8 @@
   * モニタするFreeRTOSのリソース(タスクやセマフォなど)の量やシステムコールを呼び出す頻度に依存して必要になるバッファ量を柔軟に調整するため、多めのサイズ設定としている
   * 必要に応じてヒープサイズは調整すること
     * ![image](https://user-images.githubusercontent.com/37968119/204114762-34e53536-c108-419a-83e9-6ff5e60aeaa2.png)
-* なお、メインタスク(rx72n_envision_kit.c) で必要なインクルードファイルがe2 studioのバージョンにより変わっており、e2 studio 2022-10 では[[新規プロジェクト作成方法(FreeRTOS)]] の記事に対し追加で `#include "r_smc_entry.h"` が必要なため、以下コードを参考に示す
 
-```c
-#include "FreeRTOS.h"
-#include "task.h"
-#include "r_smc_entry.h"
-void main_task(void *pvParameters)
-{
-
-	/* Create all other application tasks here */
-
-	while(1)
-	{
-		vTaskDelay(10);
-	}
-
-	vTaskDelete(NULL);
-
-}
-```
+# デバッガ設定と動作確認
+* [[新規プロジェクト作成方法(FreeRTOS)]]の[デバッガ設定](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E3%83%87%E3%83%90%E3%83%83%E3%82%AC%E8%A8%AD%E5%AE%9A)と[動作確認](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)の項目を実行
+  * なお、[デバッガ設定](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E3%83%87%E3%83%90%E3%83%83%E3%82%AC%E8%A8%AD%E5%AE%9A)の項目において、デバッガの設定項目の多く(メイン・クロック・ソース -> EXTAL に変更等)は、最新のe2 studio 2022-10 では自動化されており不要
+* 実機上の青色LEDが点滅することを確認する
