@@ -34,6 +34,7 @@
 1. [[Generate new project (FreeRTOS(Kernel Only))]]
 1. [[Application of queue Serialization of print debug]]
 1. [[How to implement Tracealyzer Recorder]]
+1. [[How to implement Tracealyzer Recorder for complex system]]
 ### new project base (FreeRTOS(with IoT Libaries))
 1. [[Generate new project (FreeRTOS(with IoT Libaries))]]
 ### development tool
@@ -77,6 +78,7 @@
 1. [[新規プロジェクト作成方法(FreeRTOS)]]
 1. [[queueの活用 printデバッグのシリアライズ]]
 1. [[Tracealyzer Recorderの実装方法]]
+1. [[複雑なシステムのTracealyzer Recorder実装方法]]
 ### 新規プロジェクトベース(FreeRTOS(with IoT Libaries))
 1. [[新規プロジェクト作成方法(FreeRTOS(with IoT Libraries))]]
 ### 開発ツール
