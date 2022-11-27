@@ -76,6 +76,7 @@ void led_task(void * pvParameters)
 * 従って以下のように無限ループ時にOSに制御を渡すための待ち状態を作り出す
 
 ```rx72n_envision_kit.c
+#include "r_smc_entry.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
