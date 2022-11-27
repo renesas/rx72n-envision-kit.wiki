@@ -18,7 +18,7 @@
     * 単にFreeRTOSやRXファミリの技術習得が目的の場合、RX72N Envision Kitより廉価に購入でき、かつ、マイコン機能を任意にボード外部に接続しやすい [RX-Family-Target-Board](https://www.renesas.com/products/microcontrollers-microprocessors/rx-32-bit-performance-efficiency-mcus/rx-family-target-board-target-board-rx-family) シリーズを推奨する
 
 # 前提知識
-* [[Tracealyzer使用方法]]の[動作解説](https://github.com/renesas/rx72n-envision-kit/wiki/Tracealyzer%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#%E5%8B%95%E4%BD%9C%E8%A7%A3%E8%AA%AC)で解説している情報
+* [[Tracealyzer使用方法]]の[動作解説](https://github.com/renesas/rx72n-envision-kit/wiki/Tracealyzer%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#%E5%8B%95%E4%BD%9C%E8%A7%A3%E8%AA%AC)で解説している内容を理解すること
 * Tracealyzer for FreeRTOSのTracealyzer Recorder部分の詳細な解説は以下ページが参考になる
   * https://percepio.com/docs/FreeRTOS/manual%20old/Recorder.html
 * いくつかのデータ取得方法があるが、本稿ではデバッグで最も強力なリアルタイムでFreeRTOS内部状態をモニタ出来る[Streaming mode](https://percepio.com/docs/FreeRTOS/manual%20old/Recorder.html#Trace_Recorder_Library_Streaming_Mode) を実装する
