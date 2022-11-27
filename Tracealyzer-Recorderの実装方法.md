@@ -5,7 +5,7 @@
     * [USB-シリアル変換 PMODモジュール](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) × 1 台
     * Windows PC × 1 台
         * Windows PC にインストールするツール
-            * [e2 studio 2022-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
+            * [e2 studio 2022-10](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.04以降
             * [Tracealyzer v4.6.6](https://percepio.com/tracealyzer/)
 * ![image](https://user-images.githubusercontent.com/37968119/204113795-2aa37adf-519e-458f-8ac3-9853ab41afb2.png)
