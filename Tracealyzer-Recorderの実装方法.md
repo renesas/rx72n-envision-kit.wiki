@@ -22,7 +22,7 @@
 * Tracealyzer for FreeRTOSのTracealyzer Recorder部分の詳細な解説は以下ページが参考になる
   * https://percepio.com/docs/FreeRTOS/manual%20old/Recorder.html
 * いくつかのデータ取得方法があるが、本稿ではデバッグで最も強力なリアルタイムでFreeRTOS内部状態をモニタ出来る[Streaming mode](https://percepio.com/docs/FreeRTOS/manual%20old/Recorder.html#Trace_Recorder_Library_Streaming_Mode) を実装する
-* モニタデータは 20-200 KB/s (160 - 1600 kbps) のレートで生成されると記載がある
+* モニタデータは 20-200 KB/s (160 - 1600 Kbps) のレートで生成されると記載がある
   * 実際にいくつかのケースでどのくらいのレートが必要になるかを例示する
     * [RX72N@240MHzでFreeRTOSで0.1秒周期でLEDを点滅させるプログラム](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29)を実行した場合: 28.9 KB/s = 231.2 Kbps
       * ![image](https://user-images.githubusercontent.com/37968119/204113698-6731326c-ef8b-4882-b25c-cb0c379f078c.png)
