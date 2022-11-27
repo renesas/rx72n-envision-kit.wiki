@@ -405,7 +405,7 @@ void main_task(void *pvParameters)
   * ![image](https://user-images.githubusercontent.com/37968119/204118353-e46cda67-05b0-4446-bb90-49bccf9261b2.png)
 * たとえば、以下ウィンドウではタスクスイッチおよびシステムコールの発行状況を完全にモニタすることができている
   * ![image](https://user-images.githubusercontent.com/37968119/204118401-00301ac2-42cc-4dee-906c-29c0ac6e4b49.png)
-    * 今回作成したシステムでは、led_taskが100msに1回、MAIN_TASKが10msに1回、TzCtrl(Tracealyzer用タスク)が1msに1回起動し、上記はこの3タスクが同時に起動されるタイミングをモニタしたものである
+    * 今回作成したシステムでは、led_taskが100msに1回、MAIN_TASKが10msに1回、TzCtrl(Tracealyzer用タスク)が2msに1回起動し、上記はこの3タスクが同時に起動されるタイミングをモニタしたものである
     * 優先度はMAIN_TASK(3) > led_task(1) == TzCtrl(1) となっており、led_taskの方が早く生成されるため、この通り起動されていることが分かる
     * なお、同一優先度のタスクがtimetick(通常1ms)の時間より処理が長引く場合、かつ、FreeRTOSConfig.h の `configUSE_PREEMPTION` がONの場合、timetick毎に同一優先度内で実行されるタスクが順繰りに切り替わる、いわゆる「ラウンドロビン」方式での実行となる
 
