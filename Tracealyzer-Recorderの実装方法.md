@@ -411,7 +411,9 @@ void main_task(void *pvParameters)
 
 # 最後に
 * 先述の通り、本稿での解説はSCIを1チャネルTracealyzerの為に占有してしまっている
-* 実システムで利用できるSCIチャネルが1チャネル減ってしまうことを意味するため、物理1チャネルに論理複数チャネルを重畳できるEthernet等をTracealyzer通信に利用することを推奨する
+* これは実システムで利用できるSCIチャネルが1チャネル減ってしまうことを意味するため、物理1チャネルに論理複数チャネルを重畳できるEthernet等をTracealyzer通信に利用することを推奨する
   * また、UARTの特性上1Mbps程度が通信速度の限界であるため、10タスク程度のモニタで限界となる可能性が高い
   * 複雑なシステムをモニタする場合もEthernet等をTracealyzer通信に利用することを推奨する
 * EthernetをTracealyzer通信に用いる方法は [[複雑なシステムのTracealyzer Recorder実装方法]] に記載するものとする <工事中>
+* また、RAファミリの場合は、SeggerのJlinkのRTT機能を活用したTracealyzerモニタ方法が、以下アプリケーションノートにより解説されている
+  * https://www.renesas.com/document/apn/renesas-ra-family-tracealyzer-freertos-debugging-application-note
