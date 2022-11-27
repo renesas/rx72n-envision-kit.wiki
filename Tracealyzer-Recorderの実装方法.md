@@ -8,6 +8,7 @@
             * [e2 studio 2022-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.04以降
             * [Tracealyzer v4.6.6](https://percepio.com/tracealyzer/)
+* ![image](https://user-images.githubusercontent.com/37968119/204113795-2aa37adf-519e-458f-8ac3-9853ab41afb2.png)
 
 # 前提条件
 * [[Tracealyzer使用方法]] を完了すること
