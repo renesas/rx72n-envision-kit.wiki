@@ -60,6 +60,9 @@
     * e2 studio のプロジェクトエクスプローラ上で「src」フォルダを右クリックし、「system explorer」を選択
       * ![image](https://user-images.githubusercontent.com/37968119/204117100-49526c08-f2b7-4fe2-acf7-d8d6d6b9aaa8.png)
         * Tracealyzerのヘルプから開いたTraceRecorderフォルダをすべて「src」フォルダにコピーする
+          * 補足:
+            * TraceRecoderフォルダは以下Percepio社のGitHubで同一のものが公開されている
+              * [Tracealyzer Recorder](https://github.com/percepio/TraceRecorderSource)
     * TraceRecorderフォルダは以下のようにプロジェクト登録される
       * エクスプローラ上でstreamports 以下はすべて消しておき、代わりに「Renesas_RX_UART」フォルダとその内部にconfigフォルダ、includeフォルダを作って、「trcStreamPort.c」「trcStreamPort.h」「trcStreamPortConfig.h」「Readme-Streamport.txt」をそれぞれ空のファイルを作って置いておく
         * ![image](https://user-images.githubusercontent.com/37968119/204117072-9a27f3ae-24c5-47f1-9f37-815add42f09b.png)
