@@ -387,3 +387,24 @@ void main_task(void *pvParameters)
 	vTaskDelete(NULL);
 }
 ```
+
+# Tracealyzer を起動し設定する
+* Recording Settings を選択
+  * ![image](https://user-images.githubusercontent.com/37968119/204118145-0fc12144-30a5-466c-8a63-5d4cbd0fa81e.png)
+    * 以下のように設定する
+      * ![image](https://user-images.githubusercontent.com/37968119/204118168-45eaca8f-9207-41d0-af5b-fcffe5fb3334.png)
+        * COMポートの番号は、RX72N Envision KitのPMODに接続されたUSBシリアル変換チップと対応するものを設定する
+* Record Streaming Trace を選択
+  * ![image](https://user-images.githubusercontent.com/37968119/204118191-e5ac33da-b677-4d62-815d-5f47317d74e8.png)
+    * Reconnect -> Start Session を選択し、Tracealyzer側を待ち状態にしておく
+      * ![image](https://user-images.githubusercontent.com/37968119/204118232-f475fbab-15ab-4704-8273-082f6647241d.png)
+
+# e2 studio でマイコンボード側のソフトウェアを動作状態にする
+* [動作確認](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95(%E3%83%99%E3%82%A2%E3%83%A1%E3%82%BF%E3%83%AB)#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)を参考に、ソフトウェアを動作状態にする
+* RX72N Envision KitとPC(Tracealyzer)の通信が始まり、FreeRTOSの内部状態がTracealyzer上で可視化される
+  * ![image](https://user-images.githubusercontent.com/37968119/204118353-e46cda67-05b0-4446-bb90-49bccf9261b2.png)
+* たとえば、以下ウィンドウではタスクスイッチおよびシステムコールの発行状況を完全にモニタすることができている
+  * ![image](https://user-images.githubusercontent.com/37968119/204118401-00301ac2-42cc-4dee-906c-29c0ac6e4b49.png)
+    * 今回作成したシステムでは、led_taskが100msに1回、MAIN_TASKが10msに1回、TzCtrl(Tracealyzer用タスク)が1msに1回起動し、上記はこの3タスクが同時に起動されるタイミングをモニタしたものである
+    * 優先度はMAIN_TASK(3) > led_task(1) == TzCtrl(1) となっており、led_taskの方が早く生成されるため、この通り起動されていることが分かる
+    * なお、同一優先度のタスクがtimetick(通常1ms)の時間より処理が長引く場合、かつ、FreeRTOSConfig.h の `configUSE_PREEMPTION` がONの場合、timetick毎に同一優先度内で実行されるタスクが順繰りに切り替わる、いわゆる「ラウンドロビン」方式での実行となる
