@@ -283,3 +283,107 @@ traceResult xTraceStreamPortInitialize(TraceStreamPortBuffer_t* pxBuffer);
 ```
 
 * Readme-Streamport.txt は空のままでよい
+* FreeRTOSConfig.h の一番下に#include "trcRecorder.h" を追加
+  * ![image](https://user-images.githubusercontent.com/37968119/204117285-b0caff92-ec22-439a-97f1-9d00a94219b4.png)
+* trcConfig.h を以下のように変更する
+  * #error ... の行をコメントアウト
+  * TRC_CFG_HARDWARE_PORT に TRC_HARDWARE_PORT_Renesas_RX600 を指定
+    * ![image](https://user-images.githubusercontent.com/37968119/204117311-d42a8320-58a3-4d75-a8fb-15b08eb01cd7.png)
+* trcKernelPortConfig.h を以下のように変更する
+  * TRC_CFG_RECORDER_MODEに TRC_RECORDER_MODE_STREAMING を指定
+  * TRC_CFG_FREERTOS_VERSION に TRC_FREERTOS_VERSION_10_4_1を指定 ⇒使用するFreeRTOSのバージョンに拠るので自分が使っているFreeRTOSのバージョンを確認し一致させること
+    * ![image](https://user-images.githubusercontent.com/37968119/204117327-7b20063f-0452-46e4-a527-dd51fbf7ff9c.png)
+* Tracealyzerのモニタデータ出力用のUARTの設定を行う
+  * スマートコンフィグレータでSCIのFITモジュールを追加/設定
+    * ![image](https://user-images.githubusercontent.com/37968119/204117372-89293061-0fef-4cc0-a8e5-0521fc5f007a.png)
+      * フィルタに「sci」を入力してもSCIのFITモジュールが表示されない場合は、「最新版のFITドライバとミドルウェアをダウンロードする」を選択する
+    * コンポーネントタブでSCIチャネル7を設定する
+      * RX72N Envision Kit のPMODのCN6を使用する
+        * ![image](https://user-images.githubusercontent.com/37968119/204117405-af5f7557-34f7-46c9-8548-e105a04dec7b.png)
+      * チャネル7の送信バッファの容量を80バイトから1024バイトに増やす
+        * ![image](https://user-images.githubusercontent.com/37968119/204117426-f871017b-585f-4665-9cbe-b5ef220786d9.png)
+      * チャネル7の送信バッファ空割り込みを使用する設定に変更する
+        * ![image](https://user-images.githubusercontent.com/37968119/204117437-3156b68c-d469-44ef-9e81-efdd10eecc6a.png)
+      * チャネル7をフロー制御無しUARTで利用するので、フロー制御用端子(RTS/CTS)を無効化し、送受信用端子(TxD/RxD)のみ有効にしておく
+        * ![image](https://user-images.githubusercontent.com/37968119/204117461-13dfa74a-280c-4d6f-9651-19324ce978f7.png)
+   * 端子タブでSCIチャネル7を設定する
+     * ![image](https://user-images.githubusercontent.com/37968119/204117541-290abb56-4ff8-49cb-9bd5-9803eea3fc31.png)
+* コンパイラ設定でTracealyzerに必要なインクルードパスを追加する
+  * プロジェクトエクスプローラでプロジェクト名「rx72n_envision_kit」を右クリックし、プロパティを選択
+    * ![image](https://user-images.githubusercontent.com/37968119/204117594-95fba065-a556-4cff-b8d8-f49296a3cb6e.png)
+      * C/C++ビルド -> 設定 -> ツール設定 -> Compiler -> ソース -> 追加 ボタンを押す
+        * ![image](https://user-images.githubusercontent.com/37968119/204117611-abdafb3c-7898-47e7-a5c7-90f4decc13c2.png)
+          * 以下5種類のパスを追加
+            * `"${workspace_loc:/${ProjName}/src/smc_gen/r_bsp/mcu/rx72n/register_access/ccrx}"`
+            * `"${workspace_loc:/${ProjName}/src/TraceRecorder/config}"`
+            * `"${workspace_loc:/${ProjName}/src/TraceRecorder/include}"`
+            * `"${workspace_loc:/${ProjName}/src/TraceRecorder/streamports/Renesas_RX_UART/config}"`
+            * `"${workspace_loc:/${ProjName}/src/TraceRecorder/streamports/Renesas_RX_UART/include}"`
+          * 注意
+            * `"${workspace_loc:/${ProjName}/src/smc_gen/r_bsp/mcu/rx72n/register_access/ccrx}"` は、スマートコンフィグレータによりコード生成が実行される度に削除されるため、都度復旧させる必要がある
+              * これはTracealyzerが旧来のレジスタアクセスファイル iodefine.h を参照しているためであり、プラットフォーム化された後([FIT](https://www.renesas.com/software-tool/fit)が適用されたRXv2世代以降)の platform.h を参照していないためである
+              * Tracealyzerを開発するPercepio社と協議し、プラットフォーム化された後の環境においては、 iodefine.h を読み込まないように大元のファイルを改良していただくよう交渉予定
+* FreeRTOS-Kernel の portmacro.h の実装がTracealyzerの呼び出しに対し不完全なため、修正する
+  * ![image](https://user-images.githubusercontent.com/37968119/204117844-48e52155-5b85-4a5a-8868-1156e10651fb.png)
+    * こちらは、AWS社管轄の[FreeRTOS-Kernelリポジトリ](https://github.com/FreeRTOS/FreeRTOS-Kernel)にAWS社と協議の後、プルリクエストを実施する予定
+
+```c
+    /* As this port allows interrupt nesting... */
+        static int32_t set_interrupt_mask_from_isr( void );
+        static int32_t set_interrupt_mask_from_isr( void )
+        {
+        	int32_t tmp = __get_ipl();
+        	__set_ipl( ( long ) configMAX_SYSCALL_INTERRUPT_PRIORITY );
+        	return tmp;
+        }
+        #define portSET_INTERRUPT_MASK_FROM_ISR()                              set_interrupt_mask_from_isr()
+        #define portCLEAR_INTERRUPT_MASK_FROM_ISR( uxSavedInterruptStatus )    set_ipl( ( long ) uxSavedInterruptStatus )
+```
+
+* FreeRTOSカーネル起動前のフック関数(freertos_start.cのProcessing_Before_Start_Kernel())にTracealyzerおよびSCIの初期化コードを仕込む
+  * ![image](https://user-images.githubusercontent.com/37968119/204117938-364a4079-33eb-43e4-b058-e2101f0748c1.png)
+
+```c
+#include "r_sci_rx_if.h"
+#include "r_sci_rx_pinset.h"
+
+static sci_cfg_t my_sci_config;
+sci_hdl_t sci_handle_tracealyzer;
+
+extern void sci_callback_tracealyzer(void *arg);
+
+void Processing_Before_Start_Kernel(void)
+{
+    BaseType_t ret;
+
+    /* Create all other application tasks here */
+    /* Set up the configuration data structure for asynchronous (UART) operation. */
+    my_sci_config.async.baud_rate    = 921600;
+    my_sci_config.async.clk_src      = SCI_CLK_INT;
+    my_sci_config.async.data_size    = SCI_DATA_8BIT;
+    my_sci_config.async.parity_en    = SCI_PARITY_OFF;
+    my_sci_config.async.parity_type  = SCI_EVEN_PARITY;
+    my_sci_config.async.stop_bits    = SCI_STOPBITS_1;
+    my_sci_config.async.int_priority = 15; /* disable 0 - low 1 - 15 high */
+
+    R_SCI_Open(SCI_CH7, SCI_MODE_ASYNC, &my_sci_config, sci_callback_tracealyzer, &sci_handle_tracealyzer);
+    R_SCI_PinSet_SCI7();
+
+    xTraceInitialize();
+```
+
+* mainタスク(rx72n_envision_kit.c)でTracealyzerの動作開始のコードを仕込む
+  * ![image](https://user-images.githubusercontent.com/37968119/204118013-21ec3072-c4c4-419c-a9b2-f70edfc3b7c1.png)
+
+```c
+void main_task(void *pvParameters)
+{
+	xTraceEnable(TRC_START);
+	/* Create all other application tasks here */
+	while(1)
+	{
+		vTaskDelay(10);
+	}
+	vTaskDelete(NULL);
+}
+```
