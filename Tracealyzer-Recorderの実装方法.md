@@ -408,3 +408,10 @@ void main_task(void *pvParameters)
     * 今回作成したシステムでは、led_taskが100msに1回、MAIN_TASKが10msに1回、TzCtrl(Tracealyzer用タスク)が1msに1回起動し、上記はこの3タスクが同時に起動されるタイミングをモニタしたものである
     * 優先度はMAIN_TASK(3) > led_task(1) == TzCtrl(1) となっており、led_taskの方が早く生成されるため、この通り起動されていることが分かる
     * なお、同一優先度のタスクがtimetick(通常1ms)の時間より処理が長引く場合、かつ、FreeRTOSConfig.h の `configUSE_PREEMPTION` がONの場合、timetick毎に同一優先度内で実行されるタスクが順繰りに切り替わる、いわゆる「ラウンドロビン」方式での実行となる
+
+# 最後に
+* 先述の通り、本稿での解説はSCIを1チャネルTracealyzerの為に占有してしまっている
+* 実システムで利用できるSCIチャネルが1チャネル減ってしまうことを意味するため、物理1チャネルに論理複数チャネルを重畳できるEthernet等をTracealyzer通信に利用することを推奨する
+  * また、UARTの特性上1Mbps程度が通信速度の限界であるため、10タスク程度のモニタで限界となる可能性が高い
+  * 複雑なシステムをモニタする場合もEthernet等をTracealyzer通信に利用することを推奨する
+* EthernetをTracealyzer通信に用いる方法は [[複雑なシステムのTracealyzer Recorder実装方法]] に記載するものとする <工事中>
