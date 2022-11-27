@@ -51,3 +51,17 @@
 * [[新規プロジェクト作成方法(FreeRTOS)]]の[デバッガ設定](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E3%83%87%E3%83%90%E3%83%83%E3%82%AC%E8%A8%AD%E5%AE%9A)と[動作確認](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)の項目を実行
   * なお、[デバッガ設定](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95%28FreeRTOS%29#%E3%83%87%E3%83%90%E3%83%83%E3%82%AC%E8%A8%AD%E5%AE%9A)の項目において、デバッガの設定項目の多く(メイン・クロック・ソース -> EXTAL に変更等)は、最新のe2 studio 2022-10 では自動化されており不要
 * 実機上の青色LEDが点滅することを確認する
+
+# Tracealyzer Recorder を e2 studio のプロジェクトに登録する
+* 大まかなメカニズム、データフローを理解する
+  * https://percepio.com/tracealyzer/freertostrace/gettingstarted-freertos/
+* TracealyzerのヘルプからTraceRecorderフォルダを開く
+  * ![image](https://user-images.githubusercontent.com/37968119/204116983-fac0b180-8d0b-4595-b24b-02016d4b39e7.png)
+    * e2 studio のプロジェクトエクスプローラ上で「src」フォルダを右クリックし、「system explorer」を選択
+      * ![image](https://user-images.githubusercontent.com/37968119/204117100-49526c08-f2b7-4fe2-acf7-d8d6d6b9aaa8.png)
+        * Tracealyzerのヘルプから開いたTraceRecorderフォルダをすべて「src」フォルダにコピーする
+    * TraceRecorderフォルダは以下のようにプロジェクト登録される
+      * エクスプローラ上でstreamports 以下はすべて消しておき、代わりに「Renesas_RX_UART」フォルダとその内部にconfigフォルダ、includeフォルダを作って、「trcStreamPort.c」「trcStreamPort.h」をそれぞれ空のファイルを作って置いておく
+        * ![image](https://user-images.githubusercontent.com/37968119/204117072-9a27f3ae-24c5-47f1-9f37-815add42f09b.png)
+
+
