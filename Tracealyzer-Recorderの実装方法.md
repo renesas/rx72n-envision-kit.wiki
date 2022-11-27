@@ -35,3 +35,33 @@
       * このケースの場合、ネットワークスタックと高速な通信路(例えばEthernet)を利用した[[複雑なシステムのTracealyzer Recorder実装方法]] 参照
 * なお、RX72N Envision Kitに標準で搭載されるUSBシリアル変換チップはボーレート上限が 115200 bps であり、モニタデータの最小レートである20 KB/s (160 Kbps)を満たすことができないため、使えない
   * よって、高速な [USB-シリアル変換 PMODモジュール](https://store.digilentinc.com/pmod-usbuart-usb-to-uart-interface/) をボード上のPMODコネクタに増設して利用することとする
+
+# プロジェクトを新規作成する
+* [[新規プロジェクト作成方法(FreeRTOS)]] を参考に e2 studio で新規プロジェクトを作成する
+* 利用するFreeRTOSのバージョンは 10.4.3-rx-1.0.6 とする
+  * ![image](https://user-images.githubusercontent.com/37968119/204114662-97e96be9-4e84-4a8a-abbf-0b900390b67a.png)
+* [[新規プロジェクト作成方法(FreeRTOS)]] の記事を作成した当時と比較し、ボードに依存する設定項目の多くが自動化されたため、[クロック設定](https://github.com/renesas/rx72n-envision-kit/wiki/%E3%82%B9%E3%83%9E%E3%83%BC%E3%83%88%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%95%E3%82%A3%E3%82%B0%E3%83%AC%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95#%E3%82%AF%E3%83%AD%E3%83%83%E3%82%AF%E8%A8%AD%E5%AE%9A) は不要になった
+* また、[[新規プロジェクト作成方法(FreeRTOS)]] ではヒープサイズを 8KB で設定しているが、Tracealyzerの利用時は 128KB 以上を推奨する
+  * モニタするFreeRTOSのリソース(タスクやセマフォなど)の量やシステムコールを呼び出す頻度に依存して必要になるバッファ量を柔軟に調整するため、多めのサイズ設定としている
+  * 必要に応じてヒープサイズは調整すること
+    * ![image](https://user-images.githubusercontent.com/37968119/204114762-34e53536-c108-419a-83e9-6ff5e60aeaa2.png)
+* なお、メインタスク(rx72n_envision_kit.c) で必要なインクルードファイルがe2 studioのバージョンにより変わっており、e2 studio 2022-10 では[[新規プロジェクト作成方法(FreeRTOS)]] の記事に対し追加で `#include "r_smc_entry.h"` が必要なため、以下コードを参考に示す
+
+```c
+#include "FreeRTOS.h"
+#include "task.h"
+#include "r_smc_entry.h"
+void main_task(void *pvParameters)
+{
+
+	/* Create all other application tasks here */
+
+	while(1)
+	{
+		vTaskDelay(10);
+	}
+
+	vTaskDelete(NULL);
+
+}
+```
