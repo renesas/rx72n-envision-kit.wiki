@@ -18,8 +18,8 @@
           * CC-RX V3.02以降
 
 # <a name="prerequisites"></a>前提条件
- * [新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)を完了すること
-   * 本稿では、[新規プロジェクト作成方法](https://github.com/renesas/rx72n-envision-kit/wiki/%E6%96%B0%E8%A6%8F%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E4%BD%9C%E6%88%90%E6%96%B9%E6%B3%95)で作成したLED0.1秒周期点滅プログラムに対し、以下の内容を追加する形で実装する
+ * [[新規プロジェクト作成方法(ベアメタル)]]を完了すること
+   * 本稿では、[[新規プロジェクト作成方法(ベアメタル)]]で作成したLED0.1秒周期点滅プログラムに対し、以下の内容を追加する形で実装する
       1. QE for Displayを活用し、GLCDドライバ、DRW2Dドライバ、emWinを手軽に組み込み/設定
       2. AppWizardを使用してGUIを設置
       3. GUIを制御するコードを追加
