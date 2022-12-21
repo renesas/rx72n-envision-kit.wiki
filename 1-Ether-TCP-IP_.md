@@ -128,6 +128,7 @@ PC---------------(LAN cable)------------+
 
 ```rx72n_envision_kit.c
 #include <stdio.h>
+#include <string.h> 
 
 #include "r_smc_entry.h"
 #include "platform.h"
@@ -139,6 +140,7 @@ PC---------------(LAN cable)------------+
 #include "Pin.h"
 #include "r_sci_rx_pinset.h"
 #include "r_ether_rx_pinset.h"
+#include "r_sys_time_rx_if.h"
 
 #if 1
 /* Please turn of this section if you would use old r_t4_rx. */
