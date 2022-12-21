@@ -139,6 +139,11 @@ PC---------------(LANケーブル)------------+
 #include "r_sci_rx_pinset.h"
 #include "r_ether_rx_pinset.h"
 
+#if 1
+/* Please turn of this section if you would use old r_t4_rx. */
+#include "r_tsip_rx_if.h"
+#endif
+
 #define DEBUG_PRINT 1
 
 void main(void);
