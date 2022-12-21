@@ -87,10 +87,17 @@ PC---------------(LAN cable)------------+
                 * https://github.com/renesas/rx-driver-package/blob/ebfbb6d89e6d4229a5ce524128499c9fe6b41377/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L484
 
 ### r_sys_time_rx
-* None
+* Setting is not necessary.
 
 ### r_t4_driver_rx
-* None
+* Setting is not necessary.
+
+### r_tsip_rx
+* Setting is not necessary.
+  * If user uses r_t4_rx v210 or later, r_t4_rx execute random number generation by using "Trusted Secure IP(TSIP)" on security IP inside of RX MCUs for the TCP sequence number generating process that needs some of randomness. 
+  * r_tsip_rx is generally provided as "library format" but user can get source code version, for this, please contact to Renesas customer support center.
+  * For Library version, all function would be linked (this issue would be fixed in future), this causes big ROM size needed.
+  * Please use source code version if you would consider mass-production that need ROM size optimization, etc.
 
 ## Pin setting
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" width="480px" target="_blank"></a>
@@ -153,6 +160,11 @@ void main(void)
     R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
     sci_cfg_t   my_sci_config;
     int32_t size;
+
+#if 1
+    /* Please turn of this section if you would use old r_t4_rx. */
+    R_TSIP_Open(NULL, NULL); 
+#endif
 
     /* Set up the configuration data structure for asynchronous (UART) operation. */
     my_sci_config.async.baud_rate    = 115200;
