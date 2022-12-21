@@ -12,8 +12,8 @@
                     * Tera Term -> 設定 -> 設定の読み込み -> TERATERM.INI を テキストエディタで開く -> 設定を変更 -> 保存 -> Tera Term再起動
 
 # 前提条件
-* [[新規プロジェクト作成方法]] を完了すること
-    * 本稿では、[[新規プロジェクト作成方法]]で作成したLED0.1秒周期点滅プログラムにSCI(Serial Communication Interface)のUARTモードを用いてPCと通信するためのコードを追加する形で実装する
+* [[新規プロジェクト作成方法(ベアメタル)]] を完了すること
+    * 本稿では、[[新規プロジェクト作成方法(ベアメタル)]]で作成したLED0.1秒周期点滅プログラムにSCI(Serial Communication Interface)のUARTモードを用いてPCと通信するためのコードを追加する形で実装する
 
 # 回路確認
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/033_board_usb_serial.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/033_board_usb_serial.png" width="480px" target="_blank"></a>
