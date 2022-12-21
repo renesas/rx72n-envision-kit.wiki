@@ -87,10 +87,16 @@ PC---------------(LANケーブル)------------+
                 * https://github.com/renesas/rx-driver-package/blob/ebfbb6d89e6d4229a5ce524128499c9fe6b41377/source/r_t4_driver_rx/r_t4_driver_rx_vx.xx/r_t4_driver_rx/src/t4_driver.c#L484
 
 ### r_sys_time_rx
-* 無し
+* 特に設定は不要
 
 ### r_t4_driver_rx
-* 無し
+* 特に設定は不要
+
+### r_tsip_rx
+* 特に設定は不要
+  * r_t4_rx の v210以降を利用すると、TCPシーケンス番号等の乱数性が必要な処理に対し、RXマイコン内蔵のセキュリティIP「Trusted Secure IP(TSIP)」を利用して乱数生成を実行する
+  * 輸出管理対象のデータの為ライブラリ配布になっているが、ルネサスのカスタマサポートセンタ経由でソースコードを入手可能
+  * ライブラリ版の場合、全機能がリンクされる（将来改善予定）ので、ROMが大量に消費されるので、量産製品向けなどにROMの利用状況を最適化する等が必要な場合はソースコード版の利用を推奨する
 
 ## 端子設定
 * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/066_e2_studio_sc.png" width="480px" target="_blank"></a>
@@ -153,6 +159,11 @@ void main(void)
     R_CMT_CreatePeriodic(10, cmt_callback, &cmt_channel);
     sci_cfg_t   my_sci_config;
     int32_t size;
+
+#if 1
+    /* Please turn of this section if you would use old r_t4_rx. */
+    R_TSIP_Open(NULL, NULL); 
+#endif
 
     /* Set up the configuration data structure for asynchronous (UART) operation. */
     my_sci_config.async.baud_rate    = 115200;
