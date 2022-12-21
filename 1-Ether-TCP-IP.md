@@ -142,7 +142,7 @@ PC---------------(LANケーブル)------------+
 #include "r_sys_time_rx_if.h"
 
 #if 1
-/* Please turn of this section if you would use old r_t4_rx. */
+/* Please turn off this section if you would use old r_t4_rx. */
 #include "r_tsip_rx_if.h"
 #endif
 
@@ -168,7 +168,7 @@ void main(void)
     int32_t size;
 
 #if 1
-    /* Please turn of this section if you would use old r_t4_rx. */
+    /* Please turn off this section if you would use old r_t4_rx. */
     R_TSIP_Open(NULL, NULL); 
 #endif
 
