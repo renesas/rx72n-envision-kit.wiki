@@ -33,7 +33,8 @@
 
 # 動作している様子
 * 動画
-  * [[![](https://user-images.githubusercontent.com/37968119/190855728-53eb5c33-51c3-4d99-89f1-4b8fd3d59e39.png)](https://user-images.githubusercontent.com/37968119/tracealyzer_demo.mp4)](https://github.com/renesas/rx72n-envision-kit#tracealyzer-demo-on-rx72n-envision-kit)
+
+https://github.com/renesas/rx72n-envision-kit/assets/37968119/26790de7-03f8-4235-94a4-0f3afd66e6d4
 
 # 参考
 * 本ページではRX72N Envision Kitのファームウェアに実装済のTracealyzerのライブラリ[Tracealyzer Recorder](https://github.com/percepio/TraceRecorderSource)の実装方法の説明を省略し、使用方法のみ解説している
