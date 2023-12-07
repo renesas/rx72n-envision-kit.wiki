@@ -202,14 +202,14 @@
   1. `Resource`(`Text`, `Fonts`, `Images`, `Variables`)を登録する
   2. GUIオブジェクトを配置/設定する
      1. `Add objects`ペインから配置したいオブジェクトを選択する
-     2. `Hierarchc tree`ペインに選択したオブジェクトが追加されたことを確認する
-     3. `Hierarchc tree`ペインでオブジェクトの階層を変更する
-     4. `Hierarchc tree`ペインでオブジェクトの位置や大きさを変更する
+     2. `Hierarchic tree`ペインに選択したオブジェクトが追加されたことを確認する
+     3. `Hierarchic tree`ペインでオブジェクトの階層を変更する
+     4. `Hierarchic tree`ペインでオブジェクトの位置や大きさを変更する
      5. `Properties`ペインでオブジェクトのプロパティを変更する
   3. `Interactions`ペインでオブジェクトのイベント及びイベントハンドラ（Slot）を登録する
   4.  `File` -> `Export & Save`を実行し、ソースコードを出力する
      * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/097_appwizard_flow.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/097_appwizard_flow.png" width="480px" target="_blank"></a>
-* `Hierarchc tree`のトップにはオブジェクト`Screen`を必ず配置すること
+* `Hierarchic tree`のトップにはオブジェクト`Screen`を必ず配置すること
 
 #### `Resource` 登録
 ##### <a name="text_definition"></a>`Text` リソース
@@ -221,7 +221,7 @@
 ##### `Screen` オブジェクト
 * まず最初にオブジェクト`Screen`を配置する
   * `Add objects` -> `Screen`を選択する
-  * `Hierarchc tree`のトップにオブジェクト`Screen`が追加されたことを確認する
+  * `Hierarchic tree`のトップにオブジェクト`Screen`が追加されたことを確認する
   * `Editor`にオブジェクト`Screen`が追加されたことを確認する
   * `Properties`を変更する
     * `Id`："ID_SCREEN_00"
@@ -230,7 +230,7 @@
 ##### `Box` オブジェクト
 * 背景用にオブジェクト`Box`を画面一杯に配置する
   * `Add objects` -> `Box`を選択する
-  * `Hierarchc tree`で`ID_SCREEN_00`の下にオブジェクト`Box`が追加されたことを確認する
+  * `Hierarchic tree`で`ID_SCREEN_00`の下にオブジェクト`Box`が追加されたことを確認する
   * `Editor`にオブジェクト`Box`が追加されたことを確認する
     * サイズは変更しない（フルサイズとする）
   * `Properties`を変更する
@@ -241,7 +241,7 @@
 ##### `Switch` オブジェクト
 * LEDのスイッチ用にオブジェクト`Switch`を配置する
   * `Add objects` -> `Switch`を選択する
-  * `Hierarchc tree`で`ID_BOX_00`の下にオブジェクト`Switch`が追加されたことを確認する
+  * `Hierarchic tree`で`ID_BOX_00`の下にオブジェクト`Switch`が追加されたことを確認する
   * `Editor`にオブジェクト`Switch`が追加されたことを確認する
   * `Editor`上のオブジェクト`Switch`の大きさを変更する
     * `Properties` -> `Size`：`150`, `50`
@@ -260,7 +260,7 @@
 ##### `Text` オブジェクト
 * スイッチの用途を示す文字用のオブジェクト`Text`を配置する
   * `Add objects` -> `Text`を選択する
-  * `Hierarchc tree`で`ID_SWITCH_00`の下にオブジェクト`Text`が追加されたことを確認する
+  * `Hierarchic tree`で`ID_SWITCH_00`の下にオブジェクト`Text`が追加されたことを確認する
   * `Editor`にオブジェクト`Text`が追加されたことを確認する
   * `Editor`上のオブジェクト`Text`の大きさを変更する
     * `Properties` -> `Size`：`150`, `32`
@@ -274,7 +274,7 @@
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/101_appwizard_text1.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/101_appwizard_text1.png" width="480px" target="_blank"></a>
 * スイッチ状態に合わせてLED状態を示す文字用のオブジェクト`Text`を配置する
   * `Add objects` -> `Text`を選択する
-  * `Hierarchc tree`で`ID_TEXT_LED_SWITCH`の下にオブジェクト`Text`が追加されたことを確認する
+  * `Hierarchic tree`で`ID_TEXT_LED_SWITCH`の下にオブジェクト`Text`が追加されたことを確認する
   * `Editor`にオブジェクト`Text`が追加されたことを確認する
   * `Editor`上のオブジェクト`Text`の大きさを変更する
     * `Properties` -> `Size`：`150`, `32`
@@ -286,9 +286,9 @@
     * `Set font`： `NettoOT_24_Normal_EXT_AA4` -> `Select`
   * <a href="https://github.com/renesas/rx72n-envision-kit/wiki/data/102_appwizard_text2.png" target="_blank"><img src="https://github.com/renesas/rx72n-envision-kit/wiki/data/102_appwizard_text2.png" width="480px" target="_blank"></a>
 * LEDの初期状態を示す文字用のオブジェクト`Text`を配置する
-  * `Hierarchc tree`の`ID_TEXT_LED_STATE`を右クリックし、`Copy`を選択する
-  * `Hierarchc tree`で右クリックし、`Paste`を選択する
-  * `Hierarchc tree`で`ID_TEXT_LED_STATE`の下にオブジェクト`ID_TEXT_LED_COPY`が追加されたことを確認する
+  * `Hierarchic tree`の`ID_TEXT_LED_STATE`を右クリックし、`Copy`を選択する
+  * `Hierarchic tree`で右クリックし、`Paste`を選択する
+  * `Hierarchic tree`で`ID_TEXT_LED_STATE`の下にオブジェクト`ID_TEXT_LED_COPY`が追加されたことを確認する
   * `Properties`を変更する
     * `Id`："ID_TEXT_LED_STATE_INIT"
     * `Set text`：`ID_TEXT_OFF_TXT` -> `Select`
