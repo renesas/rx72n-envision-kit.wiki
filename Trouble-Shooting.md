@@ -21,5 +21,5 @@
 ## Countermeasure
 * Double-check the following setting.
     * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105 or later
-        * Turn off [High-speed file transfer with serial connection](https://teratermproject.github.io/manual/5/en/setup/teraterm-trans.html#FileSendHighSpeedMode) 
+        * Turn off [High-speed file transfer with serial connection](https://teratermproject.github.io/manual/5/en/setup/teraterm-trans.html#FileSendHighSpeedMode): FileSendHighSpeedMode=off 
             * Tera Term -> Setting -> Read setting -> Open TERATERM.INI with text editor -> Change setting -> Save -> Reboot Tera Term
