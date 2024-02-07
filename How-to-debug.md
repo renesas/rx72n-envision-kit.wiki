@@ -8,7 +8,7 @@
                 * Initial boot sometimes takes time
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02 or later
             * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105 or later
-                *Turn off [High-speed file transfer with serial connection](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) 
+                *Turn off [High-speed file transfer with serial connection](https://teratermproject.github.io/manual/5/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) 
                     * Tera Term -> setting -> Read setting -> open TERATERM.INI  with text editor -> Change setting -> Save -> reboot Tera Term
 
 # Prerequisite

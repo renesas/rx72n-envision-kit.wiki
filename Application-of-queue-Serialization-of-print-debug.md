@@ -7,7 +7,7 @@
             * [e2 studio 2020-07](https://www.renesas.com/products/software-tools/tools/ide/e2studio.html)
             * [CC-RX](https://www.renesas.com/products/software-tools/tools/compiler-assembler/compiler-package-for-rx-family.html) V3.02 or later
             * [Tera Term](https://osdn.net/projects/ttssh2/) 4.105 or later
-                * Turn off [High-speed file transfer in serial connection](https://ttssh2.osdn.jp/manual/4/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) 
+                * Turn off [High-speed file transfer in serial connection](https://teratermproject.github.io/manual/5/ja/setup/teraterm-trans.html#FileSendHighSpeedMode) 
                     * Tera Term -> Setting -> Read setting -> Open TERATERM.INI with text editor -> Change setting -> Save -> Tera Term reboot
 
 # Prerequisite
